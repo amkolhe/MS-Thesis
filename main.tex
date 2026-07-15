@@ -33,6 +33,7 @@
 %     pdfauthor  = {Author Name},
 % }
 
+% \definecolor{magenta}{RGB}{255, 0, 255}
 \definecolor{mahogany}{RGB}{192, 64, 0}
 \definecolor{darkblue}{RGB}{0,0,139}
 
@@ -41,7 +42,7 @@
     colorlinks=true,
     linkcolor=darkblue,      % internal links (sections, equations, etc.)
     citecolor=mahogany,     % citations
-    urlcolor=magenta     % external links,
+    urlcolor=magenta,     % external links,
     pdftitle   = {Thesis Title},
     pdfauthor  = {Author Name},
 }
@@ -136,10 +137,10 @@ by Research
 }
 
 
-\newcommand{\advisorname}{Prof. NAME}
-\newcommand{\submissionmonthyear}{MONTH YEAR}
-\newcommand{\copyrightyear}{YEAR}
-\newcommand{\dedicatee}{SOMEONE}
+\newcommand{\advisorname}{Professor Uttam Singh}
+\newcommand{\submissionmonthyear}{Deadline: 1st November 2026}
+\newcommand{\copyrightyear}{2026}
+\newcommand{\dedicatee}{Someone}
 
 
 % ============================================================
@@ -188,16 +189,6 @@ by Research
   \submissionmonthyear
 \end{titlepage}
 
-
-Thesis Instructions:
-\begin{enumerate}
-  \item \textbf{(Note for mentioning the Month and Year -- While submitting the spiral bound copy,
-  Month and Year must be the submission month and year. While submitting the hard bound copy,
-  Month and Year must be the Final defense month and year.)}
-\end{enumerate}
-\clearpage
-
-
 % ── Copyright page ──────────────────────────────────────────
 \thispagestyle{empty}
 \vspace*{\fill}
@@ -241,15 +232,10 @@ has been carried out under my supervision and is not submitted elsewhere for a d
 \clearpage
 
 % ── Acknowledgements ────────────────────────────────────────
-\chapter*{Acknowledgments}
-\addcontentsline{toc}{chapter}{Acknowledgments}
-Acknowledgements go here \ldots
+\input{content/acknowledgements.tex}
 
 % ── Abstract ────────────────────────────────────────────────
-\chapter*{Abstract}
-\addcontentsline{toc}{chapter}{Abstract}
-Abstract goes here \ldots
-\clearpage
+\input{content/abstract.tex}
 
 % ── Table of contents ───────────────────────────────────────
 \tableofcontents
@@ -269,153 +255,33 @@ Abstract goes here \ldots
 % ============================================================
 %   Chapter 1 – Introduction
 % ============================================================
-\chapter{Introduction}
-Introduction goes here \ldots
-Hello, here I will write \textcolor{blue}{something}.
-
-% ── Section 1.1 ─────────────────────────────────────────────
-\section{First Section}
-Text of section 1 goes here \ldots
-Please number all of your sections and displayed equations.
-It is important for readers to be able to refer to any particular equation.
-Just because you didn't refer to it in the text doesn't mean some future reader might not need to.
-It is cumbersome to have to use circumlocutions like ``the equation second from the top of page 3 column 1''.
-All authors will benefit from reading Mermin's description of how to write mathematics.
-
-Text of section 1 goes here \ldots
-Please number all of your sections and displayed equations.
-It is important for readers to be able to refer to any particular equation.
-Just because you didn't refer to it in the text doesn't mean some future reader might not need to.
-It is cumbersome to have to use circumlocutions like ``the equation second from the top of page 3 column 1''.
-All authors will benefit from reading Mermin's description of how to write mathematics.
-
-This is to insert a figure:
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.3\textwidth]{./figures/iiit.eps}   % replace with actual figure
-  \caption{Analysis of our method}
-  \label{fig:analysis}
-\end{figure}
-
-This is to insert a table:
-
-\begin{table}[htbp]
-  \centering
-  \begin{tabular}{lc}
-    \hline
-    Method & Frobnability \\
-    \hline
-    Theirs & Frumpy \\
-    Yours  & Frobbly \\
-    Ours   & Makes one's heart Frob \\
-    \hline
-  \end{tabular}
-  \caption{Results. Ours is better.}
-  \label{tab:results}
-\end{table}
-
-% ── Section 1.2 ─────────────────────────────────────────────
-\section{Second Section}
-Text of section 2 goes here \ldots
-
-Few suggestions:
-
-\subsection{Mathematics}
-Please number all of your sections and displayed equations.
-It is important for readers to be able to refer to any particular equation.
-Just because you didn't refer to it in the text doesn't mean some future reader might not need to.
-It is cumbersome to have to use circumlocutions like ``the equation second from the top of page 3 column 1''.
-All authors will benefit from reading Mermin's description of how to write mathematics.
-
-Text of section 1 goes here \ldots
-Please number all of your sections and displayed equations.
-It is important for readers to be able to refer to any particular equation.
-Just because you didn't refer to it in the text doesn't mean some future reader might not need to.
-It is cumbersome to have to use circumlocutions like ``the equation second from the top of page 3 column 1''.
-All authors will benefit from reading Mermin's description of how to write mathematics.
-
-\subsection{Footnotes}
-Please use footnotes\footnote{This is what a footnote looks like.
-It often distracts the reader from the main flow of the argument.} sparingly.
-Indeed, try to avoid footnotes altogether and include necessary peripheral observations in the text
-(within parentheses, if you prefer, as in this sentence). If you wish to use a footnote, place it at
-the bottom of the column on the page on which it is referenced. Use Times 8-point type, single-spaced.
-
-Text of section 1 goes here \ldots
-Please number all of your sections and displayed equations.
-It is important for readers to be able to refer to any particular equation.
-Just because you didn't refer to it in the text doesn't mean some future reader might not need to.
-It is cumbersome to have to use circumlocutions like ``the equation second from the top of page 3 column 1''.
-All authors will benefit from reading Mermin's description of how to write mathematics.
-
-\subsection{References}
-List and number all bibliographical references in 9-point Times, single-spaced, at the end of your paper.
-When referenced in the text, enclose the citation number in square brackets, for example \cite{eccv06}.
-Where appropriate, include the name(s) of editors of referenced books.
 
 
-Text of section 1 goes here \ldots
-Please number all of your sections and displayed equations.
-It is important for readers to be able to refer to any particular equation.
-Just because you didn't refer to it in the text doesn't mean some future reader might not need to.
-It is cumbersome to have to use circumlocutions like ``the equation second from the top of page 3 column 1''.
-All authors will benefit from reading Mermin's description of how to write mathematics.
+\input{content/introduction.tex}
 
-\subsection{Illustrations, graphs, and photographs}
-All graphics should be centered. Please ensure that any point you wish to make is resolvable in a
-printed copy of the paper. Resize fonts in figures to match the font in the body text, and choose line
-widths which render effectively in print.
+\part{Fundamentals}
 
-\subsection{Color}
-Color is valuable, and will be visible to readers of the electronic copy. However, ensure that when
-printed on a monochrome printer, no important information is lost by the conversion to grayscale.
-
-Text of section 1 goes here \ldots
-Please number all of your sections and displayed equations.
-It is important for readers to be able to refer to any particular equation.
-Just because you didn't refer to it in the text doesn't mean some future reader might not need to.
-It is cumbersome to have to use circumlocutions like ``the equation second from the top of page 3 column 1''.
-All authors will benefit from reading Mermin's description of how to write mathematics.
-
-\chapter{Mathematical Preliminaries}
-This section is to make the thesis more self-contained. The idea is that properties explained here will be used directly, sometimes implicitly in the rest of thesis, e.g. applying the property of norms that $\|\alpha v\| = |\alpha| \|v\|$. So define norms, metric spaces etc. But don't make this chapter more than 20 pages. Best to keep it around 10-15 pages. Give resources like Axler's book for LA, Taos' book for analysis, etc.
-
-Section on Linear Algebra (vector spaces, inner products), Algebra (groups, direct sums, etc), Analysis (Metric spaces, norms, how to generalize concepts from the real line to metric spaces
-and how this kind of logic in generalization is used (where previous results are now the new axioms) in defining the resource hierarchy.)
-
-% ============================================================
-%   Chapter 2
-% ============================================================
-\chapter{Essential Quantum Information Theory}
-Chapter 2 goes here \ldots
-
-End with a section on Higher Order Quantum Operators.
-
-% ============================================================
-%   Chapter 3
-% ============================================================
-\chapter{Essential Quantum Error Correction}
-What is quantum error correction, error channels, 
+\input{content/1-Fundamentals/1-Mathematical-Preliminaries.tex}
+\input{content/1-Fundamentals/2-Quantum-Information.tex}
+\input{content/1-Fundamentals/3-Quantum-Error-Correction.tex}
+\input{content/1-Fundamentals/4-The-Clifford-Hierarchy.tex}
 
 
-\chapter{Programmed Stuff}
-Chapter on the idea of programming things in quantum computing. E.g. Nielsen and Chuang's no programming theorem. How to circumvent this no-go theorem.
+\part{Approximations in the Clifford Hierarchy}
+
+\chapter{Something nice}
 
 
-\chapter{Quantum Teleportation}
-Chapter on quantum teleportation in detail. The basic protocol, robustness of teleportation, teleportation-covariant channels, and all relevant results in this area. Connection with the previous section on programmed stuff.
+\part{A Resource Theoretic Viewpoint}
 
 
-
-\chapter{The Clifford Hierarchy}
-Motivation via fault-tolerance and teleportation. Important known results on the Clifford hierarchy. Bravyi Konig theorem, diagonal clifford hierarchy and one-bit teleportation, Clifford hierarchy of single qubit/qudit, etc.
 
 \chapter{Resource Hierarchy}
-Our current research.
+Something?
 
 
-
+\chapter{Work Extraction}
+Work on work extraction using clifford gates and the Clifford hierarchy.
 
 
 
@@ -429,26 +295,29 @@ Our current research.
 % ============================================================
 %   Chapter 5 – Conclusions
 % ============================================================
-\chapter{Conclusions}
+\chapter{Conclusion}
 Conclusion goes here \ldots
 
 % ── Related Publications ────────────────────────────────────
-\chapter*{Related Publications}
-\addcontentsline{toc}{chapter}{Related Publications}
+\chapter*{Related Publications and Preprints}
+\addcontentsline{toc}{chapter}{Related Publications and Preprints}
 % List your publications here.
 
-% ── Bibliography ────────────────────────────────────────────
-\bibliographystyle{plain}   % or ieeetr, apalike, etc.
-% \bibliography{references} % point to your .bib file
+% % ── Bibliography ────────────────────────────────────────────
+% \bibliographystyle{plain}   % or ieeetr, apalike, etc.
+% % \bibliography{references} % point to your .bib file
 
-% Manual bibliography (mirrors the template)
-\begin{thebibliography}{9}
-\bibitem{eccv06}
-Authors.
-\textit{The frobnicatable foo filter}.
-2006.
-ECCV06 submission ID 324.
-Supplied as additional material \texttt{eccv06.pdf}.
-\end{thebibliography}
+% % Manual bibliography (mirrors the template)
+% \begin{thebibliography}{9}
+% \bibitem{eccv06}
+% Authors.
+% \textit{The frobnicatable foo filter}.
+% 2006.
+% ECCV06 submission ID 324.
+% Supplied as additional material \texttt{eccv06.pdf}.
+% \end{thebibliography}
+
+\bibliographystyle{alpha}
+\bibliography{references}
 
 \end{document}

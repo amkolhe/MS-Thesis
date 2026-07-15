@@ -5,6 +5,8 @@
 1. Use alias `git publish` to sync github and overleaf.
 
 
+## AI Use
+Freely available llms were used for .tex formatting.
 
 ## Thesis Instructions
 1. Note for mentioning the Month and Year -- While submitting the spiral bound copy,  
