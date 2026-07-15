@@ -1,5 +1,11 @@
 # MS-Thesis
 
+
+## Info for me
+1. Use alias `git publish` to sync github and overleaf.
+
+
+
 ## Thesis Instructions
 1. Note for mentioning the Month and Year -- While submitting the spiral bound copy,  
 Month and Year must be the submission month and year. While submitting the hard bound copy,  
