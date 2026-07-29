@@ -7,7 +7,7 @@
 \usepackage{times}                  % Times New Roman font
 \usepackage{setspace}               % Line spacing
 \usepackage{graphicx}               % Figures
-\usepackage{amsmath, amssymb}       % Math
+\usepackage{amsmath, amssymb, amsthm}       % Math
 \usepackage{booktabs}               % Better tables
 \usepackage{hyperref}               % Clickable links / refs
 \usepackage{caption}                % Custom caption formatting
@@ -18,6 +18,7 @@
 \usepackage{etoolbox}               % Patching internals
 \usepackage{lipsum}                 % Dummy text – remove in real thesis
 \usepackage{color}
+\usepackage{braket}
 
 % \usepackage{inconsolata}
 % \usepackage{courier}
@@ -78,6 +79,27 @@
 % ── Caption formatting ──────────────────────────────────────
 \captionsetup[figure]{labelfont=bf, name=Figure, labelsep=space}
 \captionsetup[table]{labelfont=bf, name=Table,  labelsep=space, position=below}
+
+\input{macros.tex}
+
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+% \newtheorem{remark}[theorem]{Remark}
+
+% \theoremstyle{assumption}
+\newtheorem{assumption}[theorem]{Assumption}
+% \theoremstyle{definition}
+% \newtheorem{definition}[theorem]{Definition}
+% \theoremstyle{remark}
+% \newtheorem{remark}[theorem]{Remark}
+% it is unclear where the remark ends :(
+
+\theoremstyle{plain}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
 
 % ── Figure / table numbering by chapter ─────────────────────
 \renewcommand{\thefigure}{\thechapter.\arabic{figure}}
@@ -267,6 +289,14 @@ has been carried out under my supervision and is not submitted elsewhere for a d
 \input{content/1-Fundamentals/4-The-Clifford-Hierarchy.tex}
 
 
+\part{Work Extraction}
+
+\chapter{Work Extraction}
+Work on work extraction using clifford gates and the Clifford hierarchy.
+
+
+
+
 \part{Approximations in the Clifford Hierarchy}
 
 \chapter{Something nice}
@@ -278,11 +308,6 @@ has been carried out under my supervision and is not submitted elsewhere for a d
 
 \chapter{Resource Hierarchy}
 Something?
-
-
-\chapter{Work Extraction}
-Work on work extraction using clifford gates and the Clifford hierarchy.
-
 
 
 
