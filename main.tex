@@ -1,7 +1,13 @@
-\documentclass[12pt, a4paper, oneside]{report}
-
+% \documentclass[10pt, a4paper, oneside]{report}
+\documentclass[10pt, a4paper, twoside]{report}
 \usepackage[a4paper, inner=1in, outer=1in, top=1in, bottom=1in]{geometry}
 % \documentclass[12pt, a4paper, twoside]{report}
+
+
+
+
+
+
 
 % \usepackage[a4paper, margin=1in]{geometry}
 \usepackage{times}                  % Times New Roman font
@@ -19,6 +25,10 @@
 \usepackage{lipsum}                 % Dummy text – remove in real thesis
 \usepackage{color}
 \usepackage{braket}
+
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usetikzlibrary{patterns}
 
 % \usepackage{inconsolata}
 % \usepackage{courier}
@@ -119,7 +129,28 @@
 \renewcommand{\cftsubsecfont}{\normalfont}
 \renewcommand{\cftsubsecpagefont}{\normalfont}
 
+
+
 % ── Header / footer ─────────────────────────────────────────
+% \pagestyle{fancy}
+% \fancyhf{}
+% \renewcommand{\chaptermark}[1]{%
+%   \markboth{Chapter \thechapter.\quad #1}{}%
+% }
+% \renewcommand{\sectionmark}[1]{%
+%   \markright{\thesection\quad #1}%
+% }
+% % \fancyhead[L]{\small \leftmark}
+% % \fancyhead[R]{\small \thepage}
+% \fancyhead[L]{\small \leftmark}     % chapter on left
+% \fancyhead[R]{\small \rightmark}    % section on right
+% \fancyfoot[C]{\small \thepage}
+% % \fancyfoot{}
+% \renewcommand{\headrulewidth}{0.4pt}
+
+
+
+% On each page, show the chapter name on the left and the section name on the right
 \pagestyle{fancy}
 \fancyhf{}
 
@@ -130,18 +161,23 @@
   \markright{\thesection\quad #1}%
 }
 
-% \fancyhead[L]{\small \leftmark}
-% \fancyhead[R]{\small \thepage}
-\fancyhead[L]{\small \leftmark}     % chapter on left
-\fancyhead[R]{\small \rightmark}    % section on right
-\fancyfoot[C]{\small \thepage}
+% Left (even) pages: page number outer-left, chapter name inner-right
+\fancyhead[LE]{\small \thepage}
+\fancyhead[RE]{\small \leftmark}
 
+% Right (odd) pages: section name inner-left, page number outer-right
+\fancyhead[LO]{\small \rightmark}
+\fancyhead[RO]{\small \thepage}
 
-% \fancyfoot{}
+\fancyfoot{}  % no footer content — page number now lives in the header
 \renewcommand{\headrulewidth}{0.4pt}
 
+
+
+
+
 % ── Personal details – edit these ───────────────────────────
-\newcommand{\thesistitle}{Clifford Hierarchy Something}
+\newcommand{\thesistitle}{Hierarchical Frameworks in Quantum Information Science:\\The Clifford and the NPA Hierarchies}
 \newcommand{\authorname}{Aryaman Manish Kolhe}
 \newcommand{\rollnumber}{2022121002}
 \newcommand{\emailid}{
@@ -177,7 +213,103 @@ by Research
   \centering
   \vspace*{1cm}
 
-  {\LARGE\bfseries \thesistitle \par}
+  {\Large\bfseries \thesistitle \par}
+
+
+
+%   % THIS IS COOL!
+%   \AddToShipoutPictureBG*{%
+% \begin{tikzpicture}[opacity=0.4, scale=10]
+% % \begin{tikzpicture}[remember picture, overlay, opacity=0.4]
+%   \begin{scope}[shift={(current page.north east)}, anchor=north east]
+
+%   \clip (1.4,-1.2) rectangle (5.4,4.0);
+
+%   \begin{scope}[rotate around={90:(3.4,1.9)}]
+%       % Filled halves: light red above the line, light blue below.
+%       \foreach \cx/\cy/\rx/\ry in {
+%           3.4/1.9/2.8/1.5,
+%           2.6/1.9/2.0/1.12,
+%           1.9/1.9/1.3/0.8,
+%           1.3/1.9/0.7/0.48}{
+%           \begin{scope}
+%               \clip (\cx,\cy) ellipse ({\rx} and {\ry});
+%               \fill[red!15]  (\cx-\rx,\cy) rectangle (\cx+\rx,\cy+\ry);
+%               \fill[blue!15] (\cx-\rx,\cy-\ry) rectangle (\cx+\rx,\cy);
+%           \end{scope}
+%       }
+%       % Small circle (nucleus), same treatment
+%       \begin{scope}
+%           \clip (0.95,1.9) circle (0.34);
+%           \fill[red!15]  (0.61,1.9) rectangle (1.29,2.24);
+%           \fill[blue!15] (0.61,1.56) rectangle (1.29,1.9);
+%       \end{scope}
+  
+%       % Outlines (redrawn on top so they stay crisp over the fills)
+%       \draw (3.4,1.9) ellipse (2.8 and 1.5);
+%       \draw (2.6,1.9) ellipse (2.0 and 1.12);
+%       \draw (1.9,1.9) ellipse (1.3 and 0.8);
+%       \draw (1.3,1.9) ellipse (0.7 and 0.48);
+%       \draw (0.95,1.9) circle (0.34);
+  
+%       % Dots
+%       \foreach \x/\y in {3.5/1.9, 3.6/1.9, 3.7/1.9, 3.8/1.9, 3.9/1.9, 4/1.9, 4.1/1.9}
+%           \fill (\x,\y) circle (0.02);
+  
+%       % Horizontal Lines
+%       \draw (0.61,1.9) -- (3.4,1.9);
+%       \draw (4.2,1.9) -- (6.2,1.9);
+%   \end{scope}
+% \end{scope}
+% \end{tikzpicture}
+% }
+
+\AddToShipoutPictureBG*{%
+\begin{tikzpicture}[remember picture, overlay]
+  % Place the diagram into a node anchored directly at top right
+  \node[anchor=north east, opacity=0.4, inner sep=0pt] at (current page.north east) {%
+    \begin{tikzpicture}[scale=3, transform shape]
+      \clip (1.4,-1.2) rectangle (5.4,4.0);
+
+      \begin{scope}[rotate around={90:(3.4,1.9)}]
+          % Filled halves
+          \foreach \cx/\cy/\rx/\ry in {
+              3.4/1.9/2.8/1.5,
+              2.6/1.9/2.0/1.12,
+              1.9/1.9/1.3/0.8,
+              1.3/1.9/0.7/0.48}{
+              \begin{scope}
+                  \clip (\cx,\cy) ellipse ({\rx} and {\ry});
+                  \fill[red!15]  (\cx-\rx,\cy) rectangle (\cx+\rx,\cy+\ry);
+                  \fill[blue!15] (\cx-\rx,\cy-\ry) rectangle (\cx+\rx,\cy);
+              \end{scope}
+          }
+          % Small circle (nucleus)
+          \begin{scope}
+              \clip (0.95,1.9) circle (0.34);
+              \fill[red!15]  (0.61,1.9) rectangle (1.29,2.24);
+              \fill[blue!15] (0.61,1.56) rectangle (1.29,1.9);
+          \end{scope}
+      
+          % Outlines
+          \draw (3.4,1.9) ellipse (2.8 and 1.5);
+          \draw (2.6,1.9) ellipse (2.0 and 1.12);
+          \draw (1.9,1.9) ellipse (1.3 and 0.8);
+          \draw (1.3,1.9) ellipse (0.7 and 0.48);
+          \draw (0.95,1.9) circle (0.34);
+      
+          % Dots
+          \foreach \x/\y in {3.5/1.9, 3.6/1.9, 3.7/1.9, 3.8/1.9, 3.9/1.9, 4/1.9, 4.1/1.9}
+              \fill (\x,\y) circle (0.02);
+      
+          % Horizontal Lines
+          \draw (0.61,1.9) -- (3.4,1.9);
+          \draw (4.2,1.9) -- (6.2,1.9);
+      \end{scope}
+    \end{tikzpicture}%
+  };
+\end{tikzpicture}%
+}
 
   \vspace{2cm}
 
@@ -281,49 +413,30 @@ has been carried out under my supervision and is not submitted elsewhere for a d
 
 \input{content/introduction.tex}
 
-\part{Fundamentals}
-
-\input{content/1-Fundamentals/1-Mathematical-Preliminaries.tex}
-\input{content/1-Fundamentals/2-Quantum-Information.tex}
-\input{content/1-Fundamentals/3-Quantum-Error-Correction.tex}
-\input{content/1-Fundamentals/4-The-Clifford-Hierarchy.tex}
-
-
-\part{Work Extraction}
-
-\chapter{Work Extraction}
-Work on work extraction using clifford gates and the Clifford hierarchy.
+\part{The Clifford Hierarchy}
+\input{content/Part-I/1.tex}
 
 
 
 
-\part{Approximations in the Clifford Hierarchy}
-
-\chapter{Something nice}
-
-
-\part{A Resource Theoretic Viewpoint}
+\part{The Magic Resource Hierarchy}
+\input{content/Part-II/1.tex}
 
 
 
-\chapter{Resource Hierarchy}
-Something?
+\part{The Hybrid-NPA Hierarchy}
+\input{content/Part-III/1.tex}
 
 
 
-
-% ============================================================
-%   Chapter 4
-% ============================================================
-
-
-% ============================================================
-%   Chapter 5 – Conclusions
-% ============================================================
-\chapter{Conclusion}
+% \part*{Conclusion}
+\chapter*{Conclusion}
+\addcontentsline{toc}{chapter}{Conclusion}
 Conclusion goes here \ldots
 
-% ── Related Publications ────────────────────────────────────
+Open problems: Hierarchy of increasingly complex quantum verification protocols.
+
+
 \chapter*{Related Publications and Preprints}
 \addcontentsline{toc}{chapter}{Related Publications and Preprints}
 % List your publications here.
@@ -344,5 +457,9 @@ Conclusion goes here \ldots
 
 \bibliographystyle{alpha}
 \bibliography{references}
+
+% \part*{Appendices}
+\input{content/Appendices/A.tex}
+
 
 \end{document}

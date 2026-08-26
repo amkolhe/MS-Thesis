@@ -33,3 +33,45 @@ Motivation via fault-tolerance and teleportation. Important known results on the
 
 \chapter{The Diagonal Clifford Hierarchy}
 
+
+
+
+
+\chapter{Overleaf dump}
+\blue{First work out the separated version, where $\sum_xL_x$ and $T_x$ are separated. Write our own version of the "gate teleportation" equation, the way Werner wrote the state teleportation equation. In this case the RND condition should be easier to use. But this case does not give the 1 bit tp circuit. But this is okay, since the standard gate tp circuit captures diagonal gates too.}\blue{First work out the separated version, where $\sum_xL_x$ and $T_x$ are separated. Write our own version of the "gate teleportation" equation, the way Werner wrote the state teleportation equation. In this case the RND condition should be easier to use. But this case does not give the 1 bit tp circuit. But this is okay, since the standard gate tp circuit captures diagonal gates too.}\blue{First work out the separated version, where $\sum_xL_x$ and $T_x$ are separated. Write our own version of the "gate teleportation" equation, the way Werner wrote the state teleportation equation. In this case the RND condition should be easier to use. But this case does not give the 1 bit tp circuit. But this is okay, since the standard gate tp circuit captures diagonal gates too.}
+
+
+
+With regard to approximate CH, poly error definition:
+\blue{(Now is this fixed?)Not quite right, wanted to talk $C^{n-1}Z$ as a family of gates in the diagonal clifford hierarchy, but as $n$ changes, so does $k$. :(}
+
+
+
+
+Not sure these questions make sense for ACH, poly error:
+\begin{proposition}
+    Let $p$ be a polynomial and $\e(n):=1/p(n)$. And $\{\CH_{\e}^{k,n}\}_{k\in \mathbb{Z}^+}$ be a class of gates in the approximate Clifford hierarchy as in Def. \ref{def:ach_decaying}.
+    \begin{enumerate}
+        \item (Nesting): $\CH^{k}_\e\subseteq\CH^{k+1}_\e$
+        \item (Robustness): If $U\in\CH^k_\e$ and we have unitary $V$ such that $\Dop(U,V)\leq\delta$. Then $V\in\CH^k_{\e+\delta}$.
+    \end{enumerate}
+\end{proposition}
+\begin{proof}
+\leavevmode
+    \begin{enumerate}
+        \item Take $U\in \CH^k_\e$. If $\Dop(U,V)\leq 1/q(n)$ for $V\in\CH^k$ and polynomial $q$, then as $V\in\CH^{k+1}$, the same polynomial $q$ can be used to say that $U\in\CH^{k+1}_\e$.
+        \item This statement is never true? Not sure.
+    \end{enumerate}
+\end{proof}
+
+
+
+
+\blue{
+\begin{enumerate}
+    \item Why $1/k$ does not work. (can't use exact polynomials, and this doesn't go through once you consider level, say $k+1$.)
+    \item Write the proof for Robust BK theorem. Think of an alternate way of proving it.
+    \item Due to the robust BK theorem, this class of gates is robust, and worth studying in its own right.
+    \item Phase-transition or closing does not happen in this hierarchy. Because from \cite{gosset2025multi} we know that in the Unitary model, the $Toff_n$ gate cannot be approximated with gates. You have to go to the mixed unitary model to do so.
+\end{enumerate}
+}
