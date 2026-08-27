@@ -2,9 +2,14 @@
 
 The term magic state was first used in https://arxiv.org/pdf/quant-ph/0403025.
 
-\section{The Clifford Group}
+% \section{The Clifford Group}
+Check out this paper: Application of resource theory based on free Clifford+kT
+computation to early fault-tolerant quantum computing https://arxiv.org/pdf/2508.14546
+
+
 
 % Clifford group, symplectic representation
+
 
 Over a single qubit, the Pauli $X$ and $Z$ gates are defined as,
 \begin{align}
@@ -14,19 +19,51 @@ Over a single qubit, the Pauli $X$ and $Z$ gates are defined as,
 
 For the rest of this section, consider an $n$-qubit Hilbert space $\HilbertSpace$.
 
-\begin{definition}[Pauli Group]
-    The $n$-qubit Pauli group $\Pauli_n$ is defined as,
+\begin{definition}
+    [Pauli Group]\label{defn:Pauli-Group}
+    The $n$-qubit Pauli group $\PauliGroup_n$ is defined as,
     \begin{align}
-    \Pauli_n := \bigg\{ i^k \bigotimes_{j=1}^{n} X^{x_j}Z^{z_j} \bigg|\ where\ k\in [4]\ and\ x_j,z_j\in \{0,1\} \bigg\}
+    \PauliGroup_n := \bigg\{ i^k \bigotimes_{j=1}^{n} X^{x_j}Z^{z_j} \bigg|\ where\ k\in [4]\ and\ x_j,z_j\in \{0,1\} \bigg\}
     \end{align}
 \end{definition}
 
-It is easy to verify that $\Pauli_n$ is a non-Abelian group \footnote{Note how $XZ = -ZX$.} under matrix multiplication.
+It is easy to verify that $\PauliGroup_n$ is a non-Abelian group \footnote{Note how $XZ = -ZX$.} under matrix multiplication.
 
-\section{Stabilizer Theory}
+\begin{definition}
+    [Stabiliser Group]\label{defn:Stabiliser-Group}
+    
+\end{definition}
+
+
+
+\begin{definition}
+    [Clifford Group]\label{defn:Clifford-Group}
+    The $n$-qubit Clifford group $\CliffordHierarchy^2$ (TEST: $\DiagonalCliffordHierarchy^2$. and space of density operators $\DensityOperators(\HilbertSpace)$) is defined as the normalizer of the $n$-qubit Pauli group under the unitary group $\UnitaryGroup(2^n)$. That is,
+    \begin{align}
+        \CliffordGroup := \mathcal{N}_{\UnitaryGroup}(\PauliGroup) = \bigg\{ G \in \UnitaryGroup(2^n) \bigg| \forall P \in \PauliGroup_n, UPU^\dagger \in \PauliGroup \bigg\}.
+    \end{align}
+\end{definition}
+
+
+
+
+
+\blue{Define Stabilizer States, convStab, etc. Define robustness of magic.}
+
+\begin{proposition}
+    $\mathcal{R}(\rho) = 1$ if and only if $\rho \in \DensityOperators(\HilbertSpace)$ is a stabilizer state (or in convStab).
+\end{proposition}
+
+% \section{Stabilizer Theory}
+
+
+
+
+
 
 
 Robustness of magic: $\mathcal{R}(\rho) = 1$ iff $\rho$ is in $convStab$.
+
 
 
 

@@ -7,3 +7,10 @@ Technical
 2. Petz recovery map
 
 
+Things to check for page by page before the final submission:
+1. Check for spelling and grammar errors.
+2. Check if all spelling follows British English (Like: Stabiliser instead of Stabilizer) for consistency.
+
+
+AI Policy:
+1. *NONE* of the writing is being done/will be done by LLMs or any other AI system.
