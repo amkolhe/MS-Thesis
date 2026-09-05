@@ -1,39 +1,10 @@
-% \documentclass[10pt, a4paper, oneside]{report}
-\documentclass[10pt, a4paper, twoside]{report}
-\usepackage[a4paper, inner=1in, outer=1in, top=1in, bottom=1in]{geometry}
-% \documentclass[12pt, a4paper, twoside]{report}
-
+% twoside means that we can configure what the left/right pages look like separately
+% switch to oneside if you want them to look the same
+\documentclass[10pt, a4paper, twoside]{report} 
 
 \input{packages.tex}
 
-
-
-
-\usetikzlibrary{patterns}
-
-% \usepackage{inconsolata}
-% \usepackage{courier}
-% \usepackage[scale=0.85]{sourcecodepro}
-% \usepackage{helvet}
-
-% \hypersetup{
-%     colorlinks = true,
-%     linkcolor  = black,
-%     citecolor  = black,
-%     urlcolor   = blue,
-%     pdftitle   = {Thesis Title},
-%     pdfauthor  = {Author Name},
-% }
-
-% \definecolor{magenta}{RGB}{255, 0, 255}
-\definecolor{mahogany}{RGB}{192, 64, 0}
-\definecolor{darkblue}{RGB}{0,0,139}
-
-% \definecolor{lightblue}{RGB}{173, 216, 230}
-
-
-% ── Line spacing ────────────────────────────────────────────
-% \doublespacing
+% Line spacing (alternatives: \doublespacing)
 \onehalfspacing
 
 % ── Chapter title formatting ────────────────────────────────
@@ -66,22 +37,23 @@
 
 \input{macros.tex}
 
+\newtheoremstyle{break}
+  {\topsep}      % Space above
+  {\topsep}      % Space below
+  {\itshape}     % Body font
+  {}             % Indent
+  {\bfseries}    % Head font
+  {}            % Punctuation after head
+  {\newline}     % Space after head
+  {}             % Head specification
 
-\newtheorem{theorem}{Theorem}[section]
+
+\theoremstyle{break} % as opposed to 'plain'
+\newtheorem{theorem}{Theorem}[chapter]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-% \newtheorem{remark}[theorem]{Remark}
-
-% \theoremstyle{assumption}
 \newtheorem{assumption}[theorem]{Assumption}
-% \theoremstyle{definition}
-% \newtheorem{definition}[theorem]{Definition}
-% \theoremstyle{remark}
-% \newtheorem{remark}[theorem]{Remark}
-% it is unclear where the remark ends :(
-
-\theoremstyle{plain}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 
@@ -145,9 +117,6 @@
 
 \fancyfoot{}  % no footer content — page number now lives in the header
 \renewcommand{\headrulewidth}{0.4pt}
-
-
-
 
 
 % ── Personal details – edit these ───────────────────────────
@@ -432,7 +401,14 @@ has been carried out under my supervision and is not submitted elsewhere for a d
 \input{content/abstract.tex}
 
 % ── Table of contents ───────────────────────────────────────
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Contents}
 \tableofcontents
+\clearpage
+
+% ── Notation page ────────────────────────────────────────────%
+\input{content/notation.tex}
 \clearpage
 
 % ── List of figures ─────────────────────────────────────────
@@ -445,10 +421,6 @@ has been carried out under my supervision and is not submitted elsewhere for a d
 
 % ── Main matter (arabic numerals) ───────────────────────────
 % \pagenumbering{arabic}
-
-% ============================================================
-%   Chapter 1 – Introduction
-% ============================================================
 
 
 \input{content/introduction.tex}
@@ -468,8 +440,6 @@ has been carried out under my supervision and is not submitted elsewhere for a d
 \input{content/Part-III/1.tex}
 
 
-
-% \part*{Conclusion}
 \chapter*{Conclusion}
 \addcontentsline{toc}{chapter}{Conclusion}
 Conclusion goes here \ldots
@@ -499,7 +469,10 @@ Open problems: Hierarchy of increasingly complex quantum verification protocols.
 \bibliography{references}
 
 % \part*{Appendices}
+\appendix
 \input{content/Appendices/A.tex}
+\input{content/Appendices/B.tex}
+\input{content/Appendices/C.tex}
 
 
 \end{document}

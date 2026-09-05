@@ -1,11 +1,64 @@
-% Quantum Stuff
-\newcommand{\HilbertSpace}{\mathcal{H}}
-\newcommand{\PauliGroup}{\mathcal{P}}
-\newcommand{\CliffordHierarchy}{\mathcal{C}}
-\newcommand{\CliffordGroup}{\mathcal{C}^2}
-\newcommand{\DiagonalCliffordHierarchy}{\mathcal{D}}
-\newcommand{\DensityOperators}{\mathscr{D}}
-\newcommand{\UnitaryGroup}{\mathcal{U}}
+% --- File with macros ---
+% Types of letters: \mathcal, \mathscr, \mathbb, \mathfrak
+\newcommand{\bb}[1]{\mathbb{#1}}
 
 % Colours
+\definecolor{mahogany}{RGB}{192, 64, 0}
+\definecolor{darkblue}{RGB}{0,0,139}
 \newcommand{\blue}[1]{{\color{darkblue}#1}}
+\newcommand{\TODO}[1]{{\color{red}[TODO: #1]}}
+
+% Math
+\newcommand{\Naturals}{\mathbb{N}}
+\newcommand{\Integers}{\mathbb{Z}}
+\newcommand{\ComplexNum}{\mathbb{C}}
+\newcommand{\Reals}{\mathbb{R}}
+
+\newcommand{\vect}[1]{\mathbf{#1}}
+
+% Boolean stuff
+\newcommand{\Bin}{\{0,1\}}
+\newcommand{\BinPM}{\{-1,1\}}
+\newcommand{\XOR}{\operatorname{XOR}}
+
+\newcommand{\e}{\epsilon}
+\newcommand{\BigO}{\mathcal{O}}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+
+% Objects
+\newcommand{\calX}{\mathcal{X}}  % sets/alphabets
+\newcommand{\calE}{\mathcal{E}}  % channels
+\newcommand{\calT}{\mathcal{T}}  % channels
+\newcommand{\calR}{\mathcal{R}}  % channels
+\newcommand{\calM}{\mathcal{M}}  % measurements
+\newcommand{\calF}{\mathcal{F}}  % families (of unitaries)
+
+% Quantum Stuff
+\newcommand{\HilbertSpace}{\mathcal{H}}
+\newcommand{\DensityOps}{\mathcal{D}}
+\newcommand{\UnitaryGrp}{\mathcal{U}}
+\newcommand{\ChoiOp}{\mathcal{J}}
+\newcommand{\LinearOps}{\mathcal{L}}
+\newcommand{\IdentityCh}{\mathcal{I}}  % Identity channel
+
+\newcommand{\convStab}[1]{conv(\operatorname{Stab(#1)})}
+\newcommand{\coneStab}[1]{cone(\operatorname{Stab(#1)})}
+\newcommand{\PStab}[1]{\operatorname{PStab(#1)}}
+\newcommand{\StabMixed}[1]{\operatorname{StabMixed(#1)}}
+\newcommand{\CSPO}{\operatorname{CSPO}}
+\newcommand{\CPTP}{\operatorname{CPTP}}
+\newcommand{\PauliGrp}{\mathcal{P}}
+
+\newcommand{\CH}{\mathcal{C}}  % Clifford Hierarchy
+\newcommand{\CliffordGrp}{\mathcal{C}^2}
+\newcommand{\dCH}{\mathcal{Z}}  % Diagonal (in the Z basis) Clifford Hierarchy
+\newcommand{\chCH}{\mathfrak{C}}  % Channel Clifford Hierarchy
+\newcommand{\dchCH}{\mathfrak{Z}}  % Diagonal Channel Clifford Hierarchy 
+\newcommand{\RH}{\mathfrak{R}}  % Resource Hierarchy
+
+\newcommand{\OpNorm}{D_{\infty}}  % Operator norm function form
+\newcommand{\DiamNorm}{D_{\diamond}}  % Diamond norm function form
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}  % norm of a vector, or the operator norm of a matrix based on context
+\newcommand{\dnorm}[1]{\left\| #1 \right\|_{\diamond}}  % diamond norm

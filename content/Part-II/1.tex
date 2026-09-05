@@ -6,28 +6,27 @@ The term magic state was first used in https://arxiv.org/pdf/quant-ph/0403025.
 Check out this paper: Application of resource theory based on free Clifford+kT
 computation to early fault-tolerant quantum computing https://arxiv.org/pdf/2508.14546
 
+See this paper which talks about no-go theorems on magic monotones and the diagonal clifford hierarchy.
 
-
-% Clifford group, symplectic representation
 
 
 Over a single qubit, the Pauli $X$ and $Z$ gates are defined as,
 \begin{align}
-&X := \sum_{i\in\{0,1\}} \ket{i+1\ mod\ 2}\bra{i}
-&Z := \sum_{i\in\{0,1\}} (-1)^{i} \ket{i}\bra{i}
+&X := \sum_{i\in\Bin} \ket{i+1\ mod\ 2}\bra{i}
+&Z := \sum_{i\in\Bin} (-1)^{i} \ket{i}\bra{i}
 \end{align}
 
 For the rest of this section, consider an $n$-qubit Hilbert space $\HilbertSpace$.
 
 \begin{definition}
     [Pauli Group]\label{defn:Pauli-Group}
-    The $n$-qubit Pauli group $\PauliGroup_n$ is defined as,
+    The $n$-qubit Pauli group $\PauliGrp_n$ is defined as,
     \begin{align}
-    \PauliGroup_n := \bigg\{ i^k \bigotimes_{j=1}^{n} X^{x_j}Z^{z_j} \bigg|\ where\ k\in [4]\ and\ x_j,z_j\in \{0,1\} \bigg\}
+    \PauliGrp_n := \bigg\{ i^k \bigotimes_{j=1}^{n} X^{x_j}Z^{z_j} \bigg|\ where\ k\in [4]\ and\ x_j,z_j\in \Bin \bigg\}
     \end{align}
 \end{definition}
 
-It is easy to verify that $\PauliGroup_n$ is a non-Abelian group \footnote{Note how $XZ = -ZX$.} under matrix multiplication.
+It is easy to verify that $\PauliGrp_n$ is a non-Abelian group \footnote{Note how $XZ = -ZX$.} under matrix multiplication.
 
 \begin{definition}
     [Stabiliser Group]\label{defn:Stabiliser-Group}
@@ -38,9 +37,9 @@ It is easy to verify that $\PauliGroup_n$ is a non-Abelian group \footnote{Note 
 
 \begin{definition}
     [Clifford Group]\label{defn:Clifford-Group}
-    The $n$-qubit Clifford group $\CliffordHierarchy^2$ (TEST: $\DiagonalCliffordHierarchy^2$. and space of density operators $\DensityOperators(\HilbertSpace)$) is defined as the normalizer of the $n$-qubit Pauli group under the unitary group $\UnitaryGroup(2^n)$. That is,
+    The $n$-qubit Clifford group $\CliffordGrp$ (TEST: $\dCH^2$. and space of density operators $\DensityOps(\HilbertSpace)$) is defined as the normalizer of the $n$-qubit Pauli group under the unitary group $\UnitaryGrp(2^n)$. That is,
     \begin{align}
-        \CliffordGroup := \mathcal{N}_{\UnitaryGroup}(\PauliGroup) = \bigg\{ G \in \UnitaryGroup(2^n) \bigg| \forall P \in \PauliGroup_n, UPU^\dagger \in \PauliGroup \bigg\}.
+        \CliffordGrp := \mathcal{N}_{\UnitaryGrp}(\PauliGrp) = \bigg\{ G \in \UnitaryGrp(2^n) \bigg| \forall P \in \PauliGrp_n, UPU^\dagger \in \PauliGrp \bigg\}.
     \end{align}
 \end{definition}
 
@@ -51,7 +50,7 @@ It is easy to verify that $\PauliGroup_n$ is a non-Abelian group \footnote{Note 
 \blue{Define Stabilizer States, convStab, etc. Define robustness of magic.}
 
 \begin{proposition}
-    $\mathcal{R}(\rho) = 1$ if and only if $\rho \in \DensityOperators(\HilbertSpace)$ is a stabilizer state (or in convStab).
+    $\mathcal{R}(\rho) = 1$ if and only if $\rho \in \DensityOps(\HilbertSpace)$ is a stabilizer state (or in convStab).
 \end{proposition}
 
 % \section{Stabilizer Theory}

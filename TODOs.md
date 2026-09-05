@@ -7,9 +7,13 @@ Technical
 2. Petz recovery map
 
 
-Things to check for page by page before the final submission:
+Nitpicks to check for page by page before the final submission:
 1. Check for spelling and grammar errors.
 2. Check if all spelling follows British English (Like: Stabiliser instead of Stabilizer) for consistency.
+
+Nomenclature:
+1. Use Boolean instead of boolean.
+
 
 
 AI Policy:

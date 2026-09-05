@@ -9,3 +9,13 @@ Also look at the teleportation depth concept to motivate the resource Hierarchy
 
 
 The Clifford hierarchy was introduced in \cite{gottesman1999quantum} as a hierarchy of gates that can be implemented fault-tolerantly using quantum teleportation as a primitive. Since then, a whole sea of results has been discovered in an effort to characterize these gates \cite{cui2017diagonal, zeng2008semi}. This class of gates has also shown itself in unexpected places, like no-go theorems in quantum error correction \cite{bravyi2013classification}. What is interesting is that many of these results are not motivated by teleportation, which makes the Clifford hierarchy (as it is defined algebraically) a useful object to study.
+
+
+\begin{proposition}
+    If $\Theta$ is a function from $Z_p^n$ to $Z_{p^m}$, then it can be written as a sum,
+    $$
+    \Theta(\vect{j}) = \sum_{\vect{a}} c_{\vect{a}} j_1^{a_1}\dots j_n^{a_n}
+    $$
+    here $c_{\vect{a}}\in Z_{p^m}$ and $\vect{j}, \vect{a}\in Z_p^n$
+\end{proposition}
+
