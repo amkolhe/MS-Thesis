@@ -14,6 +14,17 @@
 % \usepackage{bm}
 \usepackage{booktabs}               % Better tables
 \usepackage{hyperref}               % Clickable links / refs
+
+\usepackage{cleveref}
+\crefname{equation}{Eq.}{Eqs.}
+\crefname{definition}{Definition}{Definitions}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{assumption}{Assumption}{Assumptions}
+\crefname{remark}{Remark}{Remarks}
+
 \usepackage{caption}                % Custom caption formatting
 \usepackage{fancyhdr}               % Headers / footers
 \usepackage{emptypage}              % Suppress headers on blank pages
@@ -36,5 +47,9 @@
     pdftitle   = {Thesis Title},
     pdfauthor  = {Author Name},
 }
+
+\setlength{\jot}{1.5em}  % changes spacing between multiple equations in align
+\raggedbottom            % without this, latex tries to spread all content in a page, which leaves too much spacing
+\allowdisplaybreaks      % allows latex to split multi-equations in align across pages
 
 \usetikzlibrary{patterns}

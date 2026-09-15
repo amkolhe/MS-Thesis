@@ -4,39 +4,116 @@
     [Boolean Functions]
     One can represent boolean functions over $\Bin$ or $\BinPM$.
     \begin{enumerate}
-        \item A function $f:\Bin^n\to\Bin$ is called a Boolean function over $\Bin$. 
-        \item A function $f:\BinPM^n\to\BinPM$ is called a Boolean function over $\BinPM$. 
+        \item A function $f:\Bin^n\to\Bin$ is called a Boolean function of type $\Bin$. 
+        \item A function $f:\BinPM^n\to\BinPM$ is called a Boolean function of type $\BinPM$. 
     \end{enumerate}
 \end{definition}
 
+
+If the type of a Boolean function is not specified, then one can apply the said statements to either one. The next proposition shows that the space of Boolean functions forms a vector space.
+
+\gray{
+\begin{proposition}
+    The space of boolean functions forms a vector space.
+\end{proposition}
+}
+
 \begin{theorem}
     [Fourier Transform of Boolean Functions]
-    A Boolean function $f$ can be written uniquely as,
+    Any Boolean function $f$ can be written in its Fourier expansion, which is,
     \begin{align}
-        f(\vect{x}) = \sum_{S\subseteq [n]} \hat{f(S)} \chi_S(x)
+        f(\vect{x}) = \sum_{S\subseteq [n]} \widehat{f(S)} \chi_S(x)
     \end{align}
-    where 
-    \[
-        \chi_S(x) := 
-        \begin{cases}
-            \Pi_{i\in S} x_i, & f \text{ is over } \BinPM,\\
-            (-1)^{\XOR_S(x)}, & f \text{ is over } \Bin.
-        \end{cases}
-    \]
-    and $\XOR_S(x) := \bigoplus_{i\in [n]} x_i$.
+    for some Fourier coefficients $\widehat{f(S)}\in\Reals$. Here,
+
+    \begin{enumerate}
+        \item[(a)] when $f$ is over $\BinPM$, we have $\chi_S(x) := \Pi_{i\in S} x_i$.
+        \item[(b)] when $f$ is over $\Bin$, we have $\chi_S(x) := (-1)^{\XOR_S(x)}$, where $\XOR_S(\vect{x}) := \bigoplus_{i\in [n]} x_i$.
+    \end{enumerate}
+
+    % \[
+    %     \chi_S(x) := 
+    %     \begin{cases}
+    %         \Pi_{i\in S} x_i, & f \text{ is over } \BinPM,\\
+    %         (-1)^{\XOR_S(x)}, & f \text{ is over } \Bin.
+    %     \end{cases}
+    % \]
+    % and $\XOR_S(\vect{x}) := \bigoplus_{i\in [n]} x_i$.  
 \end{theorem}
 
 \begin{proof}
-    The trick to proving this theorem lies in writing $f(\vect{x})$ as a sum of indicator functions,
+    % \setlength{\jot}{1em}
+    \begin{enumerate}
+        \item[(a)]
+    First we show the statement is true when $f$ is over $\BinPM$. The trick to proving this theorem lies in writing $f(\vect{x})$ as a sum of indicator functions with its coefficients as the values the function takes at each point,
     \begin{align}
         f(\vect{x}) = \sum_{\vect{a}\in \BinPM^n} f(\vect{a})\mathbb{I}_\vect{a}(\vect{x})
     \end{align}
-    Let $\mathbb{I}_\vect{a}(\vect{x}) = something$.
+    where 
+    \begin{align}\label{eq:FT-indicator-function-BinPM}
+        \mathbb{I}_\vect{a}(\vect{x}) 
+        := \prod_{i\in[n]} \bigg(\frac{1 + a_i x_i}{2} \bigg) =
+        \begin{cases}
+            1, & \text{if } \vect{x} = \vect{a},\\
+            0, & \text{otherwise.}
+        \end{cases}
+    \end{align}
+    In \cref{eq:FT-indicator-function-BinPM}, the first equality follows from the fact that if at any index $i$, if $a_i \neq x_i$, then $\frac{1 + a_i x_i}{2}$ becomes 0, and if no such index exists then all terms in the product become $1$. Now we can expand $f(\vect{x})$ as,
+    \begin{align}\label{eq:FT-expansion-BinPM}
+        f(\vect{x})
+        &= \sum_{\vect{a}\in \BinPM^n} f(\vect{a})\mathbb{I}_\vect{a}(\vect{x})\\
+        &= \sum_{\vect{a}\in \BinPM^n} f(\vect{a})\prod_{i\in[n]} \bigg(\frac{1 + a_i x_i}{2} \bigg)\\
+        \label{eq:FT-expansion-BinPM-ln3}
+        &= \frac{1}{2^n} \sum_{\vect{a}\in \BinPM^n} f(\vect{a}) (1 + a_1 x_1) \dot (1 + a_1 x_1) \dots (1 + a_n x_n)\\
+        \label{eq:FT-expansion-BinPM-ln4}
+        &= \frac{1}{2^n} \sum_{\vect{a}\in \BinPM^n} f(\vect{a}) \sum_{S\subseteq[n]}\ \ \prod_{i\in S} a_i\ \ \prod_{i\in S} x_i\\
+        &= \sum_{S\subseteq[n]} \underbrace{\bigg(\sum_{a\in\BinPM^n} \frac{f(a)\prod_{i\in S}a_i}{2^n} \bigg)}_{=: \widehat{f(S)}}\ \ \prod_{i\in S} x_i
+        = \sum_{S\subseteq [n]} \widehat{f(S)} \chi_S(x).
+    \end{align}
+    Here, $\chi_S(x) := \Pi_{i\in S} x_i$.
+    We can think of the expansion of the product in \cref{eq:FT-expansion-BinPM-ln3} as a sum that involves choosing between $1$ and $a_i x_i$. The set $S$ in \cref{eq:FT-expansion-BinPM-ln4} represents the indices where we pick $a_i x_i$. The terms $\widehat{f(S)}$ are naturally in $\Reals$.
+
+    \item[(b)] Similarly, for when $f$ is over $\Bin$, we can take the indicator function to be,
+    \begin{align}\label{eq:FT-indicator-function-Bin}
+        \mathbb{I}_\vect{a}(\vect{x}) 
+        := \prod_{i\in[n]} \bigg(\frac{1 + (-1)^{a_i\oplus x_i}}{2} \bigg) =
+        \begin{cases}
+            1, & \text{if } \vect{x} = \vect{a},\\
+            0, & \text{otherwise.}
+        \end{cases}
+    \end{align}
+    where $\vect{x}, \vect{a} \in \Bin^n$. Then we get,
+    \begin{align}\label{eq:FT-expansion-Bin}
+        f(\vect{x})
+        &= \sum_{\vect{a}\in \Bin^n} f(\vect{a})\mathbb{I}_\vect{a}(\vect{x})
+        = \sum_{\vect{a}\in \Bin^n} f(\vect{a})\prod_{i\in[n]} \bigg(\frac{1 + (-1)^{a_i\oplus x_i}}{2} \bigg)\\
+        &= \frac{1}{2^n} \sum_{\vect{a}\in \Bin^n} f(\vect{a}) \sum_{S\subseteq[n]}\ \ \prod_{i\in S} (-1)^{a_i}\ \ \prod_{i\in S} (-1)^{x_i}\\
+        \label{eq:FT-expansion-Bin-ln3}
+        &= \sum_{S\subseteq[n]} \underbrace{\bigg(\sum_{a\in\Bin^n} \frac{f(a)(-1)^{\XOR_S(a)}}{2^n} \bigg)}_{=: \widehat{f(S)}}\ \ (-1)^{\XOR_S(x)}
+        = \sum_{S\subseteq [n]} \widehat{f(S)} \chi_S(x),
+    \end{align}
+    where $\chi_S(x) := (-1)^{\XOR_S(x)}$, and $\XOR_S(\vect{x}) := \bigoplus_{i\in [n]} x_i$, and the coeffcients $\widehat{f(S)}$ are all real.
+\end{enumerate}
 \end{proof}
 
+From the way $\widehat{f(S)}$ is defined above, we get a natural way of defining an inner product over the space of Boolean functions.
 
+\begin{definition}\label{def:Boolean-fn-Inner-Product}
+    If $f,g$ are Boolean functions of the same type, then their inner product is defined as,
+    \begin{align}
+        \braket{f, g} := \frac{1}{2^n} \sum_{x\in \dom(f)} f(x)\, g(x).
+    \end{align}
+\end{definition}
 
+From \cref{def:Boolean-fn-Inner-Product} and \cref{eq:FT-expansion-BinPM-ln4,eq:FT-expansion-Bin-ln3}, we see that for a Boolean function $f$,
+\begin{align}
+    \widehat{f(S)} = \frac{1}{2^n}\sum_{a\in\dom(f)} f(a)\chi_S(a) = \braket{f, \chi_S}.
+\end{align}
 
+\gray{
+Write how the above equations give us a natural way of defining the inner product. Also show how the fourier expansion/fourier coeffcients are unique.
+The trick in \cref{eq:FT-indicator-function-Bin} where we substituted x, a in +-1 with minus one to the power some value in (0,1) can be used in other cases to convert between the two types of Boolean functions.
+}
 
 
 

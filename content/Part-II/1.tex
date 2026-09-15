@@ -19,7 +19,7 @@ Over a single qubit, the Pauli $X$ and $Z$ gates are defined as,
 For the rest of this section, consider an $n$-qubit Hilbert space $\HilbertSpace$.
 
 \begin{definition}
-    [Pauli Group]\label{defn:Pauli-Group}
+    [Pauli Group]\label{def:Pauli-Group}
     The $n$-qubit Pauli group $\PauliGrp_n$ is defined as,
     \begin{align}
     \PauliGrp_n := \bigg\{ i^k \bigotimes_{j=1}^{n} X^{x_j}Z^{z_j} \bigg|\ where\ k\in [4]\ and\ x_j,z_j\in \Bin \bigg\}
@@ -29,14 +29,14 @@ For the rest of this section, consider an $n$-qubit Hilbert space $\HilbertSpace
 It is easy to verify that $\PauliGrp_n$ is a non-Abelian group \footnote{Note how $XZ = -ZX$.} under matrix multiplication.
 
 \begin{definition}
-    [Stabiliser Group]\label{defn:Stabiliser-Group}
+    [Stabiliser Group]\label{def:Stabiliser-Group}
     
 \end{definition}
 
 
 
 \begin{definition}
-    [Clifford Group]\label{defn:Clifford-Group}
+    [Clifford Group]\label{def:Clifford-Group}
     The $n$-qubit Clifford group $\CliffordGrp$ (TEST: $\dCH^2$. and space of density operators $\DensityOps(\HilbertSpace)$) is defined as the normalizer of the $n$-qubit Pauli group under the unitary group $\UnitaryGrp(2^n)$. That is,
     \begin{align}
         \CliffordGrp := \mathcal{N}_{\UnitaryGrp}(\PauliGrp) = \bigg\{ G \in \UnitaryGrp(2^n) \bigg| \forall P \in \PauliGrp_n, UPU^\dagger \in \PauliGrp \bigg\}.

@@ -1,0 +1,33 @@
+\begin{thebibliography}{CGK17}
+
+\bibitem[Axl97]{axler1997linear}
+Sheldon~Jay Axler.
+\newblock {\em Linear algebra done right}, volume~2.
+\newblock springer New York, 1997.
+
+\bibitem[BK13]{bravyi2013classification}
+Sergey Bravyi and Robert K{\"o}nig.
+\newblock Classification of topologically protected gates for local stabilizer codes.
+\newblock {\em Physical review letters}, 110(17):170503, 2013.
+
+\bibitem[CGK17]{cui2017diagonal}
+Shawn~X Cui, Daniel Gottesman, and Anirudh Krishna.
+\newblock Diagonal gates in the clifford hierarchy.
+\newblock {\em Physical Review A}, 95(1):012329, 2017.
+
+\bibitem[GC99]{gottesman1999quantum}
+Daniel Gottesman and Isaac~L Chuang.
+\newblock Quantum teleportation is a universal computational primitive.
+\newblock {\em arXiv preprint quant-ph/9908010}, 1999.
+
+\bibitem[Wer01]{werner2001all}
+Reinhard~F Werner.
+\newblock All teleportation and dense coding schemes.
+\newblock {\em Journal of Physics A: Mathematical and General}, 34(35):7081--7094, 2001.
+
+\bibitem[ZCC08]{zeng2008semi}
+Bei Zeng, Xie Chen, and Isaac~L Chuang.
+\newblock Semi-clifford operations, structure of c k hierarchy, and gate complexity for fault-tolerant quantum computation.
+\newblock {\em Physical Review A—Atomic, Molecular, and Optical Physics}, 77(4):042313, 2008.
+
+\end{thebibliography}
