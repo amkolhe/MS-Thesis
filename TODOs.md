@@ -6,7 +6,6 @@ Technical
 1. Read on channel teleportation
 2. Petz recovery map
 
-
 Nitpicks to check for page by page before the final submission:
 1. Check for spelling and grammar errors.
 2. Check if all spelling follows British English (Like: Stabiliser instead of Stabilizer) for consistency.
@@ -14,7 +13,8 @@ Nitpicks to check for page by page before the final submission:
 Nomenclature:
 1. Use Boolean instead of boolean.
 
+Open Problems:
+1. Hierarchy of increasingly complex quantum verification protocols.
 
-
-AI Policy:
-1. *NONE* of the writing is being done/will be done by LLMs or any other AI system.
+Figure out:
+1. In the KLVY compiler, what happens if the state used in the nonlocal game is not efficiently preparable.
