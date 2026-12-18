@@ -1,0 +1,450 @@
+\chapter{Preliminaries}
+
+We assume that the reader is familiar with linear algebra and is aware of basic terminology in quantum information theory and quantum computing. 
+If not, then one can start where most researchers start their journey, with  \cite{nielsen2000quantum}.
+
+\section{Nonlocal Games\label{subsec:Nonlocal-Games}}
+
+In this section we define the notion of nonlocal games. A two-player
+nonlocal game is an interaction that involves a classical referee
+and two players that can be classical or quantum, or constrained by
+other another theory one is interested to study. A player can be thought
+of as an algorithm that takes a classical string from an input alphabet,
+and outputs a classical string from an output alphabet. In this setup,
+before the game begins, the two players can agree on a shared strategy
+based on the kind of resources they have access to. Once the game
+begins the two players cannot communicate. The referee draws strings
+$x_{1}$ and $x_{2}$ from a fixed distribution (that the players
+know of), and sends $x_{1}$ to player one and $x_{2}$ to player
+two. The players then respond with output strings $a_{1}$ and $a_{2}$
+respectively. For a fixed strategy used by the two players, their
+winning probability in this game, is termed the corresponding score
+or value. This idea easily extends to $k$-players and is formally
+defined as follows.
+
+\begin{definition}[Nonlocal Games]
+    \label{def:Nonlocal-Games} 
+    A $k$-player \emph{nonlocal game} $\calG=(\{S_{i}\}, \mu, \pred)$ is 
+    specified by
+
+    \begin{itemize}
+        \item a pair of finite sets $S_{i}:=(X_{i},A_{i})$ representing the question
+        and answer, for $i\in\{1,\dots,k\}$,
+        \item a probability distribution over the questions $\mu$, and
+        \item a predicate $\pred : \bigtimes_{i}(X_{i}\times A_{i})\to\{0,1\}$.
+    \end{itemize} 
+
+    A \emph{correlation} corresponding to a strategy for $\calG$ is
+    denoted by the conditional probability distribution $p(\veb a|\veb x)=p(a_{1},\dots a_{k}|x_{1},\dots x_{k})$. The corresponding \emph{value} of the game is given by 
+    
+    \begin{equation}\label{eq:Nonlocal-Games}
+        \omega(\calG, p):= \sum_{i} \sum_{x_{i} \in X_{i}} \sum_{a_{i}\in A_{i}} \mu(\veb x)\pred(\veb a|\veb x) p(\veb a|\veb x) = \sum_{i,x_{i},a_{i}} \beta_{\veb a|\veb x} p(\veb a|\veb x),
+    \end{equation}
+
+    where $\beta_{\veb a|\veb x} := \mu(\veb x)\pred(\veb a|\veb x)$. Given
+    the sets $(X_{i},A_{i})_{i}$, the set of all correlations is denoted
+    by $\calC$. 
+\end{definition}
+
+\begin{notation}
+Here we use $\veb a$ to denote the tuple of answers $(a_{1},\dots,a_{k}),$and
+$\veb x$ to denote the tuple of questions $(x_{1},\dots,x_{k})$.
+Also, while $\pred$ is simply a predicate, we use the notation $\pred(a_{1},\dots,a_{k}|x_{1},\dots,x_{k})$
+for it.
+\end{notation}
+
+To clarify the notion, let us revisit a three-player non-local game:
+the GHZ game. This will also prove to be crucial in subsequent discussions.
+
+\begin{definition}[The GHZ Game]
+    \label{def:GHZ-Game} 
+    The \emph{GHZ game} is a $3$-player nonlocal game (see \Cref{def:Nonlocal-Games}) specified by:
+    \begin{enumerate}
+        \item the set of input and output alphabets $X_{i}=A_{i}=\{0,1\}$ for $i\in[3]$,
+        \item the input probability distribution $\mu$ on $X_{1}\times X_{2}\times X_{3}$
+        where 
+        \[
+        \mu(x,y,z)=\frac{1}{4}\delta_{x\oplus y\oplus z,1},
+        \]
+        \item the predicate $\pred:\bigtimes_{i}(X_{i}\times A_{i})\to\{0,1\}$
+        where 
+        \[
+        \pred(a,b,c|x,y,z)=\delta_{a\oplus b\oplus c,xyz\oplus1}.
+        \]
+    \end{enumerate}
+\end{definition}
+
+Another example of a nonlocal game is the \emph{Mermin-Peres magic
+square game}, which is played between 2 players. The ``magic square''
+refers to a 3x3 grid, where rows and columns are indexed by elements
+in $\{0,1,2\}$.
+
+\begin{itemize}
+    \item In the interaction, the referee samples trits $x,y\in\{0,1,2\}$ uniformly
+    at random and sends $x$ to Player 1 and $y$ to Player 2. 
+    \item Player 1 is supposed to output bits corresponding to row $x$, i.e.
+    $a_{0},a_{1},a_{2}$ such that $a_{0}\oplus a_{1}\oplus a_{2}=0$,
+    i.e. they have even parity. 
+    \item Player 2 is supposed to output bits corresponding to column $y$,
+    i.e. $b_{0},b_{1},b_{2}$ such that the $b_{0}\oplus b_{1}\oplus b_{2}=1$,
+    i.e. they have odd parity. 
+    \item The players win if $a_{x}=b_{y}$ holds true (i.e. the predicate is
+    true).
+\end{itemize}
+
+When the players are classical, they can agree on a 3x3 grid before
+the interaction begins. Note that the sum of the row-parities is 0
+and the sum of the column-parities is 1 (module 2), which means that
+no classical assignment fully satisfies the parity constraints placed
+on the outputs while still satisfying the predicate. Quantumly, however,
+the players can satisfy the predicate with certainty.
+
+\begin{definition}[The Magic Square Game]
+    \label{def:Magic-Square-Game} 
+    The \emph{Mermin-Peres magic square} game, or simply the \emph{magic square game}, 
+    is a $2$-player nonlocal game (see \Cref{def:Nonlocal-Games}) specified by:
+    \begin{enumerate}
+        \item the set of input alphabets $X_{i}=\{0,1,2\}$ for $i\in[2]$, and
+        the set of output alphabets
+        \begin{align*}
+        A_{1} & :=\{(a_{0},a_{1},a_{2})\in\{0,1\}^{3}|a_{0}\oplus a_{1}\oplus a_{2}=0\},\\
+        A_{2} & :=\{(b_{0},b_{1},b_{2})\in\{0,1\}^{3}|b_{0}\oplus b_{1}\oplus b_{2}=1\},
+        \end{align*}
+        \item the input probability distribution $\mu$ on $X_{1}\times X_{2}$
+        where, for all $x\in X_{1},y\in X_{2}$,
+        \[
+        \mu(x,y)=\frac{1}{9},
+        \]
+        \item the predicate $\pred:\bigtimes_{i}(X_{i}\times A_{i})\to\{0,1\}$
+        where
+        \[
+        \pred((a_{0},a_{1},a_{2}),(b_{0},b_{1},b_{2})|x,y)=\delta_{a_{y},b_{x}}
+        \]
+        for $(a_{0},a_{1},a_{2})\in A_{1},(b_{0},b_{1},b_{2})\in A_{2},x\in X_{1},y\in X_{2}$.
+    \end{enumerate}
+\end{definition}
+
+
+\subsection{Strategies \& Correlations}
+
+Let us start with defining the simplest class of correlations: classical
+correlations.
+
+\begin{itemize}
+    \item Going back to the two-player example, the most general classical strategy
+    one can think of (at least what has been considered so far in the
+    literature) is to have both players agree on a shared string before
+    the experiment starts. Or, the players can sample this string from
+    some distribution they agree on.
+    \item When the game starts, the players use this shared string, and their
+    respective questions, to produce an answer according to some arbitrary
+    distribution.
+\end{itemize}
+
+This is formalised as follows.
+
+\begin{definition}[Classical Strategies \& Correlations $\calC_{c}$]
+    \label{def:Classical-Correlations} 
+    Let $(X_{i},A_{i})_{i}$ be as in \Cref{def:Nonlocal-Games}. Then a \emph{classical correlation} is specified using 
+
+    \begin{enumerate}
+        \item a probability distribution over a finite set $\Lambda$ denoted by
+        $\Pr(\lambda)$ for $\lambda\in\Lambda$, 
+        \item a conditional probability distribution for each party $\Pr(a_{i}|x_{i}\lambda)$,
+    \end{enumerate}
+
+    that in turn specify $p(\veb a|\veb x):=\sum_{\lambda}\left(\prod_{i}\Pr(a_{i}|x_{i}\lambda)\right)\ \Pr(\lambda).$
+    The set of all such conditional distributions $p(\veb a|\veb x)$
+    is denoted by $\calC_{c}$.
+\end{definition}
+
+\begin{itemize}
+    \item In the bipartite case, this becomes $p(\veb a|\veb x)=\sum_{\lambda}\prob(a_{1}|x_{1}\lambda)\prob(a_{2}|x_{2}\lambda)\prob(\lambda)$. 
+    \item In the quantum case, shared entanglement generalises the role of shared
+    randomness, i.e. the two players are allowed to share an arbitrary
+    bipartite state $\left|\psi\right\rangle _{AB}$ and their most general
+    strategy then can be written as performing local measurements on their
+    respective systems.
+    % \item Subtleties already arise at this point:
+    % \begin{itemize}
+    % \item Can the Hilbert space be infinite dimensional or not? Does it make
+    % a difference?
+    % \item One could also model non-communicating players by simply constraining
+    % their operators to being commuting. Does this make a difference?
+    % \item Perhaps these are all the same up to some closure?
+    % \end{itemize}
+    % \item This problem, that constitutes variants of Tsirelsen's problems, has
+    % been studied extensively and we informally write the corresponding
+    % sets of correlations and mention the known relations between them.
+    % \item Quantum Correlations: {[}TODO: Update this table{]}
+\end{itemize}
+
+
+% % \begin{center}
+% % \begin{tabular}{cccc}
+% % \toprule 
+% % Correlation & Spatially Separated/Commuting & Dimension & Remark\tabularnewline
+% % \midrule 
+% % $\cal C_{q}$ & Spatially & Finite & \tabularnewline
+% % \midrule 
+% % $\cal C_{qs}$ & Spatially & Infinite & \tabularnewline
+% % \midrule 
+% % $\cal C_{qa}$ & Spatially & Infinite & \begin{cellvarwidth}[t]
+% % \centering
+% % Closure of $\cal C_{qs}$ \\
+% % (i.e. quantum approximable)
+% % \end{cellvarwidth}\tabularnewline
+% % \midrule 
+% % {[}?{]} & Commuting & Finite? & \begin{cellvarwidth}[t]
+% % \centering
+% % Same as $\cal C_{q}$ \\
+% % {[}Rishikesh maybe knows the proof{]}
+% % \end{cellvarwidth}\tabularnewline
+% % \midrule 
+% % $\cal C_{qc}$ & Commuting & Infinite & \tabularnewline
+% % \bottomrule
+% % \end{tabular}
+% % \par\end{center}
+% % \begin{itemize}
+% % \item A sequence of works established that 
+% % \[
+% % \cal C_{q}\subsetneq\cal C_{qs}\subsetneq\cal C_{qa}\subsetneq\cal C_{qc}.
+% % \]
+% % \end{itemize}
+
+We now define all of these correlations formally.
+
+\begin{notation}
+    Let $\cal H$ be a Hilbert space and $A_{i},X_{i}$ be alphabets for
+    $i\in[k]$. Then, if say 
+    \[
+    \bigg\{ M_{x_{i}}:=\{M_{a_{i}|x_{i}}:a_{i}\in A_{i}\}\bigg\}_{x_{i}\in X_{i}}
+    \]
+    are projective measurements (PVMs) over $\cal H$, we write them
+    as $\left\{ M_{a_{i}|x_{i}}:a_{i}\in A_{i}\right\} _{x_{i}\in X_{i}}$
+    in short.
+\end{notation}
+
+\begin{definition}[Tensor Product Strategies \& Correlations ($\calC_{q},\calC_{qs},\calC_{qa}$)]
+    \label{def:TP-Correlations} Let $(X_{i},A_{i})$ be as in \Cref{def:Nonlocal-Games}.
+    Then, a \emph{tensor product strategy} is specified by
+    \begin{enumerate}
+        \item Hilbert spaces $\HilbertSpace_{i}$,
+        \item a pure quantum state $\left|\psi\right\rangle $ on $\otimes_{i}\HilbertSpace_{i}$,
+        and 
+        \item for each $i$, PVMs $\left\{ M_{a_{i}|x_{i}}:a_{i}\in A_{i}\right\} _{x_{i}\in X_{i}}$
+        acting on $\HilbertSpace_{i}$.
+    \end{enumerate}
+    The corresponding correlation is given by 
+    \[
+    p(\veb a|\veb x):=\left\langle \psi\right|M_{a_{1}|x_{1}}\otimes\dots\otimes M_{a_{k}|x_{k}}\left|\psi\right\rangle .
+    \]
+    The set of all such correlations is denoted by
+    \begin{itemize}
+        \item $\HilbertSpace_{q}$ when all the $\HilbertSpace_{i}$'s are finite dimensional,
+        and
+        \item $\calC_{qs}$ when $\HilbertSpace_{i}$'s may even be infinite dimensional.
+    \end{itemize}
+    $\calC_{qa}$ is defined to be the closure of $\calC_{qs}$. 
+\end{definition}
+
+\TODOs{Aryaman stopped here}
+
+% \branchcolor{darkgray}{Here, the strategy uses a pure state and PVMs without loss of generality,
+% as one can always purify a state and the measurements to get these. 
+
+% Let us recall the GHZ game from \Cref{def:GHZ-Game}. One can verify
+% that no classical strategy wins the game with probability better than
+% $0.75$, while there is a quantum strategy, involving the GHZ state
+% $\frac{1}{\sqrt{2}}\left(\left|000\right\rangle +\left|111\right\rangle \right)$
+% and the observables $XXX,XYY,YXY,YYX$, using which the players win
+% with certainty (i.e. probability $1$).
+
+% As for the magic square game from \Cref{def:Magic-Square-Game}, two
+% classical players cannot win with probability more than $8/9$. However,
+% two quantum players can share 2 Bell pairs and use Pauli observables
+% to win with certainty.}
+% \begin{note}
+% The fact that the GHZ game (from \Cref{def:GHZ-Game}) and the magic
+% square game (from \Cref{def:Magic-Square-Game}) both involve quantum
+% tensor product strategies that win the game with certainty will be
+% crucial in the device-independent protocols we analyse.
+% \end{note}
+
+% \branchcolor{darkgray}{It remains to define the infamous $\cal C_{qc}$ set.}
+% \begin{defn}[Quantum Commuting Operator Strategies \& Correlations $\cal C_{qc}$]
+% \label{def:Commuting-Correlations} Let $(X_{i},A_{i})$ be as in
+% \Cref{def:Nonlocal-Games}. Then, a \emph{quantum commuting operator
+% strategy} is specified by 
+% \begin{enumerate}
+% \item a Hilbert space $\cal H$,
+% \item a pure quantum state $\left|\psi\right\rangle $ on $\cal H$, and
+% \item for each $i$, PVMs $\left\{ M^{(i)}_{a_{i}|x_{i}}:a_{i}\in A_{i}\right\} _{x_{i}\in X_{i}}$
+% acting on $\cal H$ that satisfy 
+% \[
+% [M^{(i)}_{a_{i}|x_{i}},M^{(i)}_{a_{j}|x_{j}}]=0
+% \]
+%  for all $i\neq j$.
+% \end{enumerate}
+% The corresponding correlation is given by 
+% \[
+% p(\veb a|\veb x):=\left\langle \psi\right|M^{(i)}_{a_{1}|x_{1}}\dots M^{(i)}_{a_{k}|x_{k}}\left|\psi\right\rangle .
+% \]
+% The set of all such correlations is defined to be $\cal C_{qc}$. 
+
+% \end{defn}
+
+% \begin{notation}
+% \label{nota:Meas-drop-superscript}When no confusion arises, we slightly
+% abuse the notation and drop the superscript and write $M_{a_{i}|x_{i}}$
+% instead of $M^{(i)}_{a_{i}|x_{i}}$.
+% \end{notation}
+
+
+% \subsection{$C^{*}$-Algebras, Commuting Algebraic Strategies and Correlations\label{subsec:-Algebras--Commuting-Algebraic}}
+
+% \branchcolor{darkgray}{Just as a quantum strategy consists of Hilbert spaces, operators on
+% these spaces and a state, one can define such strategies a bit more
+% generally in terms of what are called algebraic strategies. Before
+% we define these, we give the necessary background on $C^{*}$-algebras.
+% }
+% \begin{itemize}
+% \item \textbf{Banach space.} Let $\cal S:=(V,\|\cdot\|)$ be a normed vector
+% space over $\mathbb{C}$. If $V$ is complete, that is every Cauchy
+% sequence on it converges in $V$, then $\cal S$ is called a \emph{Banach
+% space}. 
+% \item \textbf{Banach Algebra.} A Banach space $\cal S$ (as above) forms
+% a \emph{Banach algebra} $\Alg'$ if $\Alg'$ additionally specifies
+% a multiplication map from $V\times V$ to $V$ that is (i) associative,
+% i.e. $(\mathfrak{a}\mathfrak{b})\mathfrak{c}=\mathfrak{a}(\mathfrak{b}\mathfrak{c})$,
+% (ii) distributive with respect to scalar multiplication and vector
+% addition, i.e. $(\lambda\mathfrak{a})\mathfrak{b}=\lambda(\mathfrak{ab}),\mathfrak{a}(\lambda\mathfrak{b})=\lambda(\mathfrak{ab})$
+% and $\mathfrak{a}(\mathfrak{b}+\mathfrak{c})=\mathfrak{a}\mathfrak{b}+\mathfrak{a}\mathfrak{c},(\mathfrak{a}+\mathfrak{b})\mathfrak{c}=\mathfrak{a}\mathfrak{c}+\mathfrak{b}\mathfrak{c}$,
+% and (iii) submultiplicative, i.e. $\|\mathfrak{a}\mathfrak{b}\|\leq\|\mathfrak{a}\|\|\mathfrak{b}\|$
+% for all $\mathfrak{a},\mathfrak{b},\mathfrak{c}\in V$ and $\lambda\in\mathbb{C}$.
+% If a Banach algebra $\cal S$ has an identity element $\mathfrak{1}$
+% (i.e. $\mathfrak{1}\mathfrak{a}=\mathfrak{a}\mathfrak{1}=\mathfrak{a}$
+% for all $\mathfrak{a}\in V$) and $\|\mathfrak{1}\|=1$, then it is
+% said to be \emph{unital}.
+% \item \textbf{Involution.} Let $\Alg'$ be a Banach algebra (as above).
+% Then, an \emph{involution} is defined to be the operation that takes
+% an element $\mathfrak{a}\in V$ and maps it to $\mathfrak{a}^{*}\in V$
+% such that it is: (i) conjugate linear, i.e. $(\mathfrak{a}+\lambda\mathfrak{b})^{*}=\mathfrak{a}^{*}+\bar{\lambda}\mathfrak{b}^{*}$,
+% (ii) anti-multiplicative, i.e. $(\mathfrak{a}\mathfrak{b})^{*}=\mathfrak{b}^{*}\mathfrak{a}^{*}$,
+% and (iii) involutive, i.e. $(\mathfrak{a}^{*})^{*}=\mathfrak{a}$. 
+% \end{itemize}
+% To avoid notational clutter, we use $\mathfrak{a}\in\Alg'$ to denote
+% an element $\mathfrak{a}\in V$ in the vector space associated with
+% the algebra. 
+
+% \branchcolor{darkgray}{With these notions in place, we can now define $C^{*}$-algebras. }
+
+% \begin{defn}[(Unital) $C^{*}$-Algebras \& States]
+% \label{def:CStar-Algebras} A \emph{$C^{*}$-algebra} $\Alg$ is
+% a Banach algebra $\Alg'$  together with an involution ($*:\mathfrak{a}\mapsto\mathfrak{a}^{*}$
+% for $\mathfrak{a}\in\Alg$) that satisfies the $C^{*}$-identity,
+% $\|\mathfrak{a}\mathfrak{a}^{*}\|=\|\mathfrak{a}\|^{2}$ for all $\mathfrak{a}\in\Alg$.
+% A $C^{*}$-algebra $\Alg$ is said to be \emph{unital} if its underlying
+% Banach algebra $\Alg'$ is unital.
+
+% A \emph{state} on a $C^{*}$-algebra $\Alg$ is a linear functional
+% $\phi:\Alg\to\mathbb{C}$ that is: (i) positive: $\phi(\mathfrak{a}^{*}\mathfrak{a})\geq0$
+% for all $\mathfrak{a}\in\Alg$, and (ii) satisfies normalisation:
+% $\phi(\mathfrak{1})=1$.
+% \end{defn}
+
+% \branchcolor{darkgray}{All $C^{*}$-algebras we use are taken to be unital. We can now define
+% algebraic strategies for non-local games. Below, we have $\mathfrak{f}^{(i)}_{a_{i}|x_{i}}$
+% play the role of $M^{(i)}_{a_{i}|x_{i}}$ and use \Cref{nota:Meas-drop-superscript}
+% as before and drop the superscript for brevity. }
+% \begin{defn}[Commuting Algebraic Strategies \& Correlations $\cal C_{\alg}$]
+% \label{def:Alg-Strat-NL-Games} Let $(X_{i},A_{i})$ be as in \Cref{def:Nonlocal-Games}.
+% A \emph{commuting algebraic strategy} is specified by $(\Alg,\phi)$
+% where $\Alg$ is a $C^{*}$ algebra, whose elements are \emph{generated}
+% by
+% \[
+% \mathscr{F}:=\bigcup_{i}\left\{ \mathfrak{f}_{a_{i}|x_{i}}:a_{i}\in A_{i},x_{i}\in X_{i}\right\} \cup\{\mathfrak{1}\}
+% \]
+% subject to the \emph{relations} $R$: for each $i\in[k]$
+% \begin{enumerate}
+% \item $\mathfrak{f}_{a_{i}|x_{i}}=\mathfrak{f}^{*}_{a_{i}|x_{i}}$\hfill{}(self-adjointness),
+% \item $\mathfrak{f}_{a_{i}|x_{i}}\mathfrak{f}_{a'_{i}|x_{i}}=\delta_{a_{i},a_{i}'}\mathfrak{f}_{a_{i}|x_{i}}$\hfill{}(orthogonality),
+% \item $\sum_{a_{i}}\mathfrak{f}_{a_{i}|x_{i}}=\mathfrak{1}$\hspace*{\fill}(normalisation),
+% \item for all distinct $i,j\in[k]$,\hspace*{\fill}(commutation relations),
+% \[
+% [\mathfrak{f}_{a_{i}|x_{i}},\mathfrak{f}_{a_{j}|x_{j}}]=0,
+% \]
+% \end{enumerate}
+% and $\phi:\Alg\to\mathbb{C}$ is a state. The corresponding correlation
+% is given by $p(\veb a|\veb x):=\phi(\mathfrak{f}_{a_{1}|x_{1}}\dots\mathfrak{f}_{a_{k}|x_{k}})$
+% and the set of all such correlations is denoted by $\cal C_{\alg}$.
+% \end{defn}
+
+% \branchcolor{darkgray}{Note how since $\phi$ is a state, we have $\phi(\mathfrak{a}^{*}\mathfrak{a})\geq0$
+% for all $\mathfrak{a}\in\Alg$ and $\phi(\mathfrak{1})=1$, which
+% gives us a valid probability distribution $p$. With the various strategies
+% and correlations defined, we now define the corresponding values of
+% a nonlocal game. }
+% \begin{defn}[Values of a Nonlocal Game $\omega_{c},\omega_{qs},\omega_{qc},\omega_{\alg}$.]
+%  \label{def:Values-of-the-Game} Let $\mathsf{type}\in\{c,\qs,\qc,\alg\}$,
+% $\cal G$ be a non-local game and $\cal C_{c},\cal C_{\qs},\cal C_{\qc},\cal C_{\alg}$
+% be the corresponding classical, quantum spatial, quantum commuting,
+% and algebraic correlations. Then, the \emph{value of the game} $\cal G$
+% is defined as
+% \[
+% \omega_{\mathsf{type}}:=\sup_{p\in\cal C_{\mathsf{type}}}\omega(\cal G,p).
+% \]
+% \end{defn}
+
+% \begin{lem}[Upper bounding the quantum commuting value; $\omega_{\qc}\le\omega_{\alg}$]
+% \label{lem:Upper-Bounds-on-Wqc-NL-Games} Let $(X_{i},A_{i})$ be
+% as in \Cref{def:Nonlocal-Games}. Then, the correlations produced
+% by a quantum commuting strategy can be produced by a commuting algebraic
+% strategy, i.e. $C_{\qc}\subseteq C_{\alg}$, which implies $\omega_{\qc}\le\omega_{\alg}$.
+% \end{lem}
+
+% \branchcolor{blue}{\begin{proof}
+% It suffices to show that for every quantum commuting operator strategy,
+% there is an commuting algebraic strategy with the same correlation.
+% Concretely, given a quantum commuting operator strategy $(\ket{\psi},\{M_{a_{i}|x_{i}}\})$
+% on a Hilbert space, define the set of generators 
+% \[
+% \mathscr{F}:=\{\fk f_{a_{i}|x_{i}}:a_{i}\in A_{i},x_{i}\in X_{i}\}\cup\{\fk 1\}
+% \]
+% where $\fk f_{a_{i}|x_{i}}:=M_{a_{i}|x_{i}}$. The relations $R$
+% in \Cref{def:Alg-Strat-NL-Games} are directly satisfied as $M_{a_{i}|x_{i}}$
+% come from projective measurements, which gives us the $C^{*}$-algebra
+% $\Alg\subseteq\cal B(\cal H)$ generated by $\mathscr{F}$ that satisfies
+% relations in $R$. To construct the state $\phi:\Alg\to\mathbb{C}$,
+% define $\phi(\cdot):=\bra{\psi}(\cdot)\ket{\psi}$. The set of correlations
+% produced by this algebraic strategy is the same as that produced by
+% the quantum commuting one, i.e.
+% \[
+% p(\veb a|\veb x)=\left\langle \psi\right|M^{(i)}_{a_{1}|x_{1}}\dots M^{(i)}_{a_{k}|x_{k}}\left|\psi\right\rangle =\phi(\mathfrak{f}_{a_{1}|x_{1}}\dots\mathfrak{f}_{a_{k}|x_{k}}).
+% \]
+% \end{proof}
+
+% }
+
+% \branchcolor{darkgray}{For readers familiar with the GNS construction: it turns out that
+% the converse also holds true. That is, for any commuting algebraic
+% strategy for a nonlocal game, one can construct a quantum commuting
+% operator strategy which achieves the same correlation. That is, the
+% commuting algebraic value of a nonlocal game is the same as its quantum
+% commuting value.}
+
+
+
+
+
+
+
+% \section{Quantum Information Theory}
+
+% \subsection{Postulates}
+
+% If $L = \{L_x\}$ is an instrument then $L_x$ is an instrument element or a quantum operation (or simply an operation).
+
+% POVMs and Luder's Rule that $F_x = M_x^\dagger M_x$.
+
+

@@ -1,6 +1,7 @@
 % twoside means that we can configure what the left/right pages look like separately
 % switch to oneside if you want them to look the same
 \documentclass[10pt, a4paper, twoside]{report} 
+% \documentclass[12pt, a4paper, twoside]{report} 
 
 \input{packages.tex}
 
@@ -43,8 +44,19 @@
   {\itshape}     % Body font
   {}             % Indent
   {\bfseries}    % Head font
-  {}            % Punctuation after head
-  {\newline}     % Space after head
+  {}             % Punctuation after head
+  % {\newline}   % Space after head
+  {0.5em}        % Space after head
+  {}             % Head specification
+
+\newtheoremstyle{breakupright}
+  {\topsep}      % Space above
+  {\topsep}      % Space below
+  {\normalfont}  % Body font: upright, not italic (for definitions)
+  {}             % Indent
+  {\bfseries}    % Head font
+  {}             % Punctuation after head
+  {0.5em}        % Space after head
   {}             % Head specification
 
 
@@ -54,8 +66,11 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{assumption}[theorem]{Assumption}
-\newtheorem{definition}[theorem]{Definition}
+\newtheorem{notation}[theorem]{Notation}
 \newtheorem{remark}[theorem]{Remark}
+
+\theoremstyle{breakupright}
+\newtheorem{definition}[theorem]{Definition}
 
 % ── Figure / table numbering by chapter ─────────────────────
 \renewcommand{\thefigure}{\thechapter.\arabic{figure}}
@@ -120,7 +135,9 @@
 
 
 % ── Personal details – edit these ───────────────────────────
-\newcommand{\thesistitle}{Hierarchical Structures in Quantum Information Science:\\The Clifford and the NPA Hierarchies}
+\newcommand{\thesistitle}{Hierarchical Structures in Quantum Information Science:\\
+% Generalisations of The Clifford Hierarchy and Applications of the NPA Hierarchy}
+The Clifford and the NPA Hierarchies}
 \newcommand{\authorname}{Aryaman Manish Kolhe}
 \newcommand{\rollnumber}{2022121002}
 \newcommand{\emailid}{
@@ -145,7 +162,7 @@ by Research
 
 
 \newcommand{\advisorname}{Professor Uttam Singh}
-\newcommand{\submissionmonthyear}{My Deadline: 24th December 2026}
+\newcommand{\submissionmonthyear}{My Deadline: 20th December 2026}
 \newcommand{\copyrightyear}{2026}
 \newcommand{\dedicatee}{Someone}
 
@@ -436,20 +453,20 @@ has been carried out under my supervision and is not submitted elsewhere for a d
 
 
 \input{content/introduction.tex}
+\input{content/preliminaries.tex}
 
 \part{The Clifford Hierarchy}
 \input{content/Part-I/1.tex}
+\input{content/Part-I/2.tex}
 
-
-
-
-\part{The Magic Resource Hierarchy}
+\part{NPA-like Hierarchies and Device-Independent Quantum Cryptography}
 \input{content/Part-II/1.tex}
 
 
 
-\part{The Hybrid-NPA Hierarchy}
-\input{content/Part-III/1.tex}
+
+% \part{The Hybrid-NPA Hierarchy}
+% \input{content/Part-III/1.tex}
 
 
 \chapter*{Conclusion}
@@ -481,10 +498,12 @@ Open problems: Hierarchy of increasingly complex quantum verification protocols.
 \bibliography{references}
 
 % \part*{Appendices}
-\appendix
-\input{content/Appendices/A.tex}
-\input{content/Appendices/B.tex}
-\input{content/Appendices/C.tex}
+
+% \TODOs{Add Appendix}
+% \appendix
+% \input{content/Appendices/A.tex}
+% \input{content/Appendices/B.tex}
+% \input{content/Appendices/C.tex}
 
 
 \end{document}

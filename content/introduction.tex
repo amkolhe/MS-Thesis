@@ -1,5 +1,24 @@
-
 \chapter{Introduction}
+
+Research in quantum information science has skyrocketed in the last few decades. Both theoretical and practical advances have been made in quantum error correction and fault-tolerance, as well as in developing cryptography with security guarantees that are based on phenomena observed in the realm of quantum mechanics. In this thesis, we explore two hierarchical structures studied in quantum information science: the Clifford hierarchy, which has applications to fault-tolerant quantum computation, and NPA-like hierarchies that can be applied to give soundness guarantees of protocols in device-independent quantum cryptography.
+
+
+\section{The Clifford Hierarchy}
+
+The Clifford hierarchy was introduced in \cite{gottesman1999quantum} as a hierarchy of gates that can be implemented fault-tolerantly using quantum teleportation as a primitive. Since then, a whole sea of results has been discovered in an effort to characterize these gates \cite{cui2017diagonal, zeng2008semi}. This class of gates has also shown itself in unexpected places, like no-go theorems in quantum error correction \cite{bravyi2013classification}. What is interesting is that many of these results are not motivated by teleportation, which makes the Clifford hierarchy (as it is defined algebraically) a useful object to study. In this document there are 2 working threads: the first is to capture the notion of approximation, and the second is to study ways to generalize the existing structure of teleportation which gives rise to a hierarchy of channels from a resource theoretic point of view.
+
+Literature on the Clifford hierarchy so far involves unitaries that are precisely in the hierarchy. However real systems might involve implementing unitaries that are some small distance away from the unitary that is intended. With this motivation in mind, we explore what it means to work with an approximate version of the Clifford hierarchy for when the objects in discussion are unitaries, and then more generally, channels. With near term systems in mind, we study these definitions with constant error first, and then with error that decreases in the size of the system. Then, taking inspiration from \cite{gosset2025multi}, we study whether the diagonal Clifford hierarchy can be approximated with mixtures of unitaries.
+
+In the second thread we study the structure of the teleportation protocol itself, and define a notion of a resource hierarchy that works on the same principle of taking a resource state and applying the map embedded in it to an unknown input state using free operations. Then we generalize this further using the language of higher order quantum maps.
+
+
+\section{NPA-like Hierarchies and their application to Device-Independent Protocols}
+
+
+
+NPA-stuff.
+
+
 Introduction goes here \ldots
 Hello, here I will write \textcolor{darkblue}{something}.
 Link to github repository: 
@@ -8,16 +27,16 @@ Link to github repository:
 
 Now I will reference some paper here \cite{werner2001all}.
 
-\section{Structure of the Thesis}
+% \section{Structure of the Thesis}
 
-Before part I: Chapter 1 (Introduction) which has a summary, explains structure of thesis with the Venn diagram (like how it is there in Napkin), and then basics
-of quantum information like postulates, cptp maps etc.
+% Before part I: Chapter 1 (Introduction) which has a summary, explains structure of thesis with the Venn diagram (like how it is there in Napkin), and then basics
+% of quantum information like postulates, cptp maps etc.
 
-Part I contains work on the Clifford Hierarchy, Approximations, Mixtures research.
-Part II contains Magic Resource Theory basics, and the resource hierarchy inspired from the clifford hierarchy.
-Part III contains the NPA hierarchy and its use for analyzing device independent cryptographic protocols like weak coin flipping.
+% Part I contains work on the Clifford Hierarchy, Approximations, Mixtures research.
+% Part II contains Magic Resource Theory basics, and the resource hierarchy inspired from the clifford hierarchy.
+% Part III contains the NPA hierarchy and its use for analyzing device independent cryptographic protocols like weak coin flipping.
 
-Appendices have basic math like linear algebra, group/ring theory, Boolean functions/fourier transform, C* algebras, Banach Alaoglu Theorem etc, Gelfand Transform etc.
+% Appendices have basic math like linear algebra, group/ring theory, Boolean functions/fourier transform, C* algebras, Banach Alaoglu Theorem etc, Gelfand Transform etc.
 
 
 
@@ -32,17 +51,5 @@ Click \href{https://github.com/amkolhe/MS-Thesis}{[here]} for the Github reposit
 
 
 
-
-
-
-\section{Quantum Information Theory}
-
-
-\subsection{Postulates}
-
-If $L = \{L_x\}$ is an instrument then $L_x$ is an instrument element or a quantum operation (or simply an operation).
-
-
-POVMs and Luder's Rule that $F_x = M_x^\dagger M_x$.
 
 

@@ -5,6 +5,7 @@
 \usepackage{mathrsfs}
 
 \usepackage[a4paper, inner=1in, outer=1in, top=1in, bottom=1in]{geometry}
+% \usepackage[a4paper, inner=1in, outer=1in, top=1in, bottom=1in, headheight=14pt]{geometry}
 
 % \usepackage[a4paper, margin=1in]{geometry}
 \usepackage{times}                  % Times New Roman font
@@ -59,3 +60,13 @@
 \allowdisplaybreaks      % allows latex to split multi-equations in align across pages
 
 \usetikzlibrary{patterns}
+
+% for bigtimes
+% \bigtimes from mathabx, without loading the whole package
+\usepackage{mathabx}
+% \DeclareFontFamily{U}{mathx}{\hyphenchar\font45}
+% \DeclareFontShape{U}{mathx}{m}{n}{
+%   <-6> mathx5 <6-7> mathx6 <7-8> mathx7 <8-9> mathx8
+%   <9-10> mathx9 <10-12> mathx10 <12-> mathx12}{}
+% \DeclareSymbolFont{mathx}{U}{mathx}{m}{n}
+% \DeclareMathSymbol{\bigtimes}{1}{mathx}{"91}

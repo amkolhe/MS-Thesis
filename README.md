@@ -1,6 +1,5 @@
 # MS-Thesis
 
-
 ## Info for me
 1. Use alias `git publish` to sync github and overleaf.
 2. If viewing the pdf, then `ctrl + left click` to go to that section in the latex code.
