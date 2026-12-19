@@ -1,12 +1,12 @@
 \chapter{Recap: Device-Independent Weak Coin Flipping}
 
-\subsubsection{DI-WCF}
-
 We start with reviewing the relevant results from \cite{arora2024improving},
 where they describe a device independent protocol for weak coin flipping
 using the GHZ nonlocal game, introduce the idea of a \emph{self-testing
 }phase, which helps reduce Bob's cheating probability, and also the
 notion of abort-phobic compositions.
+
+\section{Protocol W}
 
 \renewcommand{\thealgorithm}{W}
 \begin{algorithm}[H]
@@ -90,6 +90,8 @@ can hold multiple devices designed to play the GHZ game. Then, one
 can allow Alice to randomly test all but one device at random, and
 if these tested devices satisfy the GHZ predicate, then she will have
 some confidence that the untested device will also satisfy the predicate.
+
+\section{Improving DI-WCF Protocols with Prior Self-Testing: Protocols P and Q}
 
 With this in mind, the work \cite{arora2024improving} introduces
 \cref{alg:Protocol-P}, in which both Alice and Bob start with $n$
@@ -217,7 +219,7 @@ $j$ and run \cref{alg:Protocol-W}.
 \end{algorithm}
 
 
-\subsubsection{Abort phobic compositions for DI-WCF\label{subsec:Abort-phobic-compositions}}
+\section{Abort phobic compositions for DI-WCF\label{subsec:Abort-phobic-compositions}}
 
 As the bias in a WCF protocols depends on the maximum of the two cheating
 probabilities $p^{*}_{A}$ and $p^{*}_{B}$, the bias for \cref{alg:Protocol-P}

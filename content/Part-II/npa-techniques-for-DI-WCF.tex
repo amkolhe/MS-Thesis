@@ -16,7 +16,9 @@ these allow us to capture the existence of boxes that enforce the
 GHZ guarantee on the honest party's boxes (see \Cref{prop:Prior-Self-Test-Guarantee}).
 \end{itemize}
 
-\section{Analysis for Protocol W---Honest Alice\label{subsec:Analysis-Prot-W-Honest-Alice}}
+\section{Analysis for Protocol W}
+
+\subsection{The Honest Alice Case\label{subsec:Analysis-Prot-W-Honest-Alice}}
 
 \begin{figure}[p]
 \begin{centering}
@@ -430,7 +432,7 @@ for all levels $\ell$.
 \end{thm}
 
 
-\subsubsection{Analysis for Protocol W---Honest Bob\label{subsec:Analysis-Prot-W-Honest-Bob}}
+\subsection{The Honest Bob Case\label{subsec:Analysis-Prot-W-Honest-Bob}}
 
 \begin{figure}[h]
 \begin{centering}
@@ -473,6 +475,7 @@ corresponding to the optimal strategy) when queried with $x$.
 \item Since Alice is malicious, and this protocol is for \emph{weak
 coin flipping}, we only need to analyse the $x\oplus g=0$
 case.
+
 \begin{itemize}
 \item Alice sends bit $x$ to Bob such that $x\oplus g=0$.
 \item Given that Alice has won, Bob will perform a test at his end to see
@@ -793,7 +796,9 @@ for all levels $\ell\geq2$.
 \end{thm}
 
 
-\subsubsection{Analysis for Protocols P and Q\label{subsec:Analysis-for-Protocols-P-and-Q}}
+\section{Using Ghost Operators for analysing Protocols P and Q}
+
+\subsection{Protocol P: Honest Alice\label{subsec:Analysis-for-Protocols-P-and-Q}}
 
 In this section we discuss how to handle the guarantee an honest party
 has from implementing the prior self-testing phase as described in
@@ -1143,7 +1148,9 @@ p^{*}_{B}(\text{P},\epsilon)=\omega^{\text{Bob}}_{\qs}(\text{P},\epsilon)\leq\om
 for all levels $\ell$.
 \end{thm}
 
-\textbf{Analysis for Protocol Q:} The analysis for \cref{alg:Protocol-Q}
+\subsection{Protocol Q: Honest Bob\label{subsec:Analysis-for-Protocol-Q}}
+
+The analysis for \cref{alg:Protocol-Q}
 follows analogously. Since the analysis for honest Alice stays the
 same as in \Cref{subsec:Analysis-Prot-W-Honest-Alice}, we only consider
 the case in which Bob is honest.
@@ -1421,7 +1428,7 @@ for all levels $\ell\geq2$.
 \end{thm}
 
 
-\subsubsection{Numerical Bounds\label{subsec:Numerical-Bounds}}
+\section{Numerical Bounds\label{subsec:Numerical-Bounds}}
 
 In this section we give the numerical upper bounds computed by solving
 the respective SDPs for the winning probabilities of malicious parties

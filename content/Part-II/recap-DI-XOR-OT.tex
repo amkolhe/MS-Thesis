@@ -1,6 +1,6 @@
 \chapter{Recap: Device-Independent XOR Oblivious Transfer}
 
-\subsubsection{DI-XOR-OT}
+% \subsubsection{DI-XOR-OT}
 
 \begin{itemize}
 \item We now discuss \cite{Kundu2022deviceindependent} in which the authors
@@ -37,9 +37,12 @@ can, with a small probability, ``choose'' to perform a self-test
 to check whether the other party is operating honestly. Indeed this
 is the protocol for which both Alice and Bob have cheating probabilities
 strictly less than 1.
-\item We now discuss the trivial protocols for DI-XOR-OT.
 \end{itemize}
 
+
+\section{Trivial Protocols for DI-XOR-OT}
+
+We now discuss the trivial protocols for DI-XOR-OT.
 
 \renewcommand{\thealgorithm}{$\mathsf{OT}_1$}
 \begin{algorithm}[H]
@@ -86,6 +89,9 @@ Alice can output $y$ with probability $1$.
 Note how both \cref{alg:XOR-OT-Prot-1-fav-Bob,alg:XOR-OT-Prot-2-fav-Alice}
 are device-independent, as they are classical (and classical computation
 is trusted for our purposes).
+
+
+\section{A Semi-Device-Independent Protocol for XOR-OT}
 
 Now we discuss how one can use the magic square game (see \Cref{def:Magic-Square-Game})
 to construct a semi-device-independent protocol.
@@ -134,6 +140,8 @@ provides, which means that he can learn Alice's output with probability
 1. Similarly, a dishonest Alice can learn Bob's trit, with probability
 1, by forcing his output to be $(b_{0},b_{1},b_{2})$ such that $b_{y}=1$
 and the other two bits are 0.
+
+\section{A Fully-Device-Independent Protocol for XOR-OT}
 
 \begin{itemize}
 \item We now highlight how the work \cite{Kundu2022deviceindependent} constructed
@@ -191,7 +199,6 @@ he knows whether he is being tested or note. Similarly when Bob samples
 $c_{B}$, he sends it to Alice.
 \item This protocol is formalised as follows (see \cref{alg:XOR-OT-Prot-4}).
 \end{itemize}
-
 
 \renewcommand{\thealgorithm}{$\mathsf{OT}_4$}
 \begin{algorithm}[H]

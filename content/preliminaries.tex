@@ -53,6 +53,8 @@ Also, while $\pred$ is simply a predicate, we use the notation $\pred(a_{1},\dot
 for it.
 \end{notation}
 
+\subsection{The GHZ Game}
+
 To clarify the notion, let us revisit a three-player non-local game:
 the GHZ game. This will also prove to be crucial in subsequent discussions.
 
@@ -73,6 +75,8 @@ the GHZ game. This will also prove to be crucial in subsequent discussions.
         \]
     \end{enumerate}
 \end{definition}
+
+\subsection{The Magic Square Game}
 
 Another example of a nonlocal game is the \emph{Mermin-Peres magic
 square game}, which is played between 2 players. The ``magic square''
@@ -127,6 +131,8 @@ the players can satisfy the predicate with certainty.
 
 \section{Strategies \& Correlations}
 
+\subsection{Classical Correlations}
+
 Let us start with defining the simplest class of correlations: classical
 correlations.
 
@@ -143,6 +149,8 @@ correlations.
 
 This is formalised as follows.
 
+
+
 \begin{definition}[Classical Strategies \& Correlations $\calC_{c}$]
     \label{def:Classical-Correlations} 
     Let $(X_{i},A_{i})_{i}$ be as in \Cref{def:Nonlocal-Games}. Then a \emph{classical correlation} is specified using 
@@ -158,26 +166,32 @@ This is formalised as follows.
     is denoted by $\calC_{c}$.
 \end{definition}
 
-\begin{itemize}
-    \item In the bipartite case, this becomes $p(\veb a|\veb x)=\sum_{\lambda}\prob(a_{1}|x_{1}\lambda)\prob(a_{2}|x_{2}\lambda)\prob(\lambda)$. 
-    \item In the quantum case, shared entanglement generalises the role of shared
-    randomness, i.e. the two players are allowed to share an arbitrary
-    bipartite state $\left|\psi\right\rangle _{AB}$ and their most general
-    strategy then can be written as performing local measurements on their
-    respective systems.
-    % \item Subtleties already arise at this point:
-    % \begin{itemize}
-    % \item Can the Hilbert space be infinite dimensional or not? Does it make
-    % a difference?
-    % \item One could also model non-communicating players by simply constraining
-    % their operators to being commuting. Does this make a difference?
-    % \item Perhaps these are all the same up to some closure?
-    % \end{itemize}
-    % \item This problem, that constitutes variants of Tsirelsen's problems, has
-    % been studied extensively and we informally write the corresponding
-    % sets of correlations and mention the known relations between them.
-    % \item Quantum Correlations: {[}TODO: Update this table{]}
-\end{itemize}
+In the bipartite case, this becomes $p(\veb a|\veb x)=\sum_{\lambda}\prob(a_{1}|x_{1}\lambda)\prob(a_{2}|x_{2}\lambda)\prob(\lambda)$. 
+
+% \begin{itemize}
+%     \item 
+%     \item 
+%     % \item Subtleties already arise at this point:
+%     % \begin{itemize}
+%     % \item Can the Hilbert space be infinite dimensional or not? Does it make
+%     % a difference?
+%     % \item One could also model non-communicating players by simply constraining
+%     % their operators to being commuting. Does this make a difference?
+%     % \item Perhaps these are all the same up to some closure?
+%     % \end{itemize}
+%     % \item This problem, that constitutes variants of Tsirelsen's problems, has
+%     % been studied extensively and we informally write the corresponding
+%     % sets of correlations and mention the known relations between them.
+%     % \item Quantum Correlations: {[}TODO: Update this table{]}
+% \end{itemize}
+
+\subsection{Quantum Correlations}
+
+In the quantum case, shared entanglement generalises the role of shared
+randomness, i.e. the two players are allowed to share an arbitrary
+bipartite state $\left|\psi\right\rangle _{AB}$ and their most general
+strategy then can be written as performing local measurements on their
+respective systems.
 
 
 % % \begin{center}
@@ -353,7 +367,11 @@ $\phi(\mathfrak{1})=1$.
 \end{definition}
 
 All $C^{*}$-algebras we use are taken to be unital. We can now define
-algebraic strategies for non-local games. Below, we have $\mathfrak{f}^{(i)}_{a_{i}|x_{i}}$
+algebraic strategies for non-local games. 
+
+\subsection{Algebraic Correlations}
+
+Now, we have $\mathfrak{f}^{(i)}_{a_{i}|x_{i}}$
 play the role of $M^{(i)}_{a_{i}|x_{i}}$ and use \Cref{nota:Meas-drop-superscript}
 as before and drop the superscript for brevity.
 \begin{definition}[Commuting Algebraic Strategies \& Correlations $\calC_{\alg}$]
@@ -381,9 +399,16 @@ and the set of all such correlations is denoted by $\calC_{\alg}$.
 
 Note how since $\phi$ is a state, we have $\phi(\mathfrak{a}^{*}\mathfrak{a})\geq0$
 for all $\mathfrak{a}\in\Alg$ and $\phi(\mathfrak{1})=1$, which
-gives us a valid probability distribution $p$. With the various strategies
+gives us a valid probability distribution $p$. 
+
+\subsection{Values of a Nonlocal Game}
+
+With the various strategies
 and correlations defined, we now define the corresponding values of
 a nonlocal game.
+
+
+
 \begin{definition}[Values of a Nonlocal Game $\omega_{c},\omega_{qs},\omega_{qc},\omega_{\alg}$.]
  \label{def:Values-of-the-Game} Let $\mathsf{type}\in\{c,\qs,\qc,\alg\}$,
 $\calG$ be a non-local game and $\calC_{c},\calC_{\qs},\calC_{\qc},\calC_{\alg}$
