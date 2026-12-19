@@ -15,6 +15,7 @@
 % \usepackage{bm}
 \usepackage{booktabs}               % Better tables
 \usepackage{hyperref}               % Clickable links / refs
+\usepackage{algorithm}              % algorithm float (used for protocols in Part II)
 
 \usepackage{cleveref}
 \crefname{equation}{Eq.}{Eqs.}
@@ -27,9 +28,16 @@
 \crefname{remark}{Remark}{Remarks}
 
 \usepackage{caption}                % Custom caption formatting
+\usepackage{subfig}                 % \subfloat (side-by-side subfigures)
+\usepackage{varwidth}               % needed for cellvarwidth (multi-line table cells, from LyX)
+\makeatletter
+\newenvironment{cellvarwidth}[1][t]
+    {\begin{varwidth}[#1]{\linewidth}}
+    {\@finalstrut\@arstrutbox\end{varwidth}}
+\makeatother
 \usepackage{fancyhdr}               % Headers / footers
 \usepackage{emptypage}              % Suppress headers on blank pages
-\usepackage{tocloft}                % TOC / LOF / LOT formatting
+\usepackage[subfigure]{tocloft}     % TOC / LOF / LOT formatting ([subfigure] avoids a clash with subfig)
 \usepackage{titlesec}               % Chapter / section title styling
 \usepackage{etoolbox}               % Patching internals
 \usepackage{lipsum}                 % Dummy text – remove in real thesis

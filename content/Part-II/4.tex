@@ -1,0 +1,250 @@
+\chapter{Recap: Device-Independent XOR Oblivious Transfer}
+
+\subsubsection{DI-XOR-OT}
+
+\begin{itemize}
+\item We now discuss \cite{Kundu2022deviceindependent} in which the authors
+give a protocol for \emph{device independent XOR oblivious transfer}
+(DI-XOR-OT). For the definition of XOR oblivious transfer, see \Cref{def:XOR-OT}.
+\item The authors first discuss two trivial protocols that one can implement
+in the device-independent setting. These protocols are not useful
+directly as one of Alice or Bob is guaranteed to have a cheating probability
+equal to 1.
+\item To make DI-XOR-OT non-trivial, the authors ask whether it is possible
+to have a protocol such that the cheating probabilities of both Alice
+and Bob are strictly lesser than 1 in the device-independent case.
+\item The construction proposed uses a semi-device-independent protocol
+as a subroutine, which relies on boxes from a device designed to play
+the \emph{Peres-Mermin magic square game} (as in \Cref{def:Magic-Square-Game})
+with an optimal strategy. This protocol is analysed in the following
+scenarios: 
+\begin{itemize}
+\item \emph{The device-dependent case:} where the honest party's states
+and measurements are trusted. Here both Alice and Bob's cheating probabilities
+are strictly less than 1.
+\item \emph{The semi-device-independent case:} where the honest party's
+measurements are trusted, but the states are not. Here too, both Alice
+and Bob's cheating probabilities are strictly less than 1.
+\item \emph{The fully-device independent case:} where both the honest party's
+states and measurements are not trusted. Here, the protocol allows
+a malicious Alice or a malicious Bob to win with probability 1.
+\end{itemize}
+\item Next, to construct a fully-device independent protocol, in which both
+Alice and Bob have cheating probabilities less than 1, the authors
+use the prescribed semi-device-independent protocol and the two trivial
+protocols as subroutines, along with the idea that the honest party
+can, with a small probability, ``choose'' to perform a self-test
+to check whether the other party is operating honestly. Indeed this
+is the protocol for which both Alice and Bob have cheating probabilities
+strictly less than 1.
+\item We now discuss the trivial protocols for DI-XOR-OT.
+\end{itemize}
+
+
+\renewcommand{\thealgorithm}{$\mathsf{OT}_1$}
+\begin{algorithm}[H]
+\caption{\label{alg:XOR-OT-Prot-1-fav-Bob} A Trivial DI-XOR-OT Protocol (favoring
+Bob) \cite{Kundu2022deviceindependent} }
+
+\begin{enumerate}
+\item Alice samples bits $a_{0},a_{1}$ uniformly at random and sends them
+to Bob.
+\item Bob samples a trit $y\in\{0,1,2\}$ uniformly at random and computes
+$a_{2}:=a_{0}\oplus a_{1}$.
+\item Alice outputs $(a_{0},a_{1},a_{2}:=a_{0}\oplus a_{1})$ and Bob outputs
+$(y,a_{y})$.
+\end{enumerate}
+\end{algorithm}
+
+In \cref{alg:XOR-OT-Prot-1-fav-Bob}, a malicious Alice never sees
+Bob's trit $y$, and therefore can output the correct value of $y$
+with probability at most $1/3$. However, since Bob sees both $a_{0}$
+and $a_{1}$, a malicious Bob can output $(a_{0},a_{1},a_{2}:=a_{0}\oplus a_{1})$
+with probabilty $1$. 
+
+\renewcommand{\thealgorithm}{$\mathsf{OT}_2$}
+\begin{algorithm}[H]
+\caption{\label{alg:XOR-OT-Prot-2-fav-Alice} Another Trivial DI-XOR-OT Protocol
+(favoring Alice) \cite{Kundu2022deviceindependent}}
+
+\begin{enumerate}
+\item Bob samples a trit $y\in\{0,1,2\}$ uniformly at random and sends
+it to Alice.
+\item Alice samples bits $a_{0},a_{1}$ uniformly at random and computes
+$a_{2}:=a_{0}\oplus a_{1}$. She then sends $a_{y}$ to Bob.
+\item Alice outputs $(a_{0},a_{1},a_{2})$ and Bob outputs $(y,a_{y})$.
+\end{enumerate}
+\end{algorithm}
+
+In \cref{alg:XOR-OT-Prot-2-fav-Alice}, a malicious Bob receives only
+one bit of information from Alice (that is $a_{y}$), which means
+that at best he can play honestly to learn $a_{y}$, and guess another
+bit from $(a_{0},a_{1},a_{2})$ and get it right with probability
+at most $1/2$. However, now Alice sees $y$, which means that a malicious
+Alice can output $y$ with probability $1$.
+
+Note how both \cref{alg:XOR-OT-Prot-1-fav-Bob,alg:XOR-OT-Prot-2-fav-Alice}
+are device-independent, as they are classical (and classical computation
+is trusted for our purposes).
+
+Now we discuss how one can use the magic square game (see \Cref{def:Magic-Square-Game})
+to construct a semi-device-independent protocol.
+
+\renewcommand{\thealgorithm}{$\mathsf{OT}_3$}
+\begin{algorithm}[H]
+\caption{\label{alg:XOR-OT-Prot-3} A Semi-DI Protocol for XOR-OT (Protocol
+4 in \cite{Kundu2022deviceindependent})}
+
+Consider a bipartite quantum device (see \Cref{def:Devices-and-Boxes})
+$(\B{}_{1},\B{}_{2})$ corresponding to the optimal quantum strategy
+for the magic square game (see \Cref{def:Magic-Square-Game}). Alice
+starts with box $\B{}_{1}$, and Bob starts with box $\B{}_{2}$ from
+this device.
+\begin{enumerate}
+\item Bob samples a trit $y\in\{0,1,2\}$ uniformly at random, queries his
+box with $y$ to obtain output bits $(b_{0},b_{1},b_{2})$, such that
+$b_{2}=b_{0}\oplus b_{1}\oplus1$. Bob sends $(b_{0},b_{1},b_{2})$
+to Alice.
+\item Alice samples a trit $x\in\{0,1,2\}$ uniformly at random, and sends
+$x$ to Bob. Alice queries her box with $x$ to obtain output bits
+$(a_{0},a_{1},a_{2})$, such that $a_{2}=a_{0}\oplus a_{1}$.
+\item Alice performs checks: if $(a_{0},a_{1},a_{2})=(0,0,0)$ and Bob has
+sent $(b_{0},b_{1},b_{2})$ such that $b_{x}=1$, then she aborts.
+Otherwise, Alice outputs $(a_{0},a_{1},a_{2})$ and Bob outputs $(y,b_{x})$.
+\end{enumerate}
+\end{algorithm}
+
+Intuitively, Bob sending the bits $b_{0},b_{1},b_{2}$ is analogous
+to him ``committing'' to an input $y$. This allows Alice to send
+$x$ once $b_{0},b_{1},b_{2}$ are received.
+
+With the help of SDPs tailored to analyse this protocol, the work
+\cite{Kundu2022deviceindependent} reports that when the honest party
+trusts its states and measurements (i.e. in the device-dependent setting),
+$p^{*}_{A}(\mathsf{OT}_{3})\approx0.83333$ and $p^{*}_{B}(\mathsf{OT}_{3})\approx0.93628$.
+In the semi-device-independent setting, when the honest party can
+trust its measurements but not the state in the quantum device, the
+cheating probabilities are found to be $p^{*}_{A}(\mathsf{OT}_{3})\approx0.87268$
+and $p^{*}_{B}(\mathsf{OT}_{3})\approx0.94096$ (again, numerically
+computed using SDPs).
+
+In the fully device-independent setting, a dishonest Bob can can force
+the outcome $(a_{0},a_{1},a_{2})=(0,1,1)$ no matter which input Alice
+provides, which means that he can learn Alice's output with probability
+1. Similarly, a dishonest Alice can learn Bob's trit, with probability
+1, by forcing his output to be $(b_{0},b_{1},b_{2})$ such that $b_{y}=1$
+and the other two bits are 0.
+
+\begin{itemize}
+\item We now highlight how the work \cite{Kundu2022deviceindependent} constructed
+a fully device-independent protocol.
+\item Recall that the optimal strategy for the magic square game allows
+players to win the game with probability 1. When Alice is honest,
+while \cref{alg:XOR-OT-Prot-3} allows a malicious Bob to win all
+the time in the fully device-independent case, one can think of the
+following. Alice starts with a parameter $q_{A}\in(0,1)$, that is
+known to Bob.
+\begin{itemize}
+\item Alice samples a bit $c_{A}$ which turns out to be 0 with probability
+$1-q_{A}$ and 1 with probability $q_{A}$.
+\item If the bit $c_{A}=1$, then Alice decides to ``test'' Bob. She samples
+trits $x,y$, and queries her box with $x$ to get outcome $(a_{0},a_{1},a_{2})$,
+and sends $y$ to Bob. An honest Bob is then supposed to query his
+box with $y$, and send the output $(b_{0},b_{1},b_{2})$ to Alice.
+Alice checks if $b_{x}=a_{y}$ holds. If so, then both Alice and Bob
+run \cref{alg:XOR-OT-Prot-1-fav-Bob}, in which Alice samples a fresh
+set of bits $(a'_{0},a'_{1},a'_{2})$ and sends them all to Bob. If
+$b_{x}\neq a_{y}$ then Alice aborts.
+\item If the bit $c_{A}=0$, then Alice is okay to run \cref{alg:XOR-OT-Prot-3}
+(whether they actually run \cref{alg:XOR-OT-Prot-3} depends on Bob's
+action as will be explained momentarily).
+\item If Bob was dishonest, then he could have tampered with the boxes before
+the protocol began. Intuitively, since there is a small chance that
+he might fail the ``test'', which can happen with some probability,
+his cheating probability can be expected to be strictly less than
+1.
+\end{itemize}
+\item The same idea can be applied for security against a dishonest Alice.
+Bob starts with a parameter $q_{B}\in(0,1)$, that is known to Alice.
+\begin{itemize}
+\item Once Alice samples the bit $c_{A}$, if $c_{A}=1$, then an honest
+Bob will always pass Alice's ``test'', which means that both Alice
+and Bob run \cref{alg:XOR-OT-Prot-1-fav-Bob} (in which Bob does not
+reveal the trit he samples). Note that a malicious Alice does not
+gain anything from reporting the outcome $c_{A}=1$, as she knows
+that Bob is honest and will always pass the test.
+\item If $c_{A}=0$, then Bob samples his own bit $c_{B}$, which is 0 with
+probability $1-q_{B}$ and 1 with probability $q_{B}$. 
+\item If $c_{B}=1$, then Bob decides to ``test'' Alice. He samples trits
+$x,y$, and queries his box with $y$, to get outcome $(b_{0},b_{1},b_{2})$,
+and sends $x$ to Alice. Alice then sends bits $(a_{0},a_{1},a_{2})$
+to Bob, who checks if $b_{x}=a_{y}$. If so, then both Alice and Bob
+run \cref{alg:XOR-OT-Prot-2-fav-Alice}.
+\item If $c_{B}=0$, then Alice and Bob run \cref{alg:XOR-OT-Prot-3}.
+\item Similar to the above case, we can expect Alice's cheating probability
+to be strictly less than 1 as apriori, she does not know whether the
+device in their possession will be used for running \cref{alg:XOR-OT-Prot-3},
+or for testing.
+\end{itemize}
+\item Note that once Alice samples $c_{A}$, she sends it to Bob so that
+he knows whether he is being tested or note. Similarly when Bob samples
+$c_{B}$, he sends it to Alice.
+\item This protocol is formalised as follows (see \cref{alg:XOR-OT-Prot-4}).
+\end{itemize}
+
+
+\renewcommand{\thealgorithm}{$\mathsf{OT}_4$}
+\begin{algorithm}[H]
+\caption{\label{alg:XOR-OT-Prot-4} A Fully Device Independent Protocol for
+XOR-OT (Protocol 5 in \cite{Kundu2022deviceindependent})}
+
+Consider a bipartite quantum device (see \Cref{def:Devices-and-Boxes})
+$(\B{}_{1},\B{}_{2})$ corresponding to the optimal quantum strategy
+for the magic square game (see \Cref{def:Magic-Square-Game}). Alice
+starts with box $\B{}_{1}$, and Bob starts with box $\B{}_{2}$ from
+this device. Both Alice and Bob start with parameters $q_{A},q_{B}\in(0,1)$
+(known to both the parties).
+\begin{enumerate}
+\item Alice samples a bit $c_{A}$ which is 0 with probability $1-q_{A}$
+and 1 with probability $q_{A}$.
+\item If $c_{A}=1$:
+\begin{enumerate}
+\item Alice samples trits $x,y\in\{0,1,2\}$ uniformly at random and queries
+$\B{}_{1}$ with $x$ to get outcome $(a_{0},a_{1},a_{2})$. Alice
+sends $y$ to Bob.
+\item Bob queries $\B{}_{2}$ with $y$ to get outcome $(b_{0},b_{1},b_{2})$,
+which he then sends to Alice.
+\item If $a_{y}=b_{x}$, then Alice and Bob run \cref{alg:XOR-OT-Prot-1-fav-Bob}.
+Else Alice aborts.
+\end{enumerate}
+\item If $c_{A}=0$:
+\begin{enumerate}
+\item Bob samples a bit $c_{B}$ which is 0 with probability $1-q_{B}$
+and 1 with probability $q_{B}$.
+\item If $c_{B}=1$:
+\begin{enumerate}
+\item Bob samples trits $x,y\in\{0,1,2\}$ uniformly at random and queries
+$\B{}_{2}$ with $y$ to get outcome $(b_{0},b_{1},b_{2})$. Bob sends
+$x$ to Alice.
+\item Alice queries $\B{}_{1}$ with $x$ to get outcome $(a_{0},a_{1},a_{2})$,
+which she then sends to Bob.
+\item If $a_{y}=b_{x}$, then Alice and Bob run \cref{alg:XOR-OT-Prot-2-fav-Alice}.
+Else Bob aborts.
+\end{enumerate}
+\item If $c_{B}=0$: Both Alice and Bob run \cref{alg:XOR-OT-Prot-3}.
+\end{enumerate}
+\end{enumerate}
+\end{algorithm}
+
+It turns out that both $p^{*}_{A}(\mathsf{OT}_{4}),p^{*}_{B}(\mathsf{OT}_{4})<1$
+in the fully device-independent setting for any choice of $q_{A},q_{B}>0$
+(Theorem 4 in \cite{Kundu2022deviceindependent}). In fact, the authors
+use the NPA hierarchy to give an upper bound on Alice and Bob's cheating
+probabilities. The upper bounds reported are: $p^{*}_{A}(\mathsf{OT}_{4})\leq0.96440$
+and $p^{*}_{B}(\mathsf{OT}_{4})\leq0.99204$ for parameters\footnote{In \cite{Kundu2022deviceindependent}, different choices of $q_{A},q_{B}$
+were tried in intervals of $0.1$. The best upper bounds were obtained
+for when $q_{A}=q_{B}=0.6$.} $q_{A}=q_{B}=0.6$.
+
+In \Cref{subsec:Improving-DI-XOR-OT}, we show how the prior self-testing
+phase can be incorporated in \cref{alg:XOR-OT-Prot-4} to give protocols
+with lower cheating probabilities.

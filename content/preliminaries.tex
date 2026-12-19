@@ -125,7 +125,7 @@ the players can satisfy the predicate with certainty.
 \end{definition}
 
 
-\subsection{Strategies \& Correlations}
+\section{Strategies \& Correlations}
 
 Let us start with defining the simplest class of correlations: classical
 correlations.
@@ -215,12 +215,12 @@ This is formalised as follows.
 We now define all of these correlations formally.
 
 \begin{notation}
-    Let $\cal H$ be a Hilbert space and $A_{i},X_{i}$ be alphabets for
+    Let $\HilbertSpace$ be a Hilbert space and $A_{i},X_{i}$ be alphabets for
     $i\in[k]$. Then, if say 
     \[
     \bigg\{ M_{x_{i}}:=\{M_{a_{i}|x_{i}}:a_{i}\in A_{i}\}\bigg\}_{x_{i}\in X_{i}}
     \]
-    are projective measurements (PVMs) over $\cal H$, we write them
+    are projective measurements (PVMs) over $\HilbertSpace$, we write them
     as $\left\{ M_{a_{i}|x_{i}}:a_{i}\in A_{i}\right\} _{x_{i}\in X_{i}}$
     in short.
 \end{notation}
@@ -248,190 +248,187 @@ We now define all of these correlations formally.
     $\calC_{qa}$ is defined to be the closure of $\calC_{qs}$. 
 \end{definition}
 
-\TODOs{Aryaman stopped here}
+Here, the strategy uses a pure state and PVMs without loss of generality,
+as one can always purify a state and the measurements to get these. 
 
-% \branchcolor{darkgray}{Here, the strategy uses a pure state and PVMs without loss of generality,
-% as one can always purify a state and the measurements to get these. 
+Let us recall the GHZ game from \Cref{def:GHZ-Game}. One can verify
+that no classical strategy wins the game with probability better than
+$0.75$, while there is a quantum strategy, involving the GHZ state
+$\frac{1}{\sqrt{2}}\left(\left|000\right\rangle +\left|111\right\rangle \right)$
+and the observables $XXX,XYY,YXY,YYX$, using which the players win
+with certainty (i.e. probability $1$).
 
-% Let us recall the GHZ game from \Cref{def:GHZ-Game}. One can verify
-% that no classical strategy wins the game with probability better than
-% $0.75$, while there is a quantum strategy, involving the GHZ state
-% $\frac{1}{\sqrt{2}}\left(\left|000\right\rangle +\left|111\right\rangle \right)$
-% and the observables $XXX,XYY,YXY,YYX$, using which the players win
-% with certainty (i.e. probability $1$).
+As for the magic square game from \Cref{def:Magic-Square-Game}, two
+classical players cannot win with probability more than $8/9$. However,
+two quantum players can share 2 Bell pairs and use Pauli observables
+to win with certainty.
 
-% As for the magic square game from \Cref{def:Magic-Square-Game}, two
-% classical players cannot win with probability more than $8/9$. However,
-% two quantum players can share 2 Bell pairs and use Pauli observables
-% to win with certainty.}
-% \begin{note}
-% The fact that the GHZ game (from \Cref{def:GHZ-Game}) and the magic
-% square game (from \Cref{def:Magic-Square-Game}) both involve quantum
-% tensor product strategies that win the game with certainty will be
-% crucial in the device-independent protocols we analyse.
-% \end{note}
+The fact that the GHZ game (from \Cref{def:GHZ-Game}) and the magic
+square game (from \Cref{def:Magic-Square-Game}) both involve quantum
+tensor product strategies that win the game with certainty will be
+crucial in the device-independent protocols we analyse.
 
-% \branchcolor{darkgray}{It remains to define the infamous $\cal C_{qc}$ set.}
-% \begin{defn}[Quantum Commuting Operator Strategies \& Correlations $\cal C_{qc}$]
-% \label{def:Commuting-Correlations} Let $(X_{i},A_{i})$ be as in
-% \Cref{def:Nonlocal-Games}. Then, a \emph{quantum commuting operator
-% strategy} is specified by 
-% \begin{enumerate}
-% \item a Hilbert space $\cal H$,
-% \item a pure quantum state $\left|\psi\right\rangle $ on $\cal H$, and
-% \item for each $i$, PVMs $\left\{ M^{(i)}_{a_{i}|x_{i}}:a_{i}\in A_{i}\right\} _{x_{i}\in X_{i}}$
-% acting on $\cal H$ that satisfy 
-% \[
-% [M^{(i)}_{a_{i}|x_{i}},M^{(i)}_{a_{j}|x_{j}}]=0
-% \]
-%  for all $i\neq j$.
-% \end{enumerate}
-% The corresponding correlation is given by 
-% \[
-% p(\veb a|\veb x):=\left\langle \psi\right|M^{(i)}_{a_{1}|x_{1}}\dots M^{(i)}_{a_{k}|x_{k}}\left|\psi\right\rangle .
-% \]
-% The set of all such correlations is defined to be $\cal C_{qc}$. 
+It remains to define the infamous $\calC_{qc}$ set.
 
-% \end{defn}
+\begin{definition}[Quantum Commuting Operator Strategies \& Correlations $\calC_{qc}$]
+\label{def:Commuting-Correlations} Let $(X_{i},A_{i})$ be as in
+\Cref{def:Nonlocal-Games}. Then, a \emph{quantum commuting operator
+strategy} is specified by 
+\begin{enumerate}
+\item a Hilbert space $\HilbertSpace$,
+\item a pure quantum state $\left|\psi\right\rangle $ on $\HilbertSpace$, and
+\item for each $i$, PVMs $\left\{ M^{(i)}_{a_{i}|x_{i}}:a_{i}\in A_{i}\right\} _{x_{i}\in X_{i}}$
+acting on $\HilbertSpace$ that satisfy 
+\[
+[M^{(i)}_{a_{i}|x_{i}},M^{(i)}_{a_{j}|x_{j}}]=0
+\]
+ for all $i\neq j$.
+\end{enumerate}
+The corresponding correlation is given by 
+\[
+p(\veb a|\veb x):=\left\langle \psi\right|M^{(i)}_{a_{1}|x_{1}}\dots M^{(i)}_{a_{k}|x_{k}}\left|\psi\right\rangle .
+\]
+The set of all such correlations is defined to be $\calC_{qc}$. 
 
-% \begin{notation}
-% \label{nota:Meas-drop-superscript}When no confusion arises, we slightly
-% abuse the notation and drop the superscript and write $M_{a_{i}|x_{i}}$
-% instead of $M^{(i)}_{a_{i}|x_{i}}$.
-% \end{notation}
+\end{definition}
+
+\begin{notation}
+\label{nota:Meas-drop-superscript}When no confusion arises, we slightly
+abuse the notation and drop the superscript and write $M_{a_{i}|x_{i}}$
+instead of $M^{(i)}_{a_{i}|x_{i}}$.
+\end{notation}
 
 
 % \subsection{$C^{*}$-Algebras, Commuting Algebraic Strategies and Correlations\label{subsec:-Algebras--Commuting-Algebraic}}
+\section{\texorpdfstring{$C^{*}$}{C*}-Algebras, Commuting Algebraic Strategies and Correlations}\label{subsec:-Algebras--Commuting-Algebraic}
 
-% \branchcolor{darkgray}{Just as a quantum strategy consists of Hilbert spaces, operators on
-% these spaces and a state, one can define such strategies a bit more
-% generally in terms of what are called algebraic strategies. Before
-% we define these, we give the necessary background on $C^{*}$-algebras.
-% }
-% \begin{itemize}
-% \item \textbf{Banach space.} Let $\cal S:=(V,\|\cdot\|)$ be a normed vector
-% space over $\mathbb{C}$. If $V$ is complete, that is every Cauchy
-% sequence on it converges in $V$, then $\cal S$ is called a \emph{Banach
-% space}. 
-% \item \textbf{Banach Algebra.} A Banach space $\cal S$ (as above) forms
-% a \emph{Banach algebra} $\Alg'$ if $\Alg'$ additionally specifies
-% a multiplication map from $V\times V$ to $V$ that is (i) associative,
-% i.e. $(\mathfrak{a}\mathfrak{b})\mathfrak{c}=\mathfrak{a}(\mathfrak{b}\mathfrak{c})$,
-% (ii) distributive with respect to scalar multiplication and vector
-% addition, i.e. $(\lambda\mathfrak{a})\mathfrak{b}=\lambda(\mathfrak{ab}),\mathfrak{a}(\lambda\mathfrak{b})=\lambda(\mathfrak{ab})$
-% and $\mathfrak{a}(\mathfrak{b}+\mathfrak{c})=\mathfrak{a}\mathfrak{b}+\mathfrak{a}\mathfrak{c},(\mathfrak{a}+\mathfrak{b})\mathfrak{c}=\mathfrak{a}\mathfrak{c}+\mathfrak{b}\mathfrak{c}$,
-% and (iii) submultiplicative, i.e. $\|\mathfrak{a}\mathfrak{b}\|\leq\|\mathfrak{a}\|\|\mathfrak{b}\|$
-% for all $\mathfrak{a},\mathfrak{b},\mathfrak{c}\in V$ and $\lambda\in\mathbb{C}$.
-% If a Banach algebra $\cal S$ has an identity element $\mathfrak{1}$
-% (i.e. $\mathfrak{1}\mathfrak{a}=\mathfrak{a}\mathfrak{1}=\mathfrak{a}$
-% for all $\mathfrak{a}\in V$) and $\|\mathfrak{1}\|=1$, then it is
-% said to be \emph{unital}.
-% \item \textbf{Involution.} Let $\Alg'$ be a Banach algebra (as above).
-% Then, an \emph{involution} is defined to be the operation that takes
-% an element $\mathfrak{a}\in V$ and maps it to $\mathfrak{a}^{*}\in V$
-% such that it is: (i) conjugate linear, i.e. $(\mathfrak{a}+\lambda\mathfrak{b})^{*}=\mathfrak{a}^{*}+\bar{\lambda}\mathfrak{b}^{*}$,
-% (ii) anti-multiplicative, i.e. $(\mathfrak{a}\mathfrak{b})^{*}=\mathfrak{b}^{*}\mathfrak{a}^{*}$,
-% and (iii) involutive, i.e. $(\mathfrak{a}^{*})^{*}=\mathfrak{a}$. 
-% \end{itemize}
-% To avoid notational clutter, we use $\mathfrak{a}\in\Alg'$ to denote
-% an element $\mathfrak{a}\in V$ in the vector space associated with
-% the algebra. 
+Just as a quantum strategy consists of Hilbert spaces, operators on
+these spaces and a state, one can define such strategies a bit more
+generally in terms of what are called algebraic strategies. Before
+we define these, we give the necessary background on $C^{*}$-algebras.
 
-% \branchcolor{darkgray}{With these notions in place, we can now define $C^{*}$-algebras. }
+\begin{itemize}
+\item \textbf{Banach space.} Let $\cal S:=(V,\|\cdot\|)$ be a normed vector
+space over $\mathbb{C}$. If $V$ is complete, that is every Cauchy
+sequence on it converges in $V$, then $\cal S$ is called a \emph{Banach
+space}. 
+\item \textbf{Banach Algebra.} A Banach space $\cal S$ (as above) forms
+a \emph{Banach algebra} $\Alg'$ if $\Alg'$ additionally specifies
+a multiplication map from $V\times V$ to $V$ that is (i) associative,
+i.e. $(\mathfrak{a}\mathfrak{b})\mathfrak{c}=\mathfrak{a}(\mathfrak{b}\mathfrak{c})$,
+(ii) distributive with respect to scalar multiplication and vector
+addition, i.e. $(\lambda\mathfrak{a})\mathfrak{b}=\lambda(\mathfrak{ab}),\mathfrak{a}(\lambda\mathfrak{b})=\lambda(\mathfrak{ab})$
+and $\mathfrak{a}(\mathfrak{b}+\mathfrak{c})=\mathfrak{a}\mathfrak{b}+\mathfrak{a}\mathfrak{c},(\mathfrak{a}+\mathfrak{b})\mathfrak{c}=\mathfrak{a}\mathfrak{c}+\mathfrak{b}\mathfrak{c}$,
+and (iii) submultiplicative, i.e. $\|\mathfrak{a}\mathfrak{b}\|\leq\|\mathfrak{a}\|\|\mathfrak{b}\|$
+for all $\mathfrak{a},\mathfrak{b},\mathfrak{c}\in V$ and $\lambda\in\mathbb{C}$.
+If a Banach algebra $\cal S$ has an identity element $\mathfrak{1}$
+(i.e. $\mathfrak{1}\mathfrak{a}=\mathfrak{a}\mathfrak{1}=\mathfrak{a}$
+for all $\mathfrak{a}\in V$) and $\|\mathfrak{1}\|=1$, then it is
+said to be \emph{unital}.
+\item \textbf{Involution.} Let $\Alg'$ be a Banach algebra (as above).
+Then, an \emph{involution} is defined to be the operation that takes
+an element $\mathfrak{a}\in V$ and maps it to $\mathfrak{a}^{*}\in V$
+such that it is: (i) conjugate linear, i.e. $(\mathfrak{a}+\lambda\mathfrak{b})^{*}=\mathfrak{a}^{*}+\bar{\lambda}\mathfrak{b}^{*}$,
+(ii) anti-multiplicative, i.e. $(\mathfrak{a}\mathfrak{b})^{*}=\mathfrak{b}^{*}\mathfrak{a}^{*}$,
+and (iii) involutive, i.e. $(\mathfrak{a}^{*})^{*}=\mathfrak{a}$. 
+\end{itemize}
+To avoid notational clutter, we use $\mathfrak{a}\in\Alg'$ to denote
+an element $\mathfrak{a}\in V$ in the vector space associated with
+the algebra. 
 
-% \begin{defn}[(Unital) $C^{*}$-Algebras \& States]
-% \label{def:CStar-Algebras} A \emph{$C^{*}$-algebra} $\Alg$ is
-% a Banach algebra $\Alg'$  together with an involution ($*:\mathfrak{a}\mapsto\mathfrak{a}^{*}$
-% for $\mathfrak{a}\in\Alg$) that satisfies the $C^{*}$-identity,
-% $\|\mathfrak{a}\mathfrak{a}^{*}\|=\|\mathfrak{a}\|^{2}$ for all $\mathfrak{a}\in\Alg$.
-% A $C^{*}$-algebra $\Alg$ is said to be \emph{unital} if its underlying
-% Banach algebra $\Alg'$ is unital.
+With these notions in place, we can now define $C^{*}$-algebras.
 
-% A \emph{state} on a $C^{*}$-algebra $\Alg$ is a linear functional
-% $\phi:\Alg\to\mathbb{C}$ that is: (i) positive: $\phi(\mathfrak{a}^{*}\mathfrak{a})\geq0$
-% for all $\mathfrak{a}\in\Alg$, and (ii) satisfies normalisation:
-% $\phi(\mathfrak{1})=1$.
-% \end{defn}
+\begin{definition}[(Unital) $C^{*}$-Algebras \& States]
+\label{def:CStar-Algebras} A \emph{$C^{*}$-algebra} $\Alg$ is
+a Banach algebra $\Alg'$  together with an involution ($*:\mathfrak{a}\mapsto\mathfrak{a}^{*}$
+for $\mathfrak{a}\in\Alg$) that satisfies the $C^{*}$-identity,
+$\|\mathfrak{a}\mathfrak{a}^{*}\|=\|\mathfrak{a}\|^{2}$ for all $\mathfrak{a}\in\Alg$.
+A $C^{*}$-algebra $\Alg$ is said to be \emph{unital} if its underlying
+Banach algebra $\Alg'$ is unital.
 
-% \branchcolor{darkgray}{All $C^{*}$-algebras we use are taken to be unital. We can now define
-% algebraic strategies for non-local games. Below, we have $\mathfrak{f}^{(i)}_{a_{i}|x_{i}}$
-% play the role of $M^{(i)}_{a_{i}|x_{i}}$ and use \Cref{nota:Meas-drop-superscript}
-% as before and drop the superscript for brevity. }
-% \begin{defn}[Commuting Algebraic Strategies \& Correlations $\cal C_{\alg}$]
-% \label{def:Alg-Strat-NL-Games} Let $(X_{i},A_{i})$ be as in \Cref{def:Nonlocal-Games}.
-% A \emph{commuting algebraic strategy} is specified by $(\Alg,\phi)$
-% where $\Alg$ is a $C^{*}$ algebra, whose elements are \emph{generated}
-% by
-% \[
-% \mathscr{F}:=\bigcup_{i}\left\{ \mathfrak{f}_{a_{i}|x_{i}}:a_{i}\in A_{i},x_{i}\in X_{i}\right\} \cup\{\mathfrak{1}\}
-% \]
-% subject to the \emph{relations} $R$: for each $i\in[k]$
-% \begin{enumerate}
-% \item $\mathfrak{f}_{a_{i}|x_{i}}=\mathfrak{f}^{*}_{a_{i}|x_{i}}$\hfill{}(self-adjointness),
-% \item $\mathfrak{f}_{a_{i}|x_{i}}\mathfrak{f}_{a'_{i}|x_{i}}=\delta_{a_{i},a_{i}'}\mathfrak{f}_{a_{i}|x_{i}}$\hfill{}(orthogonality),
-% \item $\sum_{a_{i}}\mathfrak{f}_{a_{i}|x_{i}}=\mathfrak{1}$\hspace*{\fill}(normalisation),
-% \item for all distinct $i,j\in[k]$,\hspace*{\fill}(commutation relations),
-% \[
-% [\mathfrak{f}_{a_{i}|x_{i}},\mathfrak{f}_{a_{j}|x_{j}}]=0,
-% \]
-% \end{enumerate}
-% and $\phi:\Alg\to\mathbb{C}$ is a state. The corresponding correlation
-% is given by $p(\veb a|\veb x):=\phi(\mathfrak{f}_{a_{1}|x_{1}}\dots\mathfrak{f}_{a_{k}|x_{k}})$
-% and the set of all such correlations is denoted by $\cal C_{\alg}$.
-% \end{defn}
+A \emph{state} on a $C^{*}$-algebra $\Alg$ is a linear functional
+$\phi:\Alg\to\mathbb{C}$ that is: (i) positive: $\phi(\mathfrak{a}^{*}\mathfrak{a})\geq0$
+for all $\mathfrak{a}\in\Alg$, and (ii) satisfies normalisation:
+$\phi(\mathfrak{1})=1$.
+\end{definition}
 
-% \branchcolor{darkgray}{Note how since $\phi$ is a state, we have $\phi(\mathfrak{a}^{*}\mathfrak{a})\geq0$
-% for all $\mathfrak{a}\in\Alg$ and $\phi(\mathfrak{1})=1$, which
-% gives us a valid probability distribution $p$. With the various strategies
-% and correlations defined, we now define the corresponding values of
-% a nonlocal game. }
-% \begin{defn}[Values of a Nonlocal Game $\omega_{c},\omega_{qs},\omega_{qc},\omega_{\alg}$.]
-%  \label{def:Values-of-the-Game} Let $\mathsf{type}\in\{c,\qs,\qc,\alg\}$,
-% $\cal G$ be a non-local game and $\cal C_{c},\cal C_{\qs},\cal C_{\qc},\cal C_{\alg}$
-% be the corresponding classical, quantum spatial, quantum commuting,
-% and algebraic correlations. Then, the \emph{value of the game} $\cal G$
-% is defined as
-% \[
-% \omega_{\mathsf{type}}:=\sup_{p\in\cal C_{\mathsf{type}}}\omega(\cal G,p).
-% \]
-% \end{defn}
+All $C^{*}$-algebras we use are taken to be unital. We can now define
+algebraic strategies for non-local games. Below, we have $\mathfrak{f}^{(i)}_{a_{i}|x_{i}}$
+play the role of $M^{(i)}_{a_{i}|x_{i}}$ and use \Cref{nota:Meas-drop-superscript}
+as before and drop the superscript for brevity.
+\begin{definition}[Commuting Algebraic Strategies \& Correlations $\calC_{\alg}$]
+\label{def:Alg-Strat-NL-Games} Let $(X_{i},A_{i})$ be as in \Cref{def:Nonlocal-Games}.
+A \emph{commuting algebraic strategy} is specified by $(\Alg,\phi)$
+where $\Alg$ is a $C^{*}$ algebra, whose elements are \emph{generated}
+by
+\[
+\mathscr{F}:=\bigcup_{i}\left\{ \mathfrak{f}_{a_{i}|x_{i}}:a_{i}\in A_{i},x_{i}\in X_{i}\right\} \cup\{\mathfrak{1}\}
+\]
+subject to the \emph{relations} $R$: for each $i\in[k]$
+\begin{enumerate}
+\item $\mathfrak{f}_{a_{i}|x_{i}}=\mathfrak{f}^{*}_{a_{i}|x_{i}}$\hfill{}(self-adjointness),
+\item $\mathfrak{f}_{a_{i}|x_{i}}\mathfrak{f}_{a'_{i}|x_{i}}=\delta_{a_{i},a_{i}'}\mathfrak{f}_{a_{i}|x_{i}}$\hfill{}(orthogonality),
+\item $\sum_{a_{i}}\mathfrak{f}_{a_{i}|x_{i}}=\mathfrak{1}$\hspace*{\fill}(normalisation),
+\item for all distinct $i,j\in[k]$,\hspace*{\fill}(commutation relations),
+\[
+[\mathfrak{f}_{a_{i}|x_{i}},\mathfrak{f}_{a_{j}|x_{j}}]=0,
+\]
+\end{enumerate}
+and $\phi:\Alg\to\mathbb{C}$ is a state. The corresponding correlation
+is given by $p(\veb a|\veb x):=\phi(\mathfrak{f}_{a_{1}|x_{1}}\dots\mathfrak{f}_{a_{k}|x_{k}})$
+and the set of all such correlations is denoted by $\calC_{\alg}$.
+\end{definition}
 
-% \begin{lem}[Upper bounding the quantum commuting value; $\omega_{\qc}\le\omega_{\alg}$]
-% \label{lem:Upper-Bounds-on-Wqc-NL-Games} Let $(X_{i},A_{i})$ be
-% as in \Cref{def:Nonlocal-Games}. Then, the correlations produced
-% by a quantum commuting strategy can be produced by a commuting algebraic
-% strategy, i.e. $C_{\qc}\subseteq C_{\alg}$, which implies $\omega_{\qc}\le\omega_{\alg}$.
-% \end{lem}
+Note how since $\phi$ is a state, we have $\phi(\mathfrak{a}^{*}\mathfrak{a})\geq0$
+for all $\mathfrak{a}\in\Alg$ and $\phi(\mathfrak{1})=1$, which
+gives us a valid probability distribution $p$. With the various strategies
+and correlations defined, we now define the corresponding values of
+a nonlocal game.
+\begin{definition}[Values of a Nonlocal Game $\omega_{c},\omega_{qs},\omega_{qc},\omega_{\alg}$.]
+ \label{def:Values-of-the-Game} Let $\mathsf{type}\in\{c,\qs,\qc,\alg\}$,
+$\calG$ be a non-local game and $\calC_{c},\calC_{\qs},\calC_{\qc},\calC_{\alg}$
+be the corresponding classical, quantum spatial, quantum commuting,
+and algebraic correlations. Then, the \emph{value of the game} $\calG$
+is defined as
+\[
+\omega_{\mathsf{type}}:=\sup_{p\in\calC_{\mathsf{type}}}\omega(\calG,p).
+\]
+\end{definition}
 
-% \branchcolor{blue}{\begin{proof}
-% It suffices to show that for every quantum commuting operator strategy,
-% there is an commuting algebraic strategy with the same correlation.
-% Concretely, given a quantum commuting operator strategy $(\ket{\psi},\{M_{a_{i}|x_{i}}\})$
-% on a Hilbert space, define the set of generators 
-% \[
-% \mathscr{F}:=\{\fk f_{a_{i}|x_{i}}:a_{i}\in A_{i},x_{i}\in X_{i}\}\cup\{\fk 1\}
-% \]
-% where $\fk f_{a_{i}|x_{i}}:=M_{a_{i}|x_{i}}$. The relations $R$
-% in \Cref{def:Alg-Strat-NL-Games} are directly satisfied as $M_{a_{i}|x_{i}}$
-% come from projective measurements, which gives us the $C^{*}$-algebra
-% $\Alg\subseteq\cal B(\cal H)$ generated by $\mathscr{F}$ that satisfies
-% relations in $R$. To construct the state $\phi:\Alg\to\mathbb{C}$,
-% define $\phi(\cdot):=\bra{\psi}(\cdot)\ket{\psi}$. The set of correlations
-% produced by this algebraic strategy is the same as that produced by
-% the quantum commuting one, i.e.
-% \[
-% p(\veb a|\veb x)=\left\langle \psi\right|M^{(i)}_{a_{1}|x_{1}}\dots M^{(i)}_{a_{k}|x_{k}}\left|\psi\right\rangle =\phi(\mathfrak{f}_{a_{1}|x_{1}}\dots\mathfrak{f}_{a_{k}|x_{k}}).
-% \]
-% \end{proof}
+\begin{lemma}[Upper bounding the quantum commuting value; $\omega_{\qc}\le\omega_{\alg}$]
+\label{lem:Upper-Bounds-on-Wqc-NL-Games} Let $(X_{i},A_{i})$ be
+as in \Cref{def:Nonlocal-Games}. Then, the correlations produced
+by a quantum commuting strategy can be produced by a commuting algebraic
+strategy, i.e. $C_{\qc}\subseteq C_{\alg}$, which implies $\omega_{\qc}\le\omega_{\alg}$.
+\end{lemma}
 
-% }
+\begin{proof}
+It suffices to show that for every quantum commuting operator strategy,
+there is an commuting algebraic strategy with the same correlation.
+Concretely, given a quantum commuting operator strategy $(\ket{\psi},\{M_{a_{i}|x_{i}}\})$
+on a Hilbert space, define the set of generators 
+\[
+\mathscr{F}:=\{\fk f_{a_{i}|x_{i}}:a_{i}\in A_{i},x_{i}\in X_{i}\}\cup\{\fk 1\}
+\]
+where $\fk f_{a_{i}|x_{i}}:=M_{a_{i}|x_{i}}$. The relations $R$
+in \Cref{def:Alg-Strat-NL-Games} are directly satisfied as $M_{a_{i}|x_{i}}$
+come from projective measurements, which gives us the $C^{*}$-algebra
+$\Alg\subseteq\cal B(\cal H)$ generated by $\mathscr{F}$ that satisfies
+relations in $R$. To construct the state $\phi:\Alg\to\mathbb{C}$,
+define $\phi(\cdot):=\bra{\psi}(\cdot)\ket{\psi}$. The set of correlations
+produced by this algebraic strategy is the same as that produced by
+the quantum commuting one, i.e.
+\[
+p(\veb a|\veb x)=\left\langle \psi\right|M^{(i)}_{a_{1}|x_{1}}\dots M^{(i)}_{a_{k}|x_{k}}\left|\psi\right\rangle =\phi(\mathfrak{f}_{a_{1}|x_{1}}\dots\mathfrak{f}_{a_{k}|x_{k}}).
+\]
+\end{proof}
 
-% \branchcolor{darkgray}{For readers familiar with the GNS construction: it turns out that
-% the converse also holds true. That is, for any commuting algebraic
-% strategy for a nonlocal game, one can construct a quantum commuting
-% operator strategy which achieves the same correlation. That is, the
-% commuting algebraic value of a nonlocal game is the same as its quantum
-% commuting value.}
+For readers familiar with the GNS construction: it turns out that
+the converse also holds true. That is, for any commuting algebraic
+strategy for a nonlocal game, one can construct a quantum commuting
+operator strategy which achieves the same correlation. That is, the
+commuting algebraic value of a nonlocal game is the same as its quantum
+commuting value.
 
 
 

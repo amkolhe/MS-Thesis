@@ -1,0 +1,184 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.markings,calc,backgrounds}
+
+%---------------- Colour palette ----------------
+% One colour per role:
+\definecolor{alicec}{HTML}{0F8B80}   % teal        -- Alice (box, her wires, keywords)
+\definecolor{bobc}{HTML}{1F5FBF}     % deep blue   -- Bob (box, his wires)
+\definecolor{qcol}{HTML}{2E3A4F}     % dark slate  -- quantum: wires, devices, box labels
+\definecolor{inkgray}{HTML}{3C4655}  % dark grey   -- classical messages and text
+\definecolor{panel}{HTML}{F3F5F7}    % light grey background panel
+\colorlet{measfill}{qcol}            % solid dark fill of measurement triangles
+\colorlet{qtext}{qcol}               % quantum labels
+
+%---------------- Font sizes (absolute, in pt) ----------------
+% Drawn at final printed size (about 13.5 x 10 cm): insert it unscaled.
+\newcommand{\pwfont}{\fontsize{9}{10.5}\selectfont}              % main text
+\newcommand{\pwsmall}{\fontsize{7.5}{9}\selectfont}              % labels
+\newcommand{\pwhead}{\fontsize{10}{12}\selectfont\bfseries}      % Alice / Bob
+
+\tikzset{
+  midarrow/.style={
+    postaction={decorate},
+    decoration={markings,
+      mark=at position #1 with {\arrow{Stealth[length=1.8mm,width=1.5mm]}}}
+  },
+  midarrow/.default=0.5,
+  alicebox/.style={draw=alicec, line width=1pt, rounded corners=4pt, fill=white},
+  bobbox/.style={draw=bobc, line width=1pt, rounded corners=4pt, fill=white},
+  header/.style={font=\pwhead},
+  qwire/.style={draw=qcol, line width=1.4pt},   % thicker than classical messages (0.7pt)
+  meas/.style={draw=qcol, fill=measfill, line width=0.6pt, rounded corners=1pt},
+  prep/.style={draw=qcol, fill=qcol!8, line width=0.9pt, rounded corners=1.5pt},
+  awire/.style={draw=inkgray, line width=0.7pt, rounded corners=2pt},  % classical: Alice <-> her box
+  bwire/.style={draw=inkgray, line width=0.7pt, rounded corners=2pt},  % classical: Bob <-> his boxes
+  msg/.style={draw=inkgray, line width=0.7pt},
+  pill/.style={inner sep=1.2pt, font=\pwsmall, text=inkgray},   % plain message label
+  lbl/.style={font=\pwsmall, text=inkgray},
+  atxt/.style={anchor=west, text=inkgray},
+}
+
+% Pseudocode keywords and comments
+\newcommand{\kw}[1]{\textbf{\textcolor{alicec}{#1}}}
+\newcommand{\cmt}[1]{\textcolor{gray}{\pwsmall // #1}}
+
+%---------------- Layout parameters (cm) ----------------
+\def\AR{5.0}     % Alice's right edge (left edge is 0)
+\def\BL{6.2}     % Bob's left edge
+\def\BR{8.45}    % Bob's right edge
+\def\Bot{-7.95}  % bottom of the party boxes (top is 0)
+\def\BoxY{0.72}  % height of the \square_i labels
+\def\Wire{1.05}  % y of the GHZ triangle's base
+\def\TW{0.42}    % half-width of a measurement triangle
+\def\TH{0.45}    % height of a measurement triangle
+\def\Xm{5.6}     % arrowhead column for Alice <-> Bob messages
+\def\XA{-0.2}    % arrowhead column for Alice <-> box 1
+\def\XB{8.8}     % arrowhead column for Bob <-> boxes 2, 3
+
+% Small rounded square naming a box: #1 = x of the wire, #2 = label
+\newcommand{\boxsym}[2]{%
+  \draw[draw=qcol, line width=0.8pt, fill=white, rounded corners=1pt]
+       (#1+0.12,\BoxY-0.13) rectangle (#1+0.38,\BoxY+0.13);
+  \node[text=qtext, font=\pwsmall, anchor=west] at (#1+0.38,\BoxY-0.1) {$#2$};
+}
+% Arrowhead centred on a fixed x, so heads pointing either way line up in a column.
+% \tipR{x}{y}: points right;  \tipL{x}{y}: points left.  (0.09 cm = half the head length)
+\newcommand{\tipR}[2]{\draw[msg, -{Stealth[length=1.8mm,width=1.5mm]}] ({#1+0.03},#2) -- ({#1+0.09},#2);}
+\newcommand{\tipL}[2]{\draw[msg, -{Stealth[length=1.8mm,width=1.5mm]}] ({#1-0.03},#2) -- ({#1-0.09},#2);}
+% Classical message between Alice and Bob: #1 = y, #2 = R (to Bob) or L (to Alice), #3 = label
+\newcommand{\cmsg}[3]{%
+  \draw[msg] (\AR,#1) -- (\BL,#1);
+  \csname tip#2\endcsname{\Xm}{#1}
+  \node[pill, above=1.5pt] at (\Xm,#1) {#3};
+}
+
+% Measurement device: #1 = x of centre, #2 = y of top edge
+\newcommand{\measdev}[2]{%
+  \draw[meas] (#1-\TW,#2) -- (#1+\TW,#2) -- (#1,#2-\TH) -- cycle;
+}
+
+\begin{document}
+\begin{tikzpicture}[font=\pwfont]
+
+  % Indentation levels for Alice's pseudocode
+  \def\La{0.12} \def\Lb{0.45} \def\Lc{0.78}
+
+  %================ Shared GHZ device on top ================
+  \draw[prep] (-1.4,\Wire) -- (5.0,\Wire+0.42) -- (11.4,\Wire) -- cycle;
+  \node[text=qtext, font=\pwsmall\bfseries] at (5.0,\Wire+0.15) {tripartite GHZ device};
+
+  %---------------- Parties ----------------
+  \draw[alicebox] (0,\Bot) rectangle (\AR,0);
+  \draw[bobbox]   (\BL,\Bot) rectangle (\BR,0);
+  \node[header, text=alicec] at ({\AR/2},0.3) {Alice};
+  \node[header, text=bobc]   at ({(\BL+\BR)/2},0.3) {Bob};
+
+  % output of Alice
+  \draw[draw=alicec, line width=1pt, -{Stealth[length=2mm,width=1.8mm]}]
+       (0.5,\Bot) -- (0.5,\Bot-0.6);
+  \node[pill, anchor=west] at (0.62,\Bot-0.32) {out};
+
+  %---------------- Alice ----------------
+  \node[atxt] at (\La,-0.3)  {$x, r \leftarrow \{0,1\}$};
+  \node[atxt] at (\La,-1.45) {$s := a \oplus x \cdot r$};
+  \node[atxt] at (\La,-3.05) {$\mathrm{coin} := x \oplus g$};
+  \node[atxt] at (\La,-3.45) {\kw{if} $\mathrm{coin} = 1$ \kw{then}};
+  \node[atxt] at (\Lb,-3.85) {$y, z \leftarrow \{0,1\}$ s.t.\ $x \oplus y \oplus z = 1$};
+  \node[atxt] at (\Lb,-4.25) {\kw{send} $y, z$};
+  % ... Bob queries his boxes (y,z -> b,c) ...
+  \node[atxt] at (\Lb,-6.15) {\kw{receive} $b, c$};
+  \node[atxt] at (\Lb,-6.55) {\kw{if} $a \oplus b \oplus c \neq xyz \oplus 1$ \kw{then}};
+  \node[atxt] at (\Lc,-6.95) {out $:=$ reject};
+  \node[atxt] at (\Lb,-7.35) {\kw{else} out $:=$ accept};
+  \node[atxt] at (\La,-7.7) {\kw{else} out $:=$ accept \ \textcolor{gray}{\pwsmall($\mathrm{coin} = 0$)}};
+
+  %---------------- Bob ----------------
+  \node[text=inkgray] at ({(\BL+\BR)/2},-2.05) {$g \leftarrow \{0,1\}$};
+  \node[text=inkgray] at ({(\BL+\BR)/2},-3.05) {$\mathrm{coin} := x \oplus g$};
+  \node[text=gray, font=\pwsmall] at ({(\BL+\BR)/2},-3.45) {(assume $\mathrm{coin} = 1$)};
+
+  %---------------- Messages between parties ----------------
+  \cmsg{-1.75}{R}{$s$}
+  \cmsg{-2.25}{L}{$g$}
+  \cmsg{-2.7}{R}{$x$}
+  \cmsg{-4.25}{R}{$y, z$}
+  \cmsg{-6.15}{L}{$b, c$}
+
+  %================ Box 1 (Alice's) ================
+  \def\xa{-0.85}
+  \draw[qwire] (\xa,-0.65) -- (\xa,\Wire);
+  \measdev{\xa}{-0.65}
+  \draw[awire] (0,-0.65) -- (\xa+\TW,-0.65);
+  \tipL{\XA}{-0.65}  \node[lbl, above=0pt] at (\XA,-0.65) {$x$};
+  \draw[awire] (\xa,-0.65-\TH) -- (\xa,-1.2) -- (0,-1.2);
+  \tipR{\XA}{-1.2}   \node[lbl, above=0pt] at (\XA,-1.2) {$a$};
+  \boxsym{\xa}{1}
+
+  %================ Bob's boxes 2 and 3 ================
+  \def\xb{9.35}
+  \def\xc{10.5}
+  % box 2: y in, b out
+  \draw[qwire] (\xb,-4.25) -- (\xb,\Wire);
+  \measdev{\xb}{-4.25}
+  \draw[bwire] (\BR,-4.25) -- (\xb-\TW,-4.25);
+  \tipR{\XB}{-4.25}  \node[lbl, above=0pt] at (\XB,-4.25) {$y$};
+  \draw[bwire] (\xb,-4.7) -- (\xb,-4.85) -- (\BR,-4.85);
+  \tipL{\XB}{-4.85}  \node[lbl, above=0pt] at (\XB,-4.85) {$b$};
+  \boxsym{\xb}{2}
+  % box 3: z in, c out
+  \draw[qwire] (\xc,-5.3) -- (\xc,\Wire);
+  \measdev{\xc}{-5.3}
+  \draw[bwire] (\BR,-5.3) -- (\xc-\TW,-5.3);
+  \tipR{\XB}{-5.3}   \node[lbl, above=0pt] at (\XB,-5.3) {$z$};
+  \draw[bwire] (\xc,-5.75) -- (\xc,-5.9) -- (\BR,-5.9);
+  \tipL{\XB}{-5.9}   \node[lbl, above=0pt] at (\XB,-5.9) {$c$};
+  \boxsym{\xc}{3}
+
+  %================ Legend (two rows along the bottom, right of "out") ================
+  \begin{scope}[shift={(1.7,-8.4)}, font=\pwsmall]
+    % row 1: quantum
+    \draw[prep] (0,-0.15) -- (0.36,-0.15) -- (0.18,0.15) -- cycle;
+    \node[anchor=west, text=inkgray] at (0.42,0) {Prepare quantum device};
+    \draw[meas] (3.75,0.15) -- (4.11,0.15) -- (3.93,-0.15) -- cycle;
+    \node[anchor=west, text=inkgray] at (4.17,0) {Measurements};
+    \draw[qwire] (6.3,0) -- (6.75,0);
+    \node[anchor=west, text=inkgray] at (6.81,0) {Quantum messages};
+    % row 2: classical
+    % one small box per party, in their own colours
+    \draw[draw=alicec, line width=0.8pt, rounded corners=1pt, fill=white]
+         (0.0,-0.64) rectangle (0.27,-0.37);
+    \draw[draw=bobc, line width=0.8pt, rounded corners=1pt, fill=white]
+         (0.36,-0.64) rectangle (0.63,-0.37);
+    \node[anchor=west, text=inkgray] at (0.7,-0.5) {Classical algorithms};
+    \draw[msg, -{Stealth[length=1.6mm,width=1.4mm]}] (3.7,-0.5) -- (4.15,-0.5);
+    \node[anchor=west, text=inkgray] at (4.17,-0.5) {Classical messages};
+  \end{scope}
+
+  %================ Background panel ================
+  \begin{scope}[on background layer]
+    \fill[panel, rounded corners=7pt] (-1.6,-9.2) rectangle (11.6,1.65);
+  \end{scope}
+
+\end{tikzpicture}
+\end{document}

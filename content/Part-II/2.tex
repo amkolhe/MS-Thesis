@@ -1,0 +1,314 @@
+\chapter{Recap: Device-Independent Weak Coin Flipping}
+
+\subsubsection{DI-WCF}
+
+We start with reviewing the relevant results from \cite{arora2024improving},
+where they describe a device independent protocol for weak coin flipping
+using the GHZ nonlocal game, introduce the idea of a \emph{self-testing
+}phase, which helps reduce Bob's cheating probability, and also the
+notion of abort-phobic compositions.
+
+\renewcommand{\thealgorithm}{W}
+\begin{algorithm}[H]
+\caption{\label{alg:Protocol-W} DI-WCF with the GHZ Game \cite{arora2024improving}}
+
+Consider a tripartite quantum device (see \Cref{def:Devices-and-Boxes})
+$(\B{}_{1},\B{}_{2},\B{}_{3})$ corresponding to the optimal quantum
+strategy for the GHZ game (see \Cref{def:GHZ-Game}). Alice starts
+with box $\B{}_{1}$, and Bob starts with two boxes $\B{}_{2},\B{}_{3}$,
+from this device. 
+\begin{enumerate}
+\item Alice uniformly samples an input bit $x$ and queries her box to get
+outcome $a$. She also uniformly samples a bit $r$, computes $s:=a\oplus x.r$,
+and sends $s$ to Bob.
+\item Bob uniformly samples a bit $g$ and sends it to Alice.
+\item Alice sends $x$ to Bob, and both parties compute the coin $c:=x\oplus g$.
+\item The losing party performs an additional test.
+\begin{enumerate}
+\item If $c=0$, then Bob tests Alice as follows:
+\begin{enumerate}
+\item Alice sends $a$ to Bob, who checks if $s=a$ or $s=a\oplus x$. If
+not, then he aborts.
+\item Bob samples bits $y,z$ uniformly, such that $x\oplus y\oplus z=1$,
+and queries his boxes with them to obtain output bits $b,c$. If $a\oplus b\oplus c\neq x.y.z\oplus1$,
+then he aborts.
+\end{enumerate}
+\item \label{enu:Protocol-W-Alice-Test}If $c=1$, then Alice tests Bob
+as follows:
+\begin{enumerate}
+\item Alice uniformly samples bits $y,z$ such that $x\oplus y\oplus z=1$,
+and sends them to Bob, who queries his boxes with them. Bob sends
+the output bits $b,c$ to Alice.
+\item Alice aborts if $a\oplus b\oplus c\neq x.y.z\oplus1$.
+\end{enumerate}
+\end{enumerate}
+\item If neither Alice nor Bob abort, then both accept the value of the
+coin $c$ as the outcome of the protocol.
+\end{enumerate}
+\end{algorithm}
+
+In \Cref{alg:Protocol-W}, Alice starts with one box, and Bob starts
+with two boxes. The idea is that in the honest case, all the boxes
+hold the right states and measurements to win the GHZ game with probability
+$1$. In case one party is being dishonest, if it does win, then it
+has to convince the honest party that it did not deviate from the
+original protocol by taking part in the tests. 
+
+\emph{Honest Bob scenario.} When Bob is honest (and Alice is malicious),
+Alice needs to prove that she did indeed use her box's input and output
+to compute the commitment $s$. Her cheating probability turns out
+to be $p^{*}_{A}(\text{W})=\cos^{2}(\pi/8)\approx0.8536$. 
+
+\emph{Honest Alice scenario.} When Alice is honest (and Bob is malicious),
+Bob can cheat by lying about $g$, or, more importantly, Bob can tamper
+with Alice's box before the protocol begins. If he does tamper with
+Alice's box, then one might think that the probability with which
+he passes Alice's test reduces. However, it turns out that regardless
+of whether Alice does her test or not (i.e. \cref{enu:Protocol-W-Alice-Test}
+in \cref{alg:Protocol-W}), Bob's cheating probability remains the
+same, i.e. $p^{*}_{B}(\text{W})=0.75$. 
+
+Now, if there was a way that Alice had the guarantee that her box
+follows an optimal strategy for the GHZ game, then one may expect
+Bob's cheating strategies to become more restricted. To discuss this
+idea, it helps to introduce some terminology.
+
+\emph{Terminology.} If a quantum device has three boxes, all that
+have the input and output alphabets that correspond to the GHZ game,
+then we say that this device is \emph{designed to play the GHZ game},
+or is a \emph{GHZ device}. A device designed to play a \emph{non-local
+game with perfect completeness} (i.e. the commuting quantum value
+is $1$) is said to be \emph{tested} when all the boxes are queried
+according to the game's input distribution, and the game's predicate
+is evaluated. The test \emph{passes} if the predicate is true, and
+otherwise it is said to have\emph{ failed}.
+
+For the case in which Alice is honest, in \cref{alg:Protocol-W} there
+is no guarantee on which state her box is holding. To get some kind
+of guarantee on the box she uses in the protocol, both Alice and Bob
+can hold multiple devices designed to play the GHZ game. Then, one
+can allow Alice to randomly test all but one device at random, and
+if these tested devices satisfy the GHZ predicate, then she will have
+some confidence that the untested device will also satisfy the predicate.
+
+With this in mind, the work \cite{arora2024improving} introduces
+\cref{alg:Protocol-P}, in which both Alice and Bob start with $n$
+devices designed for the GHZ game, out of which Alice holds one box
+from each of the $n$ devices. 
+
+She uniformly samples an index $j$, and asks Bob to send all the
+boxes he has, except for the ones in the $j$-th device. Alice then
+ensures that the boxes cannot communicate, say by shielding them,
+and then performs a \emph{GHZ test }on the $n-1$ devices in her possession
+(by querying them and checking if the GHZ predicate is satisfied).
+If any of these tests fail, then Alice aborts immediately, because
+if Bob was honest, then all the $n-1$ devices in her possession should
+have passed the test with certainty. We call this the \emph{prior
+self-testing }phase to avoid confusion with the self-test that takes
+place in \cref{alg:Protocol-W} (see \cref{enu:Protocol-W-Alice-Test}).
+
+\renewcommand{\thealgorithm}{P}
+\begin{algorithm}[H]
+\caption{\label{alg:Protocol-P} DI-WCF with Prior Self-Testing by Alice \cite{arora2024improving}}
+
+Alice and Bob start with $n$ devices designed to play the GHZ game,
+where the $i$-th device is denoted by the tuple of boxes $(\B{}^{(i)}_{1},\B{}^{(i)}_{2},\B{}^{(i)}_{3})$
+for $i\in[n]$. At the beginning, Alice holds $\B{}^{(i)}_{1}$ for
+all $i\in[n]$, and Bob holds the rest.
+\begin{enumerate}
+\item Alice uniformly samples an index $j\leftarrow[n]$, and sends it to
+Bob.
+\item Bob sends boxes $\B{}^{(i)}_{2},\B{}^{(i)}_{3}$ to Alice, for all
+$i\in[n]\backslash\{j\}$.
+\item Alice performs the GHZ test on all devices $(\B{}^{(i)}_{1},\B{}^{(i)}_{2},\B{}^{(i)}_{3})$
+for all $i\in[n]\backslash\{j\}$. If any of these fail the GHZ predicate,
+then she aborts.
+\item Alice announces to Bob that the tests passed, and they use device
+$j$ and run \cref{alg:Protocol-W}.
+\end{enumerate}
+\end{algorithm}
+
+Intuitively, in the limit of testing infinite devices, one might expect
+the prior self-testing phase to give us this guarantee with certainty.
+However, in any concrete realisation, there can only be finitely many
+tests. The following result from \cite{arora2024improving} computes
+an exact error bound on the probability that the $j$th device will
+pass the test, when finitely many devices are tested in the prior
+self-test phase. In fact, their result works for any non-local game
+with perfect completeness.
+
+Consider $n\in\mathbb{Z}^{+}$ devices designed to play a non-local
+game $\cal G=(\left\{ S_{i}\right\} ^{k}_{i=1},\mu,\pred)$ (see \Cref{def:Nonlocal-Games};
+where $\mu$ is the input distribution and $\pred$ is the predicate)
+with perfect completeness (i.e. $\omega_{\qc}(\cal G)=1$). Denote
+the $i$-th device by $(\B{}^{(i)}_{1},\dots\B{}^{(i)}_{k})$. Further,
+consider two parties Alice and Bob where Alice holds the first $\ell<k$
+boxes for each device (i.e. $\left\{ \B{}^{(i)}_{1},\dots\B{}^{(i)}_{\ell}\right\} _{i\in[k]}$)
+while Bob holds the rest. 
+
+\emph{Prior self-test performed by Alice.} Alice uniformly samples
+an index $j\leftarrow[n]$ and sends it to Bob. Bob sends all but
+the $j$th device's boxes (i.e. $\{\B{}^{(i)}_{\ell+1},\dots\B{}^{(i)}_{k}\}_{i\in[k]\backslash\{j\}}$)
+to Alice. Alice tests (using $\cal G$) all but $j$th device (i.e.
+$\{\B{}^{(i)}_{1},\dots\B{}^{(i)}_{k}\}_{i\in[k]\backslash\{j\}}$).
+If all tests pass, the prior self-test passes.
+
+\emph{Prior self-test performed by Bob. }Analogous to the statement
+above---now Bob samples $j$ and Alice sends the boxes.
+\begin{note}
+It is important that the prior self-test guarantee can be given to
+either Alice or Bob, but not both. As shown in \cite{bansal2024impossibility},
+two distrustful parties cannot perform self-testing in a way that
+gives such a guarantee. 
+
+\end{note}
+
+\begin{proposition}[\textit{\emph{Prior Self-Test Guarantee (Prop. 23 paraphrased; \cite{arora2024improving})}}]
+\label{prop:Prior-Self-Test-Guarantee}Let $0<\epsilon<1$ and assume
+the prior self-test passes. Then, with probability at most $\le1/(n\cdot\epsilon)$
+the $j$th box fails to satisfy 
+\begin{equation}
+\sum_{\veb{x,\veb a}}\mu(\veb x)\ \pred(\veb a,\veb x)\ p(\veb a|\veb x)\geq1-\epsilon\label{eq:Prior-Self-Test-Guarantee}
+\end{equation}
+where $p(\veb a|\veb x)$ denotes the joint probability that on input
+$x_{i}$, $a_{i}$ was produced by the $j$th device (i.e. $a_{i}\leftarrow\MeasureBox(\B{}^{(j)}_{i},x_{i})$)
+for all $i\in[k]$.
+\end{proposition}
+
+In other words, if the prior self-test succeeds, then the party that
+performed it can assume (with a small probability of failure) that
+if all the boxes in the $j$-th device are queried according to the
+game's input distribution, then the probability that the predicate
+is true will be at least $1-\epsilon$.
+
+While \cite{arora2024improving} prove \Cref{prop:Prior-Self-Test-Guarantee},
+they are unable to fully analyse protocols using the prior-self testing.
+\emph{Under continuity conjectures},\footnote{For \cref{alg:Protocol-P}, a revision of \cite{arora2024improving}
+claims to have the full analysis for finite dimensional adversaries.} they show that in the limit $n\to\infty$, Bob's cheating probability
+now drops to $p^{*}_{B}(\text{P})\approx0.667$. Naturally, for honest
+Bob, Alice's cheating probability is still $p^{*}_{A}(\text{P})\approx0.8536$
+(the same as that in \cref{alg:Protocol-W}). One might now wonder
+if allowing Bob to use the prior self-testing phase helps reduce Alice's
+cheating probability. \cref{alg:Protocol-Q} does exactly that, but
+it turns out that it does not provide better security guarantees than
+\cref{alg:Protocol-W}. That is, $p^{*}_{A}(\text{Q})=p^{*}_{A}(\text{W})\approx0.8536$
+and $p^{*}_{B}(\text{Q})=p^{*}_{B}(\text{W})=0.75$. Recovering these
+results without any conjectures/simplifying assumptions, even in the
+$n\to\infty$ limit, remained open. 
+
+\renewcommand{\thealgorithm}{Q}
+\begin{algorithm}[H]
+\caption{\label{alg:Protocol-Q} DI-WCF with Prior Self-Testing by Bob \cite{arora2024improving}}
+
+Alice and Bob start with $n$ devices designed to play the GHZ game,
+where the $i$-th device is denoted by the tuple of boxes $(\B{}^{(i)}_{1},\B{}^{(i)}_{2},\B{}^{(i)}_{3})$
+for $i\in[n]$. At the beginning, Alice holds $\B{}^{(i)}_{1}$ for
+all $i\in[n]$, and Bob holds the rest.
+\begin{enumerate}
+\item Bob uniformly samples an index $j\leftarrow[n]$, and sends it to
+Alice.
+\item Alice sends boxes $\B{}^{(i)}_{1}$ to Bob, for all $i\in[n]\backslash\{j\}$.
+\item Bob performs the GHZ test on all devices $(\B{}^{(i)}_{1},\B{}^{(i)}_{2},\B{}^{(i)}_{3})$
+for all $i\in[n]\backslash\{j\}$. If any of these fail the GHZ predicate,
+then he aborts.
+\item Bob announces to Alice that the tests passed, and they use device
+$j$ and run \cref{alg:Protocol-W}.
+\end{enumerate}
+\end{algorithm}
+
+
+\subsubsection{Abort phobic compositions for DI-WCF\label{subsec:Abort-phobic-compositions}}
+
+As the bias in a WCF protocols depends on the maximum of the two cheating
+probabilities $p^{*}_{A}$ and $p^{*}_{B}$, the bias for \cref{alg:Protocol-P}
+stays the same as that of \cref{alg:Protocol-W}. One use the asymmetry
+in \cref{alg:Protocol-W,alg:Protocol-P,alg:Protocol-Q} to reduce
+this bias.
+
+The work \cite{arora2024improving} also introduced a new technique
+to compose weak coin flipping protocols called \emph{abort phobic
+compositions}. As \cref{alg:Protocol-W} (as well as \cref{alg:Protocol-P,alg:Protocol-Q})
+are asymmetric, one party is always at an advantage. We say that the
+protocol is \emph{polarised} towards Alice (resp. Bob), if Alice's
+(resp. Bob's) cheating probability is higher. In the context of compositions,
+we write $\text{P}_{A}$ to denote \cref{alg:Protocol-P}, as it is
+polarised towards Alice, and write $\text{P}_{B}$ to denote: \cref{alg:Protocol-P}
+but with the roles of Alice and Bob swapped (i.e, now Bob holds a
+single box from each device, and performs the prior self-testing phase).
+Similarly, for the other protocols, \cref{alg:Protocol-W,alg:Protocol-Q},
+the subscripts $A$ and $B$ demarcate towards which party the protocol
+is polarised. 
+
+To reduce Alice's and Bob's cheating probabilities, one can use the
+idea of compositions. In \emph{standard compositions}, for example
+if we compose \cref{alg:Protocol-Q} with \cref{alg:Protocol-P},
+then we first run \cref{alg:Protocol-Q}, which is in fact $\text{Q}_{A}$
+as it is polarised towards Alice. Then, if Alice wins, we run protocol
+$\text{P}_{A}$, and if she loses, then we run protocol $\text{P}_{B}$.
+This way, if Bob loses in the first round, there is still some chance
+he can win in the second round. In this single-round composition with
+\cref{alg:Protocol-Q,alg:Protocol-P}, whoever wins the first round
+gets the better polarity in the second round, and whoever wins the
+second round, wins the whole protocol. In standard compositions, in
+case Bob detects that Alice has cheated, instead of aborting the protocol,
+he declares himself the winner, and both Alice and Bob run the next
+protocol in the composition, which is now polarised towards Bob. In
+this situation, it is said that Bob is being \emph{lenient} (denoted
+by $L$) with Alice, as he is giving her another chance to play (and
+maybe even win), even though she got caught cheating. When both Alice
+and Bob are lenient on each other, this composition is denoted by
+$\Comp{}^{LL}(\text{Q},\text{P})$. 
+
+It is easy to compose the cheating probabilities in standard compositions.
+For instance, in the above example, if $p^{*}_{A}(\text{P}_{A})=\alpha$
+and $p^{*}_{B}(\text{P}_{A})=\beta$, then by symmetry we have $p^{*}_{A}(\text{P}_{B})=\beta$.
+Moreover, if $p^{*}_{A}(\text{Q}_{A})=\alpha'$, then, when Bob is
+lenient on Alice and $p^{*}_{A}(\text{Q}_{A})=\alpha'$, we can compute
+Alice's cheating probability which is, 
+\[
+p^{*}_{A}(\Comp{}^{LL}(\text{Q},\text{P}))=\alpha\cdot\alpha'+\beta\cdot(1-\alpha').
+\]
+
+See the text given in blue in \Cref{fig:Compositions-WCF} for how
+to compute Alice's cheating probability when Bob is lenient.
+
+\begin{figure}
+\begin{centering}
+\includegraphics{figures/13_Preliminaries_WCF_compositions}
+\par\end{centering}
+\caption{\label{fig:Compositions-WCF} A malicious Alice's cheating probability
+for when the composition is standard (i.e. Bob is lenient), and when
+it is abort-phobic (i.e. Bob is strict).}
+\end{figure}
+
+In abort phobic compositions, if Bob is not lenient on Alice (i.e.
+he is being \emph{strict}, denoted by $\bot$), then if he detects
+that Alice has cheated, he aborts the protocol immediately and no
+further rounds are played. This puts a tighter restriction on Alice's
+cheating probability as, if she cheats too much and gets caught, then
+her payoff is essentially $0$. Here, it turns out that Alice's cheating
+strategy in the first round also becomes an SDP, as she optimises
+over a new objective function, which involves Bob's winning probability.
+In other words, in the standard composition, if Alice's winning probability
+is $\alpha'$ in the first round (see \Cref{fig:Compositions-WCF}),
+then Bob's winning probability is $1-\alpha'$. However, in abort
+phobic compositions, now we have 3 probabilities, Alice's winning
+probability $v_{A}$, Bob's winning probability $v_{B}$, and the
+probability that Bob aborts $v_{\bot}$. Note that if Bob was being
+lenient, then $v_{\bot}$would be $0$. To compute Alice's cheating
+probability in the composed protocol (denoted by $\Comp{}^{L\bot}(\text{Q},\text{P})$,
+as Bob is being strict) we need to maximise the following objective
+function (over the so called \emph{cheat vector} $(v_{A},v_{B},v_{\bot})$),
+\[
+p^{*}_{A}(\Comp{}^{L\bot}(\text{Q},\text{P}))=\max_{v_{A},v_{B},v_{\bot}}\alpha.v_{A}+\beta.v_{B}+0.v_{\bot}.
+\]
+Here the maximisation is done over the cheating probabilities $v_{A},v_{B},v_{\bot}$.
+The numbers $\alpha,\beta$ are from protocols $\text{P}_{A},\text{P}_{B}$
+which are run at the leaves.
+
+In \cite{arora2024improving}, after composing \cref{alg:Protocol-Q}
+with itself many times, keeping Alice lenient and Bob strict, and
+then using \cref{alg:Protocol-P} at the end, Alice and Bob's cheating
+probabilities were reported to converge to around $0.791044$. We
+emphasise again, that these results were under continuity conjectures/assumptions
+on the adversary.

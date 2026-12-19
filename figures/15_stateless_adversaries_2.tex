@@ -1,0 +1,43 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,backgrounds}
+
+% ---- palette (same as the other figures) ----
+\definecolor{alicec}{HTML}{0F8B80}   % teal       -- Alice / referee
+\definecolor{qcol}{HTML}{2E3A4F}     % dark slate -- quantum
+\definecolor{inkgray}{HTML}{3C4655}  % classical messages / text
+\definecolor{panel}{HTML}{F3F5F7}    % background panel
+
+\newcommand{\pwfont}{\fontsize{9}{11}\selectfont}
+\newcommand{\pwsmall}{\fontsize{7.5}{9}\selectfont}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\pwfont,
+    cmsg/.style={draw=inkgray, line width=0.7pt, -{Stealth[length=5pt,width=4pt]}},
+    qwire/.style={draw=qcol, line width=1.4pt},
+    lbl/.style={text=inkgray, inner sep=1.5pt},
+  ]
+  % prepare-state triangle: #1 left x, #2 right x, #3 apex x, #4 base y, #5 apex y
+  \newcommand{\prep}[5]{%
+    \draw[qcol, line width=1pt, fill=qcol!8, line join=round]
+         (#1,#4) -- (#3,#5) -- (#2,#4) -- cycle;
+    \node[text=qcol] at (#3,{#4+0.45}) {$|\psi\rangle$};}
+  % measurement triangle (tip down): #1 centre x, #2 top y, #3 label
+  \newcommand{\meas}[3]{%
+    \fill[qcol, line join=round] (#1-0.5,#2) -- (#1+0.5,#2) -- (#1,#2-0.75) -- cycle;}
+  \prep{-3.3}{3.7}{0.2}{0}{1.0}
+  \newcommand{\branch}[2]{%
+    \draw[qwire] (#1,0) -- (#1,-1.2);
+    \meas{#1}{-1.2}{M_{#2}}
+    \draw[cmsg] (#1-1.25,-1.38) -- node[lbl, above] {$x_{#2}$} (#1-0.38,-1.38);
+    \draw[cmsg, rounded corners=4pt] (#1,-1.95) |- node[lbl, below, pos=0.75] {$a_{#2}$} (#1-1.05,-2.45);}
+  \branch{-2.4}{1}
+  \branch{0.2}{2}
+  \branch{3.1}{k}
+  \node[text=inkgray] at (1.55,-1.38) {$\cdots$};
+  \begin{scope}[on background layer]
+    \fill[panel, rounded corners=6pt] (-4.4,-3.35) rectangle (4.4,1.3);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

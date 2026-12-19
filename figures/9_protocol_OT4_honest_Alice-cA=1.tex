@@ -1,0 +1,145 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,backgrounds}
+
+%---------------- Colour palette (same as the protocol figures) ----------------
+\definecolor{alicec}{HTML}{0F8B80}   % teal       -- honest Alice (boxes, keywords, transcripts)
+\definecolor{qcol}{HTML}{2E3A4F}     % dark slate -- quantum: wires, devices, register labels
+\definecolor{inkgray}{HTML}{3C4655}  % dark grey  -- classical messages and text
+\definecolor{panel}{HTML}{F3F5F7}    % light grey background panel
+
+%---------------- Font sizes (absolute, in pt) ----------------
+% Drawn at final printed size: insert it unscaled.
+\newcommand{\pwfont}{\fontsize{9}{10.5}\selectfont}
+\newcommand{\pwsmall}{\fontsize{7.5}{9}\selectfont}
+\newcommand{\pwhead}{\fontsize{10}{12}\selectfont\bfseries}
+
+\providecommand{\ket}[1]{\lvert #1 \rangle}
+
+\tikzset{
+  alicebox/.style={draw=alicec, line width=1pt, rounded corners=4pt, fill=white},
+  algname/.style={anchor=west, text=alicec, font=\pwhead},
+  qwire/.style={draw=qcol, line width=1.4pt},      % quantum: thicker than classical
+  meas/.style={draw=qcol, fill=qcol, line width=0.6pt, rounded corners=1pt},
+  prep/.style={draw=qcol, fill=qcol!8, line width=0.9pt, rounded corners=1.5pt},
+  msg/.style={draw=inkgray, line width=0.7pt, rounded corners=2pt},
+  pill/.style={inner sep=1.2pt, font=\pwsmall, text=inkgray},
+  atxt/.style={anchor=west, text=inkgray},
+  tau/.style={draw=alicec, line width=0.9pt, -{Stealth[length=2mm,width=1.8mm]}},
+}
+
+% Pseudocode keywords (Alice's colour)
+\newcommand{\kw}[1]{\textbf{\textcolor{alicec}{#1}}}
+
+%---------------- Layout parameters (cm) ----------------
+\def\AR{5.0}     % right edge of Alice's algorithm boxes (left edge is 0)
+\def\Cx{0.85}    % where each box's content starts (right of the name)
+\def\Xm{6.4}     % column where every message arrowhead is centred
+\def\Wire{0.9}   % y of the state-preparation triangle's base
+\def\RegY{0.6}   % height of the register labels
+\def\TW{0.8}     % half-width of a measurement triangle
+\def\TH{0.8}     % height of a measurement triangle
+\def\xBox{8.0}   % wire of box 1 (Alice's box, now on Bob's side)
+\def\xBB{10.4}   % wire of Bob's register BB'
+
+% Arrowhead centred on a fixed x, so heads pointing either way line up in a column.
+\newcommand{\tipR}[2]{\draw[msg, -{Stealth[length=1.8mm,width=1.5mm]}] ({#1+0.03},#2) -- ({#1+0.09},#2);}
+\newcommand{\tipL}[2]{\draw[msg, -{Stealth[length=1.8mm,width=1.5mm]}] ({#1-0.03},#2) -- ({#1-0.09},#2);}
+% Measurement with its projector in white: #1 = x of centre, #2 = y of top edge, #3 = projector
+\newcommand{\measdev}[3]{%
+  \draw[meas] (#1-\TW,#2) -- (#1+\TW,#2) -- (#1,#2-\TH) -- cycle;
+  \node[text=white, font=\fontsize{7.5}{9}\selectfont, inner sep=0pt] at (#1,#2-0.27) {$#3$};
+}
+% Small square naming a box: #1 = x of the wire, #2 = number
+\newcommand{\boxsym}[2]{%
+  \draw[draw=qcol, line width=0.8pt, fill=white, rounded corners=1pt]
+       (#1+0.12,\RegY-0.13) rectangle (#1+0.38,\RegY+0.13);
+  \node[text=qcol, font=\pwsmall, anchor=west] at (#1+0.38,\RegY-0.06) {$#2$};
+}
+% Alice's algorithm box: #1 = top y, #2 = bottom y, #3 = name (top-left corner)
+\newcommand{\algbox}[3]{%
+  \draw[alicebox] (0,#2) rectangle (\AR,#1);
+  \node[algname] at (0.1,#1-0.35) {#3};
+}
+% Transcript passed down: #1 = top y, #2 = bottom y, #3 = label
+\newcommand{\taupass}[3]{%
+  \draw[tau] (0.5,#1) -- (0.5,#2);
+  \node[atxt, font=\pwsmall] at (0.65,{(#1+#2)/2}) {#3};
+}
+
+\begin{document}
+\begin{tikzpicture}[font=\pwfont]
+
+  %================ Malicious Bob's state preparation ================
+  \draw[prep] (6.9,\Wire) -- (9.1,\Wire+1.05) -- (11.3,\Wire) -- cycle;
+  \node[text=qcol, font=\pwsmall\bfseries] at (9.1,\Wire+0.17) {arbitrary state};
+  \node[text=qcol, font=\fontsize{11}{13}\selectfont] at (9.1,\Wire+0.62) {$\ket{\psi}$};
+  \boxsym{\xBox}{1}
+  \node[text=qcol, font=\pwsmall, anchor=west] at (\xBB+0.1,\RegY) {$BB'$};
+
+  %================ Honest Alice ================
+  \node[font=\pwhead, text=alicec] at ({\AR/2},0.4) {Alice};
+
+  % ---- A_1 ----
+  \algbox{0}{-1.72}{$\mathcal{A}_1$}
+  \node[atxt, anchor=base west] at (\Cx,-0.43) {$c_A \mathrel{\underset{\scriptscriptstyle q_A}{\leftarrow}} \{0,1\}$};
+  \node[atxt] at (\Cx,-0.98)      {\kw{if} $c_A = 1$ \kw{then}};
+  \node[atxt] at (\Cx+0.33,-1.38) {$x \leftarrow \{0,1,2\}$};
+  \taupass{-1.72}{-2.3}{$\tau_1 := (c_A, x)$}
+
+  % ---- A_2 ----
+  \algbox{-2.3}{-3.5}{$\mathcal{A}_2$}
+  \node[atxt] at (\Cx,-2.65) {$y \leftarrow \{0,1,2\}$};
+  \taupass{-3.5}{-4.15}{$\tau_2 := (c_A, x, a, y)$}
+
+  % ---- A_3 ----
+  \algbox{-4.15}{-6.0}{$\mathcal{A}_3$}
+  \node[atxt] at (\Cx,-4.5)       {\kw{if} $a_y = b_x$ \kw{then}};
+  \node[atxt] at (\Cx+0.33,-4.95) {out $:=$ accept};
+  \node[atxt] at (\Cx,-5.4)       {\kw{else}};
+  \node[atxt] at (\Cx+0.33,-5.75) {out $:=$ reject};
+  % output
+  \draw[draw=alicec, line width=1pt, -{Stealth[length=2mm,width=1.8mm]}]
+       (0.5,-6.0) -- (0.5,-6.65);
+  \node[pill, anchor=west] at (0.6,-6.35) {out};
+
+  %================ Box 1: x in, a out ================
+  \draw[qwire] (\xBox,\Wire) -- (\xBox,-1.38);
+  \measdev{\xBox}{-1.38}{\Pi^{A}_{a|x}}
+  \draw[msg] (\AR,-1.38) -- (\xBox-\TW,-1.38);
+  \tipR{\Xm}{-1.38}  \node[pill, above=1.5pt] at (\Xm,-1.38) {$x$};
+  \draw[msg] (\xBox,-1.38-\TH) -- (\xBox,-2.65) -- (\AR,-2.65);
+  \tipL{\Xm}{-2.65}  \node[pill, above=1.5pt] at (\Xm,-2.65) {$a = (a_0, a_1, a_2)$};
+
+  %================ Bob's register BB': y in, b out ================
+  \draw[qwire] (\xBB,\Wire) -- (\xBB,-3.15);
+  \measdev{\xBB}{-3.15}{\Pi^{BB'}_{b|y}}
+  \draw[msg] (\AR,-3.15) -- (\xBB-\TW,-3.15);
+  \tipR{\Xm}{-3.15}  \node[pill, above=1.5pt] at (\Xm,-3.15) {$y$};
+  \draw[msg] (\xBB,-3.15-\TH) -- (\xBB,-4.5) -- (\AR,-4.5);
+  \tipL{\Xm}{-4.5}   \node[pill, above=1.5pt] at (\Xm,-4.5) {$b = (b_0, b_1, b_2)$};
+
+  %================ Legend (two rows, right of "out") ================
+  \begin{scope}[shift={(1.6,-6.9)}, font=\pwsmall]
+    % row 1: quantum
+    \draw[prep] (0,-0.15) -- (0.36,-0.15) -- (0.18,0.15) -- cycle;
+    \node[anchor=west, text=inkgray] at (0.42,0) {Prepare quantum state};
+    \draw[meas] (3.6,0.15) -- (3.96,0.15) -- (3.78,-0.15) -- cycle;
+    \node[anchor=west, text=inkgray] at (4.02,0) {Measurements};
+    \draw[qwire] (6.55,0) -- (7.0,0);
+    \node[anchor=west, text=inkgray] at (7.06,0) {Quantum messages};
+    % row 2: classical
+    \draw[draw=alicec, line width=0.8pt, rounded corners=1pt, fill=white]
+         (0.05,-0.64) rectangle (0.32,-0.37);
+    \node[anchor=west, text=inkgray] at (0.42,-0.5) {Classical algorithms};
+    \draw[draw=inkgray, line width=0.7pt, -{Stealth[length=1.6mm,width=1.4mm]}] (3.55,-0.5) -- (4.0,-0.5);
+    \node[anchor=west, text=inkgray] at (4.02,-0.5) {Classical messages};
+  \end{scope}
+
+  %================ Background panel ================
+  \begin{scope}[on background layer]
+    \fill[panel, rounded corners=7pt] (-0.35,-7.8) rectangle (11.65,2.2);
+  \end{scope}
+
+\end{tikzpicture}
+\end{document}

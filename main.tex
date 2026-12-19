@@ -67,10 +67,24 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{assumption}[theorem]{Assumption}
 \newtheorem{notation}[theorem]{Notation}
+\newtheorem{note}[theorem]{Note}
+\newtheorem{example}[theorem]{Example}
 \newtheorem{remark}[theorem]{Remark}
+% Short names used by LyX-exported chapters (same counter and style as above)
+\newtheorem{thm}[theorem]{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{rem}[theorem]{Remark}
 
 \theoremstyle{breakupright}
 \newtheorem{definition}[theorem]{Definition}
+\newtheorem{defn}[theorem]{Definition}
+
+\crefname{thm}{Theorem}{Theorems}
+\crefname{lem}{Lemma}{Lemmas}
+\crefname{prop}{Proposition}{Propositions}
+\crefname{rem}{Remark}{Remarks}
+\crefname{defn}{Definition}{Definitions}
 
 % ── Figure / table numbering by chapter ─────────────────────
 \renewcommand{\thefigure}{\thechapter.\arabic{figure}}
@@ -461,6 +475,10 @@ has been carried out under my supervision and is not submitted elsewhere for a d
 
 \part{NPA-like Hierarchies and Device-Independent Quantum Cryptography}
 \input{content/Part-II/1.tex}
+\input{content/Part-II/2.tex}
+\input{content/Part-II/3.tex}
+\input{content/Part-II/4.tex}
+\input{content/Part-II/5.tex}
 
 
 

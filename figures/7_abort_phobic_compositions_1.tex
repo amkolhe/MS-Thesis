@@ -1,0 +1,99 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{backgrounds,calc}
+
+%---------------- Colour palette (same as the protocol figures) ----------------
+\definecolor{alicec}{HTML}{0F8B80}   % teal      -- malicious Alice (strict Bob)
+\definecolor{bobc}{HTML}{1F5FBF}     % deep blue -- malicious Bob (lenient Alice)
+\definecolor{inkgray}{HTML}{3C4655}  % dark grey -- tree
+\definecolor{panel}{HTML}{F3F5F7}    % light grey background panel
+
+%---------------- Font sizes (absolute, in pt) ----------------
+% Drawn at final size for a half-width subfigure (about 7.4 cm wide): insert it unscaled.
+\newcommand{\ctfont}{\fontsize{8}{9.5}\selectfont}     % probabilities, legend
+\newcommand{\ctsmall}{\fontsize{6.5}{7.5}\selectfont}  % "Alice wins" / "Bob wins"
+
+\tikzset{
+  state/.style={circle, draw=inkgray, line width=0.8pt, fill=white,
+                minimum size=0.85cm, inner sep=0pt, font=\fontsize{10}{12}\selectfont},
+  edge/.style={draw=inkgray, line width=0.7pt},
+  who/.style={font=\ctsmall, text=gray, align=center},   % "Alice wins" / "Bob wins"
+  pa/.style={text=alicec},                               % malicious Alice's quantities
+  pb/.style={text=bobc},                                 % malicious Bob's quantities
+  nu/.style={text=alicec, font=\fontsize{9}{11}\selectfont},
+}
+% Two-line "X wins" label
+\newcommand{\wins}[1]{#1\\[-2pt]wins}
+
+\begin{document}
+\begin{tikzpicture}[font=\ctfont]
+
+  %================ Nodes ================
+  \node[state] (XA) at (0,0)       {$\mathcal{X}_A$};
+  \node[state] (YA) at (-2.2,-2.6) {$\mathcal{Y}_A$};
+  \node[state] (YB) at (2.2,-2.6)  {$\mathcal{Y}_B$};
+
+  % leaves
+  \coordinate (L1) at (-3.4,-5.3);
+  \coordinate (L2) at (-1.0,-5.3);
+  \coordinate (L3) at (1.0,-5.3);
+  \coordinate (L4) at (3.4,-5.3);
+  \node[who, below] at (L1) {\wins{Alice}};
+  \node[who, below] at (L2) {\wins{Bob}};
+  \node[who, below] at (L3) {\wins{Alice}};
+  \node[who, below] at (L4) {\wins{Bob}};
+
+  %================ Abort branches: nu_perp on the line, "Honest Bob aborts" after it ================
+  \draw[edge] (XA.east) -- ++(1.2,0) coordinate (AX);
+  \node[nu, above] at ($(XA.east)+(0.6,0.02)$) {$\nu_\perp$};
+  \node[who, anchor=west] at (AX) {Honest Bob\\[-2pt]aborts};
+  \draw[edge] (YA.east) -- ++(0.6,0) coordinate (AYA);
+  \node[who, anchor=west] at (AYA) {Honest Bob\\[-2pt]aborts};
+  \draw[edge] (YB.east) -- ++(0.6,0) coordinate (AYB);
+  \node[who, anchor=west] at (AYB) {Honest Bob\\[-2pt]aborts};
+
+  %================ X_A -> Y_A (Alice wins) ================
+  \draw[edge] (XA) -- (YA);
+  \node[who, anchor=east] at (-0.6,-0.42) {\wins{Alice}};
+  \node[nu, anchor=east] at (-1.02,-1.1) {$\nu_A$};                                % just left of the wire
+  \node[pb, font=\ctsmall, anchor=east] at (-1.5,-1.63) {$1 - p^*_B(\mathcal{X}_A)$}; % just left of the wire
+
+  %================ X_A -> Y_B (Bob wins) ================
+  \draw[edge] (XA) -- (YB);
+  \node[who, anchor=west] at (0.6,-0.42) {\wins{Bob}};
+  \node[nu, anchor=west] at (1.02,-1.1) {$\nu_B$};                                 % just right of the wire
+  \node[pb, font=\ctsmall, anchor=west] at (1.5,-1.63) {$p^*_B(\mathcal{X}_A)$};      % just right of the wire
+
+  %================ Y_A -> leaves ================
+  \draw[edge] (YA) -- (L1);
+  \draw[edge] (YA) -- (L2);
+  \node[who, anchor=east] at (-2.55,-3.15) {\wins{Alice}};
+  \node[who, anchor=west] at (-1.85,-3.15) {\wins{Bob}};
+  \node[pa, font=\ctsmall, anchor=east] at (-2.95,-4.0) {$p^*_A(\mathcal{Y}_A)$};   % left of the left wire
+  \node[pb, font=\ctsmall, anchor=west] at (-1.45,-4.0)  {$p^*_B(\mathcal{Y}_A)$};   % right of the right wire
+
+  %================ Y_B -> leaves ================
+  \draw[edge] (YB) -- (L3);
+  \draw[edge] (YB) -- (L4);
+  \node[who, anchor=east] at (1.85,-3.15) {\wins{Alice}};
+  \node[who, anchor=west] at (2.55,-3.15) {\wins{Bob}};
+  \node[pa, font=\ctsmall, align=right, anchor=east] at (1.45,-4.0)
+       {$p^*_A(\mathcal{Y}_B)$\\[3pt]$= p^*_B(\mathcal{Y}_A)$};
+  \node[pb, font=\ctsmall, align=left, anchor=west] at (2.95,-4.0)
+       {$p^*_B(\mathcal{Y}_B)$\\[3pt]$= p^*_A(\mathcal{Y}_A)$};
+
+  %================ Legend ================
+  \begin{scope}[shift={(-3.6,-6.2)}, font=\ctsmall]
+    \fill[alicec] (0,-0.08) rectangle (0.18,0.08);
+    \node[anchor=west, text=alicec] at (0.24,0) {Cheating probability of Malicious Alice (Strict Bob)};
+    \fill[bobc] (0,-0.4) rectangle (0.18,-0.24);
+    \node[anchor=west, text=bobc] at (0.24,-0.32) {Cheating probability of Malicious Bob (Lenient Alice)};
+  \end{scope}
+
+  %================ Background panel ================
+  \begin{scope}[on background layer]
+    \fill[panel, rounded corners=6pt] (-4.15,-6.8) rectangle (4.95,0.85);
+  \end{scope}
+
+\end{tikzpicture}
+\end{document}

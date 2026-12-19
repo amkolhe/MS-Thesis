@@ -1,0 +1,209 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,backgrounds}
+
+%---------------- Colour palette ----------------
+\definecolor{bobc}{HTML}{1F5FBF}     % deep blue   -- honest Bob (boxes, keywords, transcripts)
+\definecolor{qcol}{HTML}{2E3A4F}     % dark slate  -- quantum: wires, devices, register labels
+\definecolor{inkgray}{HTML}{3C4655}  % dark grey   -- classical messages and text
+\definecolor{panel}{HTML}{F3F5F7}    % light grey background panel
+
+%---------------- Font sizes (absolute, in pt) ----------------
+% Drawn at final printed size: insert it unscaled.
+\newcommand{\pwfont}{\fontsize{9}{10.5}\selectfont}              % main text
+\newcommand{\pwsmall}{\fontsize{7.5}{9}\selectfont}              % labels
+\newcommand{\pwhead}{\fontsize{10}{12}\selectfont\bfseries}      % headers / algorithm names
+
+\providecommand{\ket}[1]{\lvert #1 \rangle}
+
+\tikzset{
+  bobbox/.style={draw=bobc, line width=1pt, rounded corners=4pt, fill=white},
+  header/.style={font=\pwhead},
+  algname/.style={anchor=west, text=bobc, font=\pwhead},
+  qwire/.style={draw=qcol, line width=1.4pt},      % quantum: thicker than classical
+  meas/.style={draw=qcol, fill=qcol, line width=0.6pt, rounded corners=1pt},
+  prep/.style={draw=qcol, fill=qcol!8, line width=0.9pt, rounded corners=1.5pt},
+  msg/.style={draw=inkgray, line width=0.7pt, rounded corners=2pt},
+  pill/.style={inner sep=1.2pt, font=\pwsmall, text=inkgray},
+  atxt/.style={anchor=west, text=inkgray},
+  gam/.style={draw=bobc, line width=0.9pt, -{Stealth[length=2mm,width=1.8mm]}},
+}
+
+% Pseudocode keywords (Bob's colour)
+\newcommand{\kw}[1]{\textbf{\textcolor{bobc}{#1}}}
+
+%---------------- Layout parameters (cm) ----------------
+\def\BL{8.0}     % left edge of Bob's algorithm boxes (room for the ghost)
+\def\BR{13.1}    % right edge of Bob's algorithm boxes
+\def\Cx{8.85}    % where each box's content starts
+\def\Xm{7.45}    % column where every message arrowhead is centred
+\def\Wire{1.0}   % y of the state-preparation triangle's base
+\def\RegY{0.72}  % height of the register labels
+\def\TW{0.8}     % half-width of a measurement triangle
+\def\TH{0.8}     % height of a measurement triangle
+% x-positions of the four registers (left to right)
+\def\xBb{0.6}    % B_2  (Bob's box 3)
+\def\xBa{2.0}    % B_1  (Bob's box 2)
+\def\xAp{3.4}    % A'
+\def\xA{4.8}     % A
+
+% Arrowhead centred on a fixed x, so heads pointing either way line up in a column.
+\newcommand{\tipR}[2]{\draw[msg, -{Stealth[length=1.8mm,width=1.5mm]}] ({#1+0.03},#2) -- ({#1+0.09},#2);}
+\newcommand{\tipL}[2]{\draw[msg, -{Stealth[length=1.8mm,width=1.5mm]}] ({#1-0.03},#2) -- ({#1-0.09},#2);}
+% Measurement with its projector in white: #1 = x of centre, #2 = y of top edge, #3 = projector
+\newcommand{\measdev}[3]{%
+  \draw[meas] (#1-\TW,#2) -- (#1+\TW,#2) -- (#1,#2-\TH) -- cycle;
+  \node[text=white, font=\fontsize{7}{8}\selectfont, inner sep=0pt] at (#1,#2-0.27) {$#3$};
+}
+% Register label next to a wire
+\newcommand{\reglabel}[2]{\node[text=qcol, font=\pwsmall, anchor=west] at (#1+0.1,\RegY) {#2};}
+% Small square naming one of Bob's boxes: #1 = x of the wire, #2 = number
+\newcommand{\boxsym}[2]{%
+  \draw[draw=qcol, line width=0.8pt, fill=white, rounded corners=1pt]
+       (#1+0.12,\RegY-0.13) rectangle (#1+0.38,\RegY+0.13);
+  \node[text=qcol, font=\pwsmall, anchor=west] at (#1+0.38,\RegY-0.06) {$#2$};
+}
+% Bob's algorithm box: #1 = top y, #2 = bottom y, #3 = name
+\newcommand{\algbox}[3]{%
+  \draw[bobbox] (\BL,#2) rectangle (\BR,#1);
+  \node[algname] at (\BL+0.1,#1-0.3) {#3};
+}
+% Transcript passed down: #1 = top y, #2 = bottom y, #3 = label
+\newcommand{\gampass}[3]{%
+  \draw[gam] (\BL+0.5,#1) -- (\BL+0.5,#2);
+  \node[atxt, font=\pwsmall] at (\BL+0.65,{(#1+#2)/2}) {#3};
+}
+
+% Ghost operator: small rounded top with a scalloped base and eyes, solid like the other
+% devices; its projector is written just below it.
+\def\GW{0.7}     % ghost width
+\def\GH{0.62}    % ghost height (without the scallops)
+\newcommand{\ghostshape}[3]{% #1 = x centre, #2 = y top, #3 = width
+  \pgfmathsetmacro{\gl}{#1-#3/2}\pgfmathsetmacro{\gr}{#1+#3/2}%
+  \pgfmathsetmacro{\gb}{#2-#3*\GH/\GW}\pgfmathsetmacro{\gs}{#2-#3/2}%
+  \pgfmathsetmacro{\gq}{#3/14}%   4 lobes + 3 notches across the base
+  \fill[qcol] (\gl,\gb) -- (\gl,\gs) arc[start angle=180, end angle=0, radius=#3/2]
+     -- (\gr,\gb)
+     arc[start angle=0, end angle=-180, radius=\gq] arc[start angle=0, end angle=180, radius=\gq]
+     arc[start angle=0, end angle=-180, radius=\gq] arc[start angle=0, end angle=180, radius=\gq]
+     arc[start angle=0, end angle=-180, radius=\gq] arc[start angle=0, end angle=180, radius=\gq]
+     arc[start angle=0, end angle=-180, radius=\gq] -- cycle;
+  \pgfmathsetmacro{\ey}{#2-#3*0.4}\pgfmathsetmacro{\ex}{#3*0.2}%
+  \fill[white] (#1-\ex,\ey) ellipse[x radius=#3*0.13, y radius=#3*0.16];
+  \fill[white] (#1+\ex,\ey) ellipse[x radius=#3*0.13, y radius=#3*0.16];
+  \fill[qcol] ({#1-\ex+#3*0.04},{\ey-#3*0.03}) circle[radius=#3*0.07];
+  \fill[qcol] ({#1+\ex+#3*0.04},{\ey-#3*0.03}) circle[radius=#3*0.07];
+}
+\newcommand{\ghost}[3]{% #1 = x centre, #2 = y top, #3 = projector
+  \ghostshape{#1}{#2}{\GW}
+  \node[text=qcol, font=\fontsize{7.5}{9}\selectfont] at (#1,{#2-\GH-0.32}) {$#3$};
+}
+
+\begin{document}
+\begin{tikzpicture}[font=\pwfont]
+
+  %================ Malicious Alice's state preparation ================
+  \draw[prep] (-0.4,\Wire) -- (2.75,\Wire+1.05) -- (5.9,\Wire) -- cycle;
+  \node[text=qcol, font=\pwsmall\bfseries] at (2.75,\Wire+0.17) {arbitrary state};
+  \node[text=qcol, font=\fontsize{11}{13}\selectfont] at (2.75,\Wire+0.62) {$\ket{\psi}$};
+  \boxsym{\xBb}{3}   % register B_2 = Bob's box 3
+  \boxsym{\xBa}{2}   % register B_1 = Bob's box 2
+  \reglabel{\xAp}{$A'$}
+  \reglabel{\xA}{$A$}
+
+  %================ Alice's ghost operator (on A A'), right of register A ================
+  \ghost{6.65}{1.15}{\Pi^{AA'}_{d|u}}
+
+  %================ Honest Bob as a classical referee ================
+  \node[header, text=bobc] at ({(\BL+\BR)/2},0.35) {Bob};
+
+  % ---- B_1 ----
+  \algbox{0}{-0.95}{$\mathcal{B}_1$}
+  \node[atxt] at (\Cx,-0.3) {$w \leftarrow \{0\}$};
+  \gampass{-0.95}{-1.5}{$\gamma_1 := (w)$}
+
+  % ---- B_2 ----
+  \algbox{-1.5}{-2.85}{$\mathcal{B}_2$}
+  \node[atxt] at (\Cx,-2.05) {$g \leftarrow \{0,1\}$};
+  \gampass{-2.85}{-3.4}{$\gamma_2 := (w, s, g)$}
+
+  % ---- B_3 ----
+  \algbox{-3.4}{-5.9}{$\mathcal{B}_3$}
+  \node[atxt, text=gray, font=\pwsmall] at (\Cx,-3.7) {(assume $\mathrm{coin} := x \oplus g$ is $0$)};
+  \node[atxt] at (\Cx,-4.12)      {\kw{if} $s = a$ or $s = a \oplus x$ \kw{then}};
+  \node[atxt] at (\Cx+0.33,-4.52) {$y, z \leftarrow \{0,1\}$};
+  \node[atxt] at (\Cx+0.66,-4.9)  {s.t.\ $x \oplus y \oplus z = 1$};
+  \node[atxt] at (\Cx,-5.3)       {\kw{else} out $:=$ reject};
+  \node[atxt, text=gray, font=\pwsmall] at (\Cx+0.33,-5.62) {(and terminate)};
+  \gampass{-5.9}{-6.45}{$\gamma_3 := (w, s, g, x, a, y, z)$}
+
+  % ---- B_4 ----
+  \algbox{-6.45}{-7.95}{$\mathcal{B}_4$}
+  \node[atxt] at (\Cx,-6.95) {\kw{if} $a \oplus b \oplus c = xyz \oplus 1$ \kw{then}};
+  \node[atxt] at (\Cx+0.3,-7.33) {out $:=$ accept};
+  \node[atxt] at (\Cx,-7.7)  {\kw{else} out $:=$ reject};
+  % output
+  \draw[draw=bobc, line width=1pt, -{Stealth[length=2mm,width=1.8mm]}]
+       (12.6,-7.95) -- (12.6,-8.6);
+  \node[pill, anchor=west] at (12.7,-8.3) {out};
+
+  %================ Measurement on A: w in, s out ================
+  \draw[qwire] (\xA,\Wire) -- (\xA,-0.5);
+  \measdev{\xA}{-0.5}{\Pi^{A}_{s|w}}
+  \draw[msg] (\BL,-0.5) -- (\xA+\TW,-0.5);
+  \tipL{\Xm}{-0.5}   \node[pill, above=1.5pt] at (\Xm,-0.5) {$w$};
+  \draw[msg] (\xA,-0.5-\TH) -- (\xA,-1.75) -- (\BL,-1.75);
+  \tipR{\Xm}{-1.75}  \node[pill, above=1.5pt] at (\Xm,-1.75) {$s$};
+
+  %================ Measurement on A': g in, (x,a) out ================
+  \draw[qwire] (\xAp,\Wire) -- (\xAp,-2.35);
+  \measdev{\xAp}{-2.35}{\Pi^{A'}_{xa|g}}
+  \draw[msg] (\BL,-2.35) -- (\xAp+\TW,-2.35);
+  \tipL{\Xm}{-2.35}  \node[pill, above=1.5pt] at (\Xm,-2.35) {$g$};
+  \draw[msg] (\xAp,-2.35-\TH) -- (\xAp,-3.65) -- (\BL,-3.65);
+  \tipR{\Xm}{-3.65}  \node[pill, above=1.5pt] at (\Xm,-3.65) {$x, a$};
+
+  %================ Bob's box 2 (register B_1): y in, b out ================
+  \draw[qwire] (\xBa,\Wire) -- (\xBa,-4.4);
+  \measdev{\xBa}{-4.4}{\Pi^{B_1}_{b|y}}
+  \draw[msg] (\BL,-4.4) -- (\xBa+\TW,-4.4);
+  \tipL{\Xm}{-4.4}   \node[pill, above=1.5pt] at (\Xm,-4.4) {$y$};
+  \draw[msg] (\xBa,-4.4-\TH) -- (\xBa,-6.9) -- (\BL,-6.9);
+  \tipR{\Xm}{-6.9}   \node[pill, above=1.5pt] at (\Xm,-6.9) {$b$};
+
+  %================ Bob's box 3 (register B_2): z in, c out ================
+  \draw[qwire] (\xBb,\Wire) -- (\xBb,-5.6);
+  \measdev{\xBb}{-5.6}{\Pi^{B_2}_{c|z}}
+  % z hops over the b wire where they cross
+  \draw[msg] (\BL,-5.6) -- (\xBa+0.13,-5.6)
+       arc[start angle=0, end angle=180, radius=0.13] -- (\xBb+\TW,-5.6);
+  \tipL{\Xm}{-5.6}   \node[pill, above=1.5pt] at (\Xm,-5.6) {$z$};
+  \draw[msg] (\xBb,-5.6-\TH) -- (\xBb,-7.45) -- (\BL,-7.45);
+  \tipR{\Xm}{-7.45}  \node[pill, above=1.5pt] at (\Xm,-7.45) {$c$};
+
+  %================ Legend (two rows, bottom left) ================
+  \begin{scope}[shift={(-0.3,-8.25)}, font=\pwsmall]
+    % row 1: quantum
+    \draw[prep] (0,-0.15) -- (0.36,-0.15) -- (0.18,0.15) -- cycle;
+    \node[anchor=west, text=inkgray] at (0.42,0) {Prepare quantum state};
+    \draw[meas] (3.75,0.15) -- (4.11,0.15) -- (3.93,-0.15) -- cycle;
+    \node[anchor=west, text=inkgray] at (4.17,0) {Measurements};
+    \draw[qwire] (6.75,0) -- (7.2,0);
+    \node[anchor=west, text=inkgray] at (7.26,0) {Quantum messages};
+    % row 2: classical
+    \draw[draw=bobc, line width=0.8pt, rounded corners=1pt, fill=white]
+         (0.05,-0.64) rectangle (0.32,-0.37);
+    \node[anchor=west, text=inkgray] at (0.42,-0.5) {Classical algorithms};
+    \draw[draw=inkgray, line width=0.7pt, -{Stealth[length=1.6mm,width=1.4mm]}] (3.7,-0.5) -- (4.15,-0.5);
+    \node[anchor=west, text=inkgray] at (4.17,-0.5) {Classical messages};
+    \ghostshape{6.97}{-0.33}{0.38}
+    \node[anchor=west, text=inkgray] at (7.26,-0.5) {Ghost operators};
+  \end{scope}
+
+  %================ Background panel ================
+  \begin{scope}[on background layer]
+    \fill[panel, rounded corners=7pt] (-0.65,-9.15) rectangle (13.45,2.3);
+  \end{scope}
+
+\end{tikzpicture}
+\end{document}

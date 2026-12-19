@@ -1,0 +1,111 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.markings,calc,backgrounds}
+
+%---------------- Colour palette ----------------
+\definecolor{alicec}{HTML}{0F8B80}   % teal   -- Alice
+\definecolor{bobc}{HTML}{E5733A}     % orange -- Bob
+\definecolor{qnavy}{HTML}{2E3A4F}    % navy   -- quantum devices
+\definecolor{panel}{HTML}{F3F5F7}    % light grey background panel
+\definecolor{inkgray}{HTML}{3C4655}  % dark grey for messages / text
+
+%---------------- Font sizes (absolute, in pt) ----------------
+% Drawn at final printed size: insert it unscaled.
+\newcommand{\pwfont}{\fontsize{9}{10.5}\selectfont}              % main text
+\newcommand{\pwsmall}{\fontsize{7.5}{9}\selectfont}              % labels
+\newcommand{\pwhead}{\fontsize{10}{12}\selectfont\bfseries}      % Alice / Bob
+
+\tikzset{
+  midarrow/.style={
+    postaction={decorate},
+    decoration={markings,
+      mark=at position #1 with {\arrow{Stealth[length=1.8mm,width=1.5mm]}}}
+  },
+  midarrow/.default=0.5,
+  alicebox/.style={draw=alicec, line width=1pt, rounded corners=4pt, fill=white},
+  bobbox/.style={draw=bobc, line width=1pt, rounded corners=4pt, fill=white},
+  header/.style={font=\pwhead},
+  qwire/.style={draw=qnavy, line width=0.8pt},
+  meas/.style={draw=qnavy, fill=qnavy, line width=0.6pt, rounded corners=1pt},
+  prep/.style={draw=qnavy, fill=qnavy!8, line width=0.8pt, rounded corners=1.5pt},
+  awire/.style={draw=alicec, line width=0.8pt, rounded corners=2pt},
+  bwire/.style={draw=bobc, line width=0.8pt, rounded corners=2pt},
+  msg/.style={draw=inkgray, line width=0.7pt},
+  pill/.style={inner sep=1.2pt, font=\pwsmall, text=inkgray},   % plain message label
+  lbl/.style={font=\pwsmall, text=inkgray},
+  atxt/.style={anchor=west, text=inkgray},
+  % internal state passed from one algorithm to the next
+  tau/.style={draw=alicec, line width=0.9pt, -{Stealth[length=2mm,width=1.8mm]}},
+  algname/.style={anchor=west, text=alicec, font=\pwhead},
+}
+
+% Pseudocode keywords and comments
+\newcommand{\kw}[1]{\textbf{\textcolor{alicec}{#1}}}
+\newcommand{\cmt}[1]{\textcolor{gray}{\pwsmall // #1}}
+
+%---------------- Layout parameters (cm) ----------------
+\def\AR{10.3}     % right edge of the algorithm boxes (left edge is 0)
+\def\PR{12.2}    % outer end of the input/output arrows
+\def\Cx{0.85}    % where each box's content starts
+
+% One algorithm box: #1 = top y, #2 = bottom y, #3 = name
+\newcommand{\algbox}[3]{%
+  \draw[alicebox] (0,#2) rectangle (\AR,#1);
+  \node[algname] at (0.1,#1-0.3) {#3};
+}
+% Input arriving from outside: #1 = y, #2 = label
+\newcommand{\inmsg}[2]{%
+  \draw[msg,midarrow] (\PR,#1) -- node[pill, above=1pt, pos=0.3] {#2} (\AR,#1);
+}
+% Output leaving to outside: #1 = y, #2 = label
+\newcommand{\outmsg}[2]{%
+  \draw[msg,midarrow] (\AR,#1) -- node[pill, above=1pt, pos=0.7] {#2} (\PR,#1);
+}
+% Transcript passed down: #1 = top y, #2 = bottom y, #3 = label
+\newcommand{\taupass}[3]{%
+  \draw[tau] (0.5,#1) -- (0.5,#2);
+  \node[atxt, font=\pwsmall] at (0.6,{(#1+#2)/2}) {#3};
+}
+
+\begin{document}
+\begin{tikzpicture}[font=\pwfont]
+
+  %================ A_1 ================
+  \algbox{0}{-0.65}{$\mathcal{A}_1$}
+  \node[atxt] at (\Cx,-0.3) {$x \leftarrow \{0,1\}$};
+  \outmsg{-0.33}{$x$}
+
+  \taupass{-0.65}{-1.15}{$\tau_1 := (x)$}
+
+  %================ A_2 ================
+  \algbox{-1.15}{-2.1}{$\mathcal{A}_2$}
+  \node[atxt] at (\Cx,-1.45) {$r \leftarrow \{0,1\}$};
+  \node[atxt] at (\Cx,-1.83) {$s := a \oplus x \cdot r$};
+  \inmsg{-1.45}{$a$}
+  \outmsg{-1.83}{$s$}
+
+  \taupass{-2.1}{-2.6}{$\tau_2 := (x, a, r, s)$}
+
+  %================ A_3 ================
+  \algbox{-2.6}{-3.55}{$\mathcal{A}_3$}
+  \node[atxt] at (\Cx,-2.9) {$y, z \leftarrow \{0,1\}$ s.t.\ $x \oplus y \oplus z = 1$};
+  \inmsg{-2.85}{$g$}
+  \outmsg{-3.27}{$y, z$}
+
+  \taupass{-3.55}{-4.05}{$\tau_3 := (x, a, r, s, g, y, z)$}
+
+  %================ A_4 ================
+  \algbox{-4.05}{-5.0}{$\mathcal{A}_4$}
+  \node[atxt] at (\Cx,-4.35) {\kw{if} $a \oplus b \oplus c = xyz \oplus 1 \;\land\; x \oplus g = 1$ \kw{then} out $:=$ accept};
+  \node[atxt] at (\Cx,-4.73) {\kw{else} out $:=$ reject};
+  \inmsg{-4.35}{$b, c$}
+  \draw[draw=alicec, line width=1pt, -{Stealth[length=2mm,width=1.8mm]}]
+       (\AR,-4.73) -- node[pill, above=1pt, pos=0.55] {out} (\PR,-4.73);
+
+  %================ Background panel ================
+  \begin{scope}[on background layer]
+    \fill[panel, rounded corners=7pt] (-0.35,-5.3) rectangle (\PR+0.35,0.3);
+  \end{scope}
+
+\end{tikzpicture}
+\end{document}

@@ -1,10 +1,25 @@
 \newcommand{\etalchar}[1]{$^{#1}$}
-\begin{thebibliography}{CGK17}
+\begin{thebibliography}{BAVHS24}
+
+\bibitem[ASVH24]{arora2024improving}
+Atul~Singh Arora, Jamie Sikora, and Thomas Van~Himbeeck.
+\newblock Improving device-independent weak coin flipping protocols.
+\newblock {\em arXiv preprint arXiv:2404.17079}, 2024.
+
+\bibitem[BAVHS24]{bansal2024impossibility}
+Akshay Bansal, Atul~Singh Arora, Thomas Van~Himbeeck, and Jamie Sikora.
+\newblock Impossibility of adversarial self-testing and secure sampling.
+\newblock {\em Physical Review Research}, 6(3):L032039, 2024.
 
 \bibitem[BK13]{bravyi2013classification}
 Sergey Bravyi and Robert K{\"o}nig.
 \newblock Classification of topologically protected gates for local stabilizer codes.
 \newblock {\em Physical review letters}, 110(17):170503, 2013.
+
+\bibitem[BLJ{\v{S}}26]{baroni2026bounding}
+Matilde Baroni, Dominik Leichtle, Sini{\v{s}}a Jankovi{\'c}, and Ivan {\v{S}}upi{\'c}.
+\newblock Bounding the asymptotic quantum value of all multipartite compiled non-local games.
+\newblock In {\em Proceedings of the 2026 Annual ACM-SIAM Symposium on Discrete Algorithms (SODA)}, pages 1332--1382. SIAM, 2026.
 
 \bibitem[CGK17]{cui2017diagonal}
 Shawn~X Cui, Daniel Gottesman, and Anirudh Krishna.
@@ -21,10 +36,20 @@ David Gosset, Robin Kothari, and Chenyi Zhang.
 \newblock Multi-qubit toffoli with exponentially fewer t gates.
 \newblock {\em arXiv preprint arXiv:2510.07223}, 2025.
 
+\bibitem[KST22]{Kundu2022deviceindependent}
+Srijita Kundu, Jamie Sikora, and Ernest Y.-Z. Tan.
+\newblock A device-independent protocol for {XOR} oblivious transfer.
+\newblock {\em {Quantum}}, 6:725, May 2022.
+
 \bibitem[NC{\etalchar{+}}00]{nielsen2000quantum}
 Michael~A Nielsen, Isaac~L Chuang, et~al.
 \newblock {\em Quantum computation and quantum information}, volume~1.
 \newblock Cambridge university press, Cambridge, 2000.
+
+\bibitem[SCA{\etalchar{+}}11]{silman2011fully}
+Jonathan Silman, Andr{\'e} Chailloux, Nati Aharon, Iordanis Kerenidis, Stefano Pironio, and Serge Massar.
+\newblock Fully distrustful quantum bit commitment and coin flipping.
+\newblock {\em Physical review letters}, 106(22):220501, 2011.
 
 \bibitem[Wer01]{werner2001all}
 Reinhard~F Werner.

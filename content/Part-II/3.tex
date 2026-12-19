@@ -1,0 +1,1847 @@
+\chapter{NPA-like Techniques for Device-Independent Weak Coin Flipping}
+
+\begin{itemize}
+\item In this section, similar to how we did for nonlocal games, we define
+the various quantum and algebraic strategies a malicious party can
+use in DI weak coin flipping.
+\item We first analyse \cref{alg:Protocol-W}, which is straightforward
+once we define the algebraic strategy that corresponds to the malicious
+party. 
+\item Then, we turn to \cref{alg:Protocol-P,alg:Protocol-Q}, which involve
+the prior self-testing phase. 
+\item One of the key insights of this work is to realise that one can model
+this by introducing what we call \emph{ghost operators} and adding
+them to the algebraic strategy for \cref{alg:Protocol-W}. Intuitively,
+these allow us to capture the existence of boxes that enforce the
+GHZ guarantee on the honest party's boxes (see \Cref{prop:Prior-Self-Test-Guarantee}).
+\end{itemize}
+
+\section{Analysis for Protocol W---Honest Alice\label{subsec:Analysis-Prot-W-Honest-Alice}}
+
+\begin{figure}[p]
+\begin{centering}
+\subfloat[\label{fig:Alice-as-Verifier-Prot-W} Honest Alice as a verifier (or
+referee) while interacting with an honest Bob in \cref{alg:Protocol-W}
+(assuming that Bob wins).]{\begin{centering}
+\noindent\begin{minipage}[t]{1\columnwidth}%
+\begin{center}
+\includegraphics[scale=0.85]{figures/1_protocol_W_honest_Alice}
+\par\end{center}%
+\end{minipage}
+\par\end{centering}
+}
+\par\end{centering}
+\subfloat[\label{fig:Alice-as-Verifier-Mal-Bob-Prot-W} Honest Alice as a verifier
+(or referee) while interacting with a malicious Bob in \cref{alg:Protocol-W}.
+A simple observation holds: Alice's box can be pushed to Bob's side
+as it is assumed to be created by the adversary. After Alice's box
+has been created and the protocol begins, the adversary cannot interact
+with it. The round where Alice sends bit $x$ is removed without loss
+of generality.]{\begin{centering}
+\noindent\begin{minipage}[t]{1\columnwidth}%
+\begin{center}
+\includegraphics[scale=0.85]{figures/2_protocol_W_honest_Alice_TP_Strat_Bob}
+\par\end{center}%
+\end{minipage}
+\par\end{centering}
+
+}\caption{Analysing \cref{alg:Protocol-W} when Alice is honest and Bob is malicious.\label{fig:AnalysingW-maliciousBob}}
+
+\end{figure}
+
+We first present the analysis for when Alice is honest.
+\begin{itemize}
+\item For that we need to define Bob's tensor product strategy which can
+be used in the protocol, and then derive Bob's cheating probability. 
+\item Recall that \cref{alg:Protocol-W} starts with Alice holding 1 box
+$\B{}_{1}$ and Bob holding 2 boxes $\B{}_{2},\B{}_{3}$, constituting
+some quantum device $(\B{}_{1},\B{}_{2},\B{}_{3})$ that is ideally
+supposed to correspond to the optimal GHZ strategy. 
+\item We model the Hilbert space corresponding to Alice's box $\B_{1}$
+by $\HilbertSpace_{A}$.\footnote{We use $\HilbertSpace_{A}$ instead of $\HilbertSpace_{\B{}_{1}}$ for convenience.}
+\item Since we are analysing the case where Alice is honest and Bob is malicious,
+we simply model Bob as having two registers, with Hilbert spaces $\HilbertSpace_{B}$
+and $\HilbertSpace_{B'}$. This way the states over $\HilbertSpace_{A},\HilbertSpace_{B},$
+and $\HilbertSpace_{B'}$ can be arbitrarily entangled. Bob's Hilbert space
+is split into two registers to model a stateful interaction, that
+allows Bob to measure part of his system (say register $B$) to produce
+the first response, and then use the rest (say register $B'$) for
+the second response in \cref{alg:Protocol-W}.
+\item Crucially, we do not place any restrictions on the dimensions of these
+Hilbert spaces in our analysis. In particular, they can even be infinite
+dimensional.
+\item We model the interaction between an honest Alice and an arbitrary
+malicious Bob as follows (see \Cref{fig:AnalysingW-maliciousBob}).
+\begin{itemize}
+\item Once the protocol begins, Alice queries her box with a uniformly sampled
+random bit $x$ and receives a bit $a$. 
+\item Then, she samples a bit $r$ uniformly at random and sends the ``commitment''
+$s:=a\oplus x.r$ to Bob. 
+\item Malicious Bob implements the unitary $U_{s}:\HilbertSpace_{B}\otimes\HilbertSpace_{B'}\to\HilbertSpace_{B}\otimes\HilbertSpace_{B'}$
+which depends on the bit \textbf{$s$} sent by Alice. 
+\item Then, he performs a projective measurement on $\HilbertSpace_{B}$, and sends
+the outcome bit $g$ to Alice. 
+\item Once Alice receives $g$, she computes $x\oplus g$ which is the value
+of the coin, and sends $x$ to Bob. 
+\begin{itemize}
+\item Since Bob is malicious, and this protocol models \emph{weak
+coin flipping}, we only need to analyse the $x\oplus g=1$ case.
+\item Assuming that Bob has won, Alice will perform a test at her end to
+see if Bob had cheated. For this reason, once the protocol proceeds
+beyond this point, we can assume that malicious Bob knows $x$ from
+the fact that $x\oplus g=1$, which means that we can ignore the round
+in which Alice sends the bit $x$ without loss of generality.
+\end{itemize}
+\item Alice samples bits $y$ and $z$ uniformly at random, such that $x\oplus y\oplus z=1$,
+and sends them to Bob. 
+\item If Bob was honest, then he would query his two boxes from the GHZ
+device.
+\item Since Bob is malicious, his behaviour is instead characterised by
+a projective measurement on the whole space $\HilbertSpace_{B'}$, which
+can include other quantum states along with the two boxes he owns,
+and which gives two bits $b,c$ as the outcome. 
+\end{itemize}
+\item By design, a malicious Bob can tamper with Alice's box (i.e. the quantum
+state over $\HilbertSpace_{A}$) only \emph{before} the protocol begins.
+One can view an honest Alice as a verifier who interacts with Bob
+in \cref{alg:Protocol-W} (see \Cref{fig:Alice-as-Verifier-Prot-W}).
+Then, one can think of pushing Alice's box into Bob's laboratory under
+the constraint that the measurement applied on the box, that is based
+on Alice's input, \emph{commutes} with the rest of Bob's operations
+once the protocol begins (see \Cref{fig:Alice-as-Verifier-Mal-Bob-Prot-W}). 
+\item This way, Alice acts as a purely classical referee who interacts with
+the adversary in control of spaces $\HilbertSpace_{A},\HilbertSpace_{B},$ and $\HilbertSpace_{B'}$
+under the constraints that once the interaction begins, the operators
+the adversary can apply on $\HilbertSpace_{A}$ commute with operators it
+can apply on $\HilbertSpace_{B}$ and $\HilbertSpace_{B'}$.
+\item The operators that capture the measurement applied on the box in Alice's
+possession are also referred to as Alice's ``box-operators''.
+\end{itemize}
+
+\begin{defn}[Bob's Tensor Product Strategy \& Correlations $\cal C^{\text{Bob}}_{\qs}(\text{W})$]
+ \label{def:Bobs-TP-Strat-Prot-W} Let $\Sigma:=\{0,1\}$. \emph{Bob's
+tensor product strategy for Protocol W} is specified by 
+\begin{enumerate}
+\item Hilbert spaces $\HilbertSpace_{A},\HilbertSpace_{B},\HilbertSpace_{B'}$,
+\item a pure state $\ket{\psi}\in\HilbertSpace_{A}\otimes\HilbertSpace_{B}\otimes\HilbertSpace_{B'}$,
+\item a unitary $U_{s}$ on $\HilbertSpace_{B}\otimes\HilbertSpace_{B'}$ for all $s$,
+and
+\item projective measurements:
+\begin{enumerate}
+\item \label{enu:AliceBoxOperator-protocolW-honest-alice}$\{\Pi^{A}_{a|x}:a\in\Sigma\}_{x\in\Sigma}$
+on $\HilbertSpace_{A}$,\hfill{}(Alice's box-operators for $\Box_{1}$)
+\item $\{\Pi^{B}_{g|s}:g\in\Sigma\}_{s\in\Sigma}$ on $\HilbertSpace_{B}$,\hfill{}(Bob's
+operator, first message)
+\item $\{\Pi^{B'}_{bc|yz}:b,c\in\Sigma\}_{y,z\in\Sigma}$ on $\HilbertSpace_{B'}$\hfill{}(Bob's
+operator, second message).
+\end{enumerate}
+\end{enumerate}
+The corresponding correlations are given by
+\begin{align*}
+p(a,g,b,c|x,s,y,z) & =\bra{\psi}U^{\dagger}_{s}\Pi^{A}_{a|x}\Pi^{B}_{g|s}\Pi^{B'}_{bc|yz}U_{s}\ket{\psi}
+\end{align*}
+and the set of all such correlations is denoted by $\cal C^{\text{Bob}}_{\qs}(\text{W})$.
+\end{defn}
+
+\begin{notation}
+Here we omit the identity operator for better readability, e.g. $\Pi^{A}_{a|x}\otimes\mathbf{1}_{\HilbertSpace_{BB'}}$
+is written as $\Pi^{A}_{a|x}$. Furthermore, without loss of generality,
+one could have dropped the $s$ dependence in $\Pi^{B}_{g|s}$ and
+absorbed it in $U_{s}$. However, we keep it because that way the
+notation stays consistent with other measurements. 
+\end{notation}
+
+It is easy to see how the correlation in \Cref{def:Bobs-TP-Strat-Prot-W}
+is derived:
+\begin{align*}
+p(a,g,b,c|x,s,y,z) & =\left\Vert \Pi^{B'}_{bc|yz}\Pi^{B}_{g|s}U_{s}\Pi^{A}_{a|x}\ket{\psi}\right\Vert ^{2}\\
+ & =\bra{\psi}\Pi^{A}_{a|x}U^{\dagger}_{s}\Pi^{B}_{g|s}\Pi^{B'}_{bc|yz}\Pi^{B'}_{bc|yz}\Pi^{B}_{g|s}U_{s}\Pi^{A}_{a|x}\ket{\psi}=\bra{\psi}U^{\dagger}_{s}\Pi^{A}_{a|x}\Pi^{B}_{g|s}\Pi^{B'}_{bc|yz}U_{s}\ket{\psi},
+\end{align*}
+as these are projective measurements that all act on disjoint Hilbert
+spaces (and therefore commute).
+
+\begin{itemize}
+\item Note that when malicious Bob performs the measurement $\Pi^{B}_{g|s}$,
+he should be able to record the measurement outcome in space $\HilbertSpace_{B'}$.
+The formulation we present is without loss of generality, as a malicious
+Bob can always entangle registers over $\HilbertSpace_{B}$ and $\HilbertSpace_{B'}$
+(using the unitary $U_{s}$) to hold the measurement outcome $g$.
+\item While in practice, it suffices to model Bob using tensor product strategies,
+we also define what it means for Bob to use a commuting strategy for
+this protocol. We use this as an intermediate step towards defining
+the algebraic strategy---which we then bound using NPA as explained
+in \Cref{subsec:The-NPA-Hierarchy}.
+\end{itemize}
+
+\begin{defn}[Bob's Quantum Commuting Operator Strategy \& Correlations $\cal C^{\text{Bob}}_{\qc}(\text{W})$]
+ \label{def:Bobs-Comm-Strat-Prot-W} Let $\Sigma:=\{0,1\}$. \emph{Bob's
+quantum commuting operator strategy for Protocol W} is specified by
+\begin{enumerate}
+\item a Hilbert space $\HilbertSpace$,
+\item a pure state $\ket{\psi}\in\HilbertSpace$, and
+\item projective measurements:
+\begin{enumerate}
+\item $\{\Pi^{A}_{a|x}:a\in\Sigma\}_{x\in\Sigma}$ on $\HilbertSpace$,\hfill{}(Alice's
+box-operators for $\Box_{1}$)
+\item $\{\Pi^{B}_{gbc|syz}:g,b,c\in\Sigma\}_{s,y,z\in\Sigma}$ on $\HilbertSpace$,\hfill{}(models
+stateful Bob)
+\end{enumerate}
+\end{enumerate}
+which are subject to the constraints:
+\begin{enumerate}
+\item Alice's and Bob's measurements commute: i.e., for all $a,x,g,b,c,s,y,z\in\Sigma$
+we have,
+\[
+[\Pi^{A}_{a|x},\Pi^{B}_{gbc|syz}]=0,
+\]
+\item sequential no-signalling for Bob: i.e., for all $g,s,y,y',z,z'\in\Sigma$
+we have,
+\[
+\sum_{b,c}\Pi^{B}_{gbc|syz}=\sum_{b,c}\Pi^{B}_{gbc|sy'z'}.
+\]
+\end{enumerate}
+The corresponding correlations are given by
+\[
+p(a,g,b,c|x,s,y,z)=\bra{\psi}\Pi^{A}_{a|x}\Pi^{B}_{gbc|syz}\ket{\psi},
+\]
+and the set of all such correlations is denoted by $\cal C^{\text{Bob}}_{\qc}(\text{W})$.
+\end{defn}
+
+It is easy to see that Bob's tensor product strategies form a special
+case of his commuting operator strategies for \cref{alg:Protocol-W}.
+\begin{prop}
+\label{prop:Prot-W-Cqs-is-C-qc-Bob} For any tensor product strategy
+used by Bob in Protocol W, there is a quantum commuting operator strategy
+which produces the same correlation, i.e.
+\[
+\cal C^{\text{Bob}}_{\qs}(\text{W})\subseteq\cal C^{\text{Bob}}_{\qc}(\text{W}).
+\]
+\end{prop}
+
+\branchcolor{blue}{\begin{proof}
+We start with a tensor product strategy as in \Cref{def:Bobs-TP-Strat-Prot-W}
+specified by: a state $\ket{\psi}\in\HilbertSpace_{A}\otimes\HilbertSpace_{B}\otimes\HilbertSpace_{B'}$,
+a unitary $U_{s}$ on $\HilbertSpace_{B}\otimes\HilbertSpace_{B'}$, and projective
+measurements $\{\Pi^{A}_{a|x}\}_{x}$, $\{\Pi^{B}_{g|s}\}_{s}$, $\{\Pi^{B'}_{bc|yz}\}_{y,z}$
+where $a,x,g,b,c,s,y,z\in\Sigma$ (recall $\Sigma=\{0,1\}$). Define
+the projective measurements 
+\[
+\{\Pi_{a|x}\}_{x},\quad\text{where}\quad\Pi_{a|x}:=\Pi^{A}_{a|x}\otimes\mathbf{1}_{BB'}
+\]
+ and 
+\[
+\{\Pi_{gbc|syz}\}_{s,y,z},\quad\text{where}\quad\Pi_{gbc|syz}:=\mathbf{1}_{A}\otimes\bigg(U^{\dagger}_{s}\left(\Pi^{B}_{g|s}\otimes\Pi^{B'}_{bc|yz}\right)U_{s}\bigg)
+\]
+that act on the space $\HilbertSpace:=\HilbertSpace_{A}\otimes\HilbertSpace_{B}\otimes\HilbertSpace_{B'}$.
+By construction, the commutation relations hold: $\Pi_{a|x}\Pi_{gbc|syz}=\Pi_{gbc|syz}\Pi_{a|x}$
+for all $a,x,g,b,c,s,y,z\in\Sigma$. We also have sequential no-signalling
+for Bob, i.e. for all $g,s,y,y',z,z'$,
+\begin{align}
+\sum_{b,c}\Pi_{gbc|syz} & =\mathbf{1}_{A}\otimes\sum_{b,c}\bigg(U^{\dagger}_{s}\left(\Pi^{B}_{g|s}\otimes\Pi^{B'}_{bc|yz}\right)U_{s}\bigg)\label{eq:seq-ns-Bob-Prop30}\\
+ & =\mathbf{1}_{A}\otimes\bigg(U^{\dagger}_{s}\bigg(\Pi^{B}_{g|s}\otimes\sum_{b,c}\Pi^{B'}_{bc|yz}\bigg)U_{s}\bigg)\nonumber \\
+ & =\mathbf{1}_{A}\otimes\bigg(U^{\dagger}_{s}\bigg(\Pi^{B}_{g|s}\otimes\sum_{b,c}\Pi^{B'}_{bc|y'z'}\bigg)U_{s}\bigg)\nonumber \\
+ & =\sum_{b,c}\Pi_{gbc|sy'z'}\nonumber 
+\end{align}
+where the third line follows from normalisation of the projective
+measurements $\{\Pi^{B'}_{bc|yz}\}_{y,z}$ in \Cref{def:Bobs-TP-Strat-Prot-W},
+i.e. $\sum_{bc}\Pi^{B'}_{bc|yz}=\sum_{bc}\Pi^{B'}_{bc|y'z'}=\mathbf{1}_{B'}$.
+
+Finally, the correlation produced is also the same:
+\[
+p(a,g,b,c|x,s,y,z)=\bra{\psi}\Pi_{a|x}\Pi_{gbc|syz}\ket{\psi}=\bra{\psi}U^{\dagger}_{s}\Pi^{A}_{a|x}\Pi^{B}_{g|s}\Pi^{B'}_{bc|yz}U_{s}\ket{\psi}.
+\]
+\end{proof}
+
+}
+
+One can abstract away the algebraic structure of the commuting operator
+strategy above and write it as the following commuting algebraic strategy.
+
+\begin{defn}[Bob's Commuting Algebraic Strategy \& Correlations $\cal C^{\text{Bob}}_{\alg}(\text{W})$]
+ \label{def:Bobs-CommAlg-Strat-Prot-W} Let $\Sigma:=\{0,1\}$. \emph{Bob's
+commuting algebraic strategy for Protocol W} is specified by $(\Alg,\phi)$
+where $\Alg$ is a $C^{*}$-algebra, whose elements are generated
+by 
+\[
+\mathscr{F}:=\left\{ \fk s_{a|x}:a,x\in\Sigma\right\} \cup\left\{ \fk f_{gbc|syz}:g,b,c,s,y,z\in\Sigma\right\} \cup\{\fk 1\}
+\]
+subject to the relations $R$: for all $a,a',x,g,g',b,b',c,c',s,y,y',z,z'\in\Sigma$, 
+\begin{enumerate}
+\item $\mathfrak{s}^{*}_{a|x}=\mathfrak{s}_{a|x}\ \ \text{ and }\ \ \mathfrak{f}^{*}_{gbc|syz}=\mathfrak{f}_{gbc|syz}$\hspace*{\fill}(self-adjointness),
+\item $\mathfrak{s}_{a|x}\mathfrak{s}_{a'|x}=\delta_{a,a'}\mathfrak{s}_{a|x}\ \ \text{ and }\ \ \mathfrak{f}_{gbc|syz}\mathfrak{f}_{g'b'c'|syz}=\delta_{g,g'}\delta_{b,b'}\delta_{c,c'}\mathfrak{f}_{gbc|syz}$\hspace*{\fill}(orthogonality),
+\item $\sum_{b,c}\mathfrak{f}_{gbc|syz}=\sum_{b,c}\mathfrak{f}_{gbc|sy'z'}$\hspace*{\fill}(sequential
+no-signalling within Bob's operators),
+\item $[\mathfrak{s}_{a|x},\mathfrak{f}_{gbc|syz}]=0,$\hspace*{\fill}(commutation
+b/w Alice's box-operator and Bob's operators),
+\item $\sum_{a}\mathfrak{s}_{a|x}=\sum_{g,b,c}\mathfrak{f}_{gbc|syz}=\mathfrak{1}$\hspace*{\fill}(normalisation),
+\end{enumerate}
+and $\phi:\Alg\to\mathbb{C}$ is a state. The corresponding correlations
+are given by 
+\[
+p(a,g,b,c|x,s,y,z)=\phi(\mathfrak{s}_{a|x}\mathfrak{f}_{gbc|syz}),
+\]
+ and the set of all such correlations is denoted by $\cal C^{\text{Bob}}_{\alg}(\text{W})$. 
+\end{defn}
+
+It is not hard to see, that every commuting operator strategy can
+be realised using a commuting algebraic strategy.
+\begin{prop}
+\label{prop:Prot-W-QC-Alg-Bob} For Protocol W we have 
+\[
+\cal C^{\text{Bob}}_{\qc}(\text{W})\subseteq\cal C^{\text{Bob}}_{\alg}(\text{W}).
+\]
+\end{prop}
+
+\branchcolor{blue}{\begin{proof}
+Given a commuting operator strategy with a state $\ket{\psi}\in\HilbertSpace$,
+and projective measurements $\{\Pi^{A}_{a|x}\}_{x},\{\Pi^{B}_{gbc|syz}\}_{s,y,z}$
+that satisfy the commuting and no-signalling constraints in \Cref{def:Bobs-Comm-Strat-Prot-W},
+we can construct a commuting algebraic strategy as described in \Cref{def:Bobs-CommAlg-Strat-Prot-W}
+by taking $\Alg\subseteq\cal B(\HilbertSpace)$ generated by 
+\[
+\mathscr{F}:=\left\{ \fk s_{a|x}:a,x\in\Sigma\right\} \cup\left\{ \fk f_{gbc|syz}:g,b,c,s,y,z\in\Sigma\right\} \cup\{\fk 1\},
+\]
+where $\mathfrak{s}_{a|x}:=\Pi^{A}_{a|x}$ and $\mathfrak{f}_{gbc|syz}:=\Pi^{B}_{gbc|syz}$.
+The relations in \Cref{def:Bobs-CommAlg-Strat-Prot-W} are trivially
+satisfied. We also have a state $\phi:\Alg\to\mathbb{C}$ which is
+defined on it with $\phi(\cdot):=\bra{\psi}(\cdot)\ket{\psi}$, which
+produces the same correlation as the quantum commuting operator strategy,
+i.e.
+\[
+p(a,g,b,c|x,s,y,z)=\phi(\mathfrak{s}_{a|x}\mathfrak{f}_{gbc|syz})=\bra{\psi}\Pi^{A}_{a|x}\Pi^{B}_{gbc|syz}\ket{\psi}.
+\]
+
+\end{proof}
+
+}
+
+\begin{figure}
+\begin{centering}
+\includegraphics{figures/3_protocol_W_honest_Alice_Algorithms}
+\par\end{centering}
+\caption{\label{fig:W-Honest-Alice-referee} Honest Alice as a classical verifier/referee
+in \cref{alg:Protocol-W}. }
+
+\end{figure}
+
+Now we derive the expression that gives us Bob's winning probability
+for \cref{alg:Protocol-W} given a correlation $p$.
+
+Alice's behaviour can be characterised using classical algorithms
+$\cal A_{1},\cal A_{2},\cal A_{3},\cal A_{4}$ (see \cref{fig:W-Honest-Alice-referee}).
+The first algorithm $\cal A_{1}$ randomly samples a bit $x$, sends
+it to Bob, and forwards the ``transcript so far'' as a string that
+encodes $\tau_{1}:=(x)$ to $\cal A_{2}$. Then, $\cal A_{2}$ receives
+$a$ from Bob, randomly samples $r$, computes $s:=a\oplus x.r$,
+sends $s$ to Bob, and forwards $\tau_{2}:=(x,a,r,s)$ to $\cal A_{3}$.
+Algorithm $\cal A_{3}$ receives $g$ from Bob, uniformly samples
+bits $y,z$ such that $x\oplus y\oplus z=1$, sends them to Bob, and
+forwards $\tau_{3}:=(x,a,r,s,g,y,z)$ to $\cal A_{4}$. Finally, Bob
+then sends bits $b,c$ to Alice, and $\cal A_{4}$ checks if the GHZ
+predicate, $a\oplus b\oplus c=xyz\oplus1$, is true. If the GHZ predicate
+is true, then it outputs \emph{accept} and otherwise outputs \emph{reject}.
+Bob wins if $\cal A_{4}$ outputs accept, which is when $x\oplus g=1$
+and $a\oplus b\oplus c=xyz\oplus1$.
+
+Given this interaction and a correlation $p$, Bob's winning probability
+can be expressed as follows (we simply write down the conditional
+probabilities associated with each interaction separately).\footnote{One could alternatively, treat $a,g,b,c,x,s,y,z$ as random variables
+arising from the interaction described above and successively writing
+conditional probabilities corresponding to them; see ??.{[}REF Appendix{]}}
+\begin{align}
+ & \omega^{\text{Bob}}(\text{W},p)\nonumber \\
+ & :=\sum_{\text{all variables}}p(a,g,b,c|x,s,y,z)\pr[x,\tau_{1}]\pr[s,\tau_{2}|a,\tau_{1}]\pr[y,z,\tau_{3}|g,\tau_{2}]\pr[\cal A_{4}\to\text{accept}|b,c,\tau_{3}]\nonumber \\
+ & =\sum_{\text{all variables}}p(a,g,b,c|x,s,y,z)\pr[x]\pr[s,r|a,x]\pr[y,z|g,x,a,r,s]\pr[x\oplus g=1,a\oplus b\oplus c=xyz\oplus1|b,c,x,a,r,s,g,y,z]\nonumber \\
+ & =\sum_{\text{all variables}}p(a,g,b,c|x,s,y,z)\frac{1}{2}\frac{1}{2}\delta_{s,a\oplus x.r}\frac{1}{2}\delta_{x\oplus y\oplus z,1}\delta_{x\oplus g,1}\delta_{a\oplus b\oplus c,xyz\oplus1}\nonumber \\
+ & =\sum_{\text{all variables}}\beta^{\text{Bob}}_{agbc|xsyz}(\text{W})p(a,g,b,c|x,s,y,z).\label{eq:bobs-cheat-prob-prot-W}
+\end{align}
+
+Here the last line follows by taking
+
+\begin{equation}
+\beta^{\text{Bob}}_{agbc|xsyz}(\text{W}):=\frac{1}{8}\sum_{r}\delta_{x\oplus g,1}\delta_{a\oplus b\oplus c,xyz\oplus1}\delta_{s,a\oplus x.r}\delta_{x\oplus y\oplus z,1}.\label{eq:beta-bobs-winning-prob-prot-W}
+\end{equation}
+
+Taking $\text{type}\in\{\qs,\qc,\alg\}$, Bob's winning probability
+in \cref{alg:Protocol-W} is defined as 
+\[
+\omega^{\text{Bob}}_{\text{type}}(\text{W}):=\sup_{p\in\cal C^{\text{Bob}}_{\text{type}}(\text{W})}\omega^{\text{Bob}}(\text{W},p).
+\]
+
+A malicious Bob's winning probability (or simply Bob's cheating probability)
+in \cref{alg:Protocol-W} is defined as
+\begin{equation}
+p^{*}_{B}(\text{W}):=\omega^{\text{Bob}}_{\qs}(\text{W}).\label{eq:Prot-W-mal-bob-win-prob}
+\end{equation}
+
+Given an algebraic strategy for Bob $(\Alg,\phi)$, we can now define
+the NPA hierarchy to upper bound his winning probability. Since Bob's
+winning probability is given by his state $\phi(\mathfrak{s}_{a|x}\mathfrak{f}_{agbc|xsyz})$,
+we can express it using elements $\Gamma^{(\ell)}_{\mathfrak{1},\mathfrak{s}_{a|x}\mathfrak{f}_{agbc|xsyz}}$
+of a moment matrix, which are present at all levels $\ell\geq1$.\footnote{At $\ell=1$, one can use the fact that $\Gamma^{(\ell)}_{\mathfrak{1},\mathfrak{s}_{a|x}\mathfrak{f}_{agbc|xsyz}}=\Gamma^{(\ell)}_{\mathfrak{s}_{a|x},\mathfrak{f}_{agbc|xsyz}}$
+to express the winning probability.} More concretely, we have the following NPA hierarchy.
+
+Take the $C^{*}$-algebra $\Alg$ generated by
+\begin{equation}
+\mathscr{F}^{\text{Bob}}(\text{W}):=\left\{ \fk s_{a|x}:a,x\in\Sigma\right\} \cup\left\{ \fk f_{gbc|syz}:g,b,c,s,y,z\in\Sigma\right\} \cup\{\fk 1\}\label{eq:Bobs-Comm-Alg-Generator-NPA}
+\end{equation}
+ that satisfies the relations in \Cref{def:Bobs-CommAlg-Strat-Prot-W},
+and define the NPA hierarchy as done in \Cref{def:The-NPA-Hierarchy}
+with the following objective function:
+\begin{equation}
+\omega^{(\ell)}_{\text{Bob's NPA}}(\text{W}):=\max_{\Gamma^{(\ell)}}\omega^{(\ell)}_{\text{Bob's NPA}}(\text{W},\Gamma^{(\ell)}),\label{eq:Bobs-NPA-Prot-W}
+\end{equation}
+where 
+\begin{equation}
+\omega^{(\ell)}_{\text{Bob's NPA}}(\text{W},\Gamma^{(\ell)}):=\sum_{\text{all variables}}\beta^{\text{Bob}}_{agbc|xsyz}(\text{W})\Gamma^{(\ell)}_{\mathfrak{1},\mathfrak{s}_{a|x}\mathfrak{f}_{gbc|syz}}.\label{eq:Bobs-NPA-Prot-W-Gamma}
+\end{equation}
+
+Unsurprisingly, it turns out that Bob's NPA hierarchy upper bounds
+the winning probability obtained using any commuting algebraic strategy.
+
+\begin{prop}[Bob's NPA hierarchy for Protocol W]
+\label{prop:Bobs-NPA-for-Prot-W} For any level $\ell$, it holds
+that 
+\begin{equation}
+\omega^{\text{Bob}}_{\alg}(\text{W})\leq\omega^{(\ell)}_{\text{Bob's NPA}}(\text{W}).\label{eq:Prot-W-Bobs-Alg-leq-NPA}
+\end{equation}
+\end{prop}
+
+\branchcolor{blue}{\begin{proof}
+Taking $\ell'=1$, the $C^{*}$-algebra $\Alg$ generated by $\mathscr{F}^{\text{Bob}}(\text{W})$
+(as in \Cref{eq:Bobs-Comm-Alg-Generator-NPA}) that satisfies the
+relations in \Cref{def:Bobs-CommAlg-Strat-Prot-W}, and the objective
+function $\obj:=\omega^{(\ell)}_{\text{Bob's NPA}}(\text{W})$ (as
+in \Cref{eq:Bobs-NPA-Prot-W}), this directly follows from \Cref{thm:Essentially-NPA}.
+\end{proof}
+
+}
+
+Putting \Cref{prop:Prot-W-Cqs-is-C-qc-Bob,prop:Prot-W-QC-Alg-Bob,prop:Bobs-NPA-for-Prot-W},
+and \Cref{eq:Prot-W-mal-bob-win-prob} together we get the following
+theorem.
+\begin{thm}
+\label{thm:main-thm-prot-W-mal-Bob}For Protocol W, Bob's winning
+probability is bounded as follows:
+\[
+p^{*}_{B}(\text{W})=\omega^{\text{Bob}}_{\qs}(\text{W})\leq\omega^{\text{Bob}}_{\qc}(\text{W})\leq\omega^{\text{Bob}}_{\alg}(\text{W})\leq\omega^{(\ell)}_{\text{Bob's NPA}}(\text{W})
+\]
+for all levels $\ell$.
+\end{thm}
+
+
+\subsubsection{Analysis for Protocol W---Honest Bob\label{subsec:Analysis-Prot-W-Honest-Bob}}
+
+\begin{figure}[h]
+\begin{centering}
+\includegraphics{figures/4_protocol_W_honest_Bob}
+\par\end{centering}
+\caption{Analysing \cref{alg:Protocol-W} when Bob is honest and Alice is malicious.\label{fig:W-Bob-honest}.
+Here, register $B_{1}=\protect\B{}_{2}$ and $B_{2}=\protect\B{}_{3}$
+where the untrusted device was $(\protect\B{}_{1},\protect\B{}_{2},\protect\B{}_{3})$
+with Alice holding $\protect\B{}_{1}$ and Bob holding $\protect\B{}_{2},\protect\B{}_{3}$.}
+\end{figure}
+
+Now we present the analysis for when Bob is honest.
+\begin{itemize}
+\item Recall that in \cref{alg:Protocol-W}, Alice starts with box $\B{}_{1}$
+and Bob starts with boxes $\B{}_{2},\B{}_{3}$, constituting a quantum
+device $(\B{}_{1},\B{}_{2},\B{}_{3})$ that is ideally supposed to
+correspond to the GHZ strategy.
+\item Since Bob is honest, we denote by $\HilbertSpace_{B_{1}}$ and $\HilbertSpace_{B_{2}}$
+the Hilbert spaces corresponding to his boxes $\B{}_{2}$ and $\B{}_{3}$
+respectively.\footnote{Again, instead of using $\HilbertSpace_{\B{}_{1}},\HilbertSpace_{\B{}_{2}}$ we
+use $\HilbertSpace_{B_{1}},\HilbertSpace_{B_{2}}$ for convenience.}
+\item Alice, on the other hand is malicious, and we model Alice as a stateful
+adversary as we did in \Cref{subsec:Analysis-Prot-W-Honest-Alice}
+by ascribing to it the Hilbert spaces $\HilbertSpace_{A}$ and $\HilbertSpace_{A'}$.
+\item As before, these Hilbert spaces may even be infinite dimensional.
+\item Bob interacts with any malicious Alice can be modelled as follows
+(see \Cref{fig:W-Bob-honest}):
+\begin{itemize}
+\item Before the protocol begins, the adversary can prepare an arbitrary
+state $\ket{\psi}\in\HilbertSpace_{A}\otimes\HilbertSpace_{A'}\otimes\HilbertSpace_{B_{1}}\otimes\HilbertSpace_{B_{2}}$.
+\item To be consistent with our notation, it helps to start with the honest
+party sending the first message. We therefore model this by having
+Bob send a fixed string $w$ (i.e. the sample space is a singleton)
+to Alice. 
+\item Alice sends Bob a bit $s$, which in the honest case should be the
+``commitment'' $s:=a\oplus x.r$, where bits $x,r$ are uniformly
+sampled and $a$ is the outcome of $\B{}_{1}$ (from a GHZ device
+corresponding to the optimal strategy) when queried with $x$.
+\item Bob samples a bit $g$ uniformly at random and sends it to Alice. 
+\item Since Alice is malicious, and this protocol is for \emph{weak
+coin flipping}, we only need to analyse the $x\oplus g=0$
+case.
+\begin{itemize}
+\item Alice sends bit $x$ to Bob such that $x\oplus g=0$.
+\item Given that Alice has won, Bob will perform a test at his end to see
+if Alice has cheated.
+\item Bob asks Alice to send the bit $a$ (which should correspond to the
+output of her box in the honest case)
+\item Since we know that Alice is malicious (and only cares about the outcome
+where Bob accepts she won), we can compress these 2 steps into one
+and assume that on receiving bit $g$, Alice sends the pair $(x,a)$
+to Bob.
+\item This allows us to model malicious Alice's behaviour using a projective
+measurement that takes bit $g$ as input and outputs the pair $(x,a)$.
+\end{itemize}
+\item Bob checks if $s=a$ or $s=a\oplus x$. If not, he aborts.
+\item Finally, Bob samples bits $y,z$ uniformly (such that $x\oplus y\oplus z=1$),
+and then checks if the GHZ predicate holds true by querying his two
+registers over $\HilbertSpace_{B_{1}}$ and $\HilbertSpace_{B_{2}}$ with inputs
+$y$ and $z$ respectively. Note that Bob queries his two boxes by
+shielding them from each other.
+\item Alice wins if the GHZ test passes. Otherwise, Bob aborts.
+\end{itemize}
+\item By design, a malicious Alice can tamper with Bob's two registers only
+\emph{before} the protocol begins. As we did in \Cref{subsec:Analysis-Prot-W-Honest-Alice},
+we can view this interaction as pushing Bob's registers over $\HilbertSpace_{B_{1}}$
+and $\HilbertSpace_{B_{2}}$ into Alice's (adversary's) laboratory under
+the following constraints:
+\begin{itemize}
+\item The measurement on $\HilbertSpace_{B_{1}}$ commutes with Alice's measurements
+on spaces $\HilbertSpace_{A}$ and $\HilbertSpace_{A'}$. Similarly, the measurement
+on $\HilbertSpace_{B_{2}}$ also commutes with those on spaces $\HilbertSpace_{A}$
+and $\HilbertSpace_{A'}$. 
+\item The measurements on $\HilbertSpace_{B_{1}}$ commute with those on $\HilbertSpace_{B_{2}}$. 
+\end{itemize}
+\item The operators that capture the measurements applied on the boxes in
+Bob's possession are also referred to as Bob's ``box-operators''.
+\end{itemize}
+This leads to Alice's tensor product strategy for \cref{alg:Protocol-W}.
+
+\begin{defn}[Alice's Tensor Product Strategy \& Correlations $\cal C^{\text{Alice}}_{\qs}(\text{W})$]
+ \label{def:Alice-TP-Strat-Prot-W} Let $\Sigma_{1}=\{0\}$ and $\Sigma_{2}=\{0,1\}$.
+\emph{Alice's tensor product strategy for Protocol W} is specified
+by
+\begin{enumerate}
+\item Hilbert spaces $\HilbertSpace_{A},\HilbertSpace_{A'},\HilbertSpace_{B_{1}},\HilbertSpace_{B_{2}}$,
+\item a pure state $\ket{\psi}\in\HilbertSpace_{A}\otimes\HilbertSpace_{A'}\otimes\HilbertSpace_{B_{1}}\otimes\HilbertSpace_{B_{2}}$,
+and
+\item projective measurements:
+\begin{enumerate}
+\item $\{\Pi^{A}_{s|w}:s\in\Sigma_{2}\}_{w\in\Sigma_{1}}$ on $\HilbertSpace_{A}$,\hfill{}(Alice's
+operator, first message)
+\item $\{\Pi^{A'}_{xa|g}:x,a\in\Sigma_{2}\}_{g\in\Sigma_{2}}$ on $\HilbertSpace_{A'}$,\hfill{}(Alice's
+operator, second message)
+\item $\{\Pi^{B_{1}}_{b|y}:b\in\Sigma_{2}\}_{y\in\Sigma_{2}}$ on $\HilbertSpace_{B_{1}}$,\hfill{}(Bob's
+box operators for $\Box_{2}$) 
+\item $\{\Pi^{B_{2}}_{c|z}:c\in\Sigma_{2}\}_{z\in\Sigma_{2}}$ on $\HilbertSpace_{B_{2}}$\hfill{}(Bob's
+box operators for $\Box_{3}$).
+\end{enumerate}
+\end{enumerate}
+The corresponding correlations are given by
+\[
+p(s,x,a,g,c|w,g,y,z)=\bra{\psi}\Pi^{A}_{s|w}\Pi^{A'}_{xa|g}\Pi^{B_{1}}_{b|y}\Pi^{B_{2}}_{c|z}\ket{\psi}
+\]
+and the set of all such correlations is denoted by $\cal C^{\text{Alice}}_{\qs}(\text{W})$.
+\end{defn}
+
+In case the alphabet $\Sigma_{1}$ was not a singleton set, we would
+have to account for sequentiality by using a unitary $U_{w}$ in Alice's
+tensor product startegies, similar to what we did in \Cref{def:Bobs-TP-Strat-Prot-W}.
+
+Also notice how for the malicious Bob scenario, the adversary measured
+honest Alice's register at the beginning of the protocol, and here,
+in the malicious Alice scenario, the adversary measured honest Bob's
+registers at the end of the protocol. This shows that it is possible
+to model other protocols using our techniques with small modifications.
+
+Similar to \Cref{def:Bobs-Comm-Strat-Prot-W}, we have the following.
+
+\begin{defn}[Alice's Quantum Commuting Operator Strategy \& Correlations $\cal C^{\text{Alice}}_{\qc}(\text{W})$]
+ \label{def:Alice-Comm-Strat-Prot-W} Let $\Sigma_{1}=\{0\}$ and
+$\Sigma_{2}=\{0,1\}$. \emph{Alice's quantum commuting strategy for
+Protocol W} is specified by
+\begin{enumerate}
+\item a Hilbert space $\HilbertSpace$,
+\item a pure state $\ket{\psi}\in\HilbertSpace$, and
+\item projective measurements:
+\begin{enumerate}
+\item for $w\in\Sigma_{1},g\in\Sigma_{2}$, $\{\Pi^{A}_{sxa|wg}:s,x,a\in\Sigma_{2}\}_{w,g}$
+on $\HilbertSpace$,\hfill{}(models stateful Alice)
+\item for $y\in\Sigma_{2}$, $\{\Pi^{B_{1}}_{b|y}:b\in\Sigma_{2}\}_{y}$
+on $\HilbertSpace$,\hfill{}(Bob's box-operators for $\Box_{2}$)
+\item for $z\in\Sigma_{2}$, $\{\Pi^{B_{2}}_{c|z}:c\in\Sigma_{2}\}_{z}$
+on $\HilbertSpace$,\hfill{}(Bob's box-operators for $\Box_{3}$)
+\end{enumerate}
+\end{enumerate}
+which are subject to the constraints:
+\begin{enumerate}
+\item Alice's and Bob's measurements commute: i.e., for all $w\in\Sigma_{1}$
+and $s,x,a,g,b,y,c,z\in\Sigma_{2}$ we have,
+\[
+[\Pi^{A}_{sxa|wg},\Pi^{B_{1}}_{b|y}]=[\Pi^{A}_{sxa|wg},\Pi^{B_{2}}_{c|z}]=0,
+\]
+\item Bob's operators commute: i.e. for all $b,y,c,z\in\Sigma_{2}$ we have,
+\[
+[\Pi^{B_{1}}_{b|y},\Pi^{B_{2}}_{c|z}]=0,
+\]
+\item sequential no-signalling for Alice: i.e., for all $w\in\Sigma_{1}$,
+$s,g,g'\in\Sigma_{2}$ we have,
+\[
+\sum_{x,a}\Pi^{A}_{sxa|wg}=\sum_{x,a}\Pi^{A}_{sxa|wg'}.
+\]
+\end{enumerate}
+The corresponding correlations are given by
+\[
+p(s,x,a,g,c|w,g,y,z)=\bra{\psi}\Pi^{A}_{sxa|wg}\Pi^{B_{1}}_{b|y}\Pi^{B_{2}}_{c|z}\ket{\psi},
+\]
+and the set of all such correlations is denoted by $\cal C^{\text{Alice}}_{\qc}(\text{W})$.
+\end{defn}
+
+\begin{rem}[Commuting instead of sequential directly]
+ \label{rem:Alice-Strat-Commuting-Instead-of-Seq}Note that since
+$\Sigma_{1}$ is a singleton, the no-signalling condition (see constraint
+3 above) also holds trivially in the other direction, i.e. $\sum_{s}\Pi^{A}_{sxa|wg}=\sum_{s}\Pi^{A}_{sxa|w'g}$
+simply because $w=w'$ (as $w,w'\in\Sigma_{1}=\{0\}$). One could
+therefore have used different operators $\Pi^{A'}_{xa|g},\Pi^{A}_{s|w}$
+both acting on $\HilbertSpace$ and with $[\Pi^{A'}_{xa|g},\Pi^{A}_{s|w}]=0$
+while ensuring that the tensor product strategy is a special case
+even now. Let us call it the ``second approach'' to contrast with
+\Cref{def:Alice-Comm-Alg-Strat-Prot-W}. Thus, regardless of which
+formalisation one uses, the resulting algebraic strategies can be
+shown to produce the same correlations (by proceeding as we did in
+\Cref{thm:ss-is-commuting-alg-NL-Games}---that showed sequentially
+symmetric algebraic strategies were the same as commuting algebraic
+strategies). Interestingly, continuing the analysis with the ``second
+approach'' would result in just a standard NPA. However, here in
+\Cref{def:Alice-Comm-Alg-Strat-Prot-W}, we stick to the more generalisable
+approach.
+\end{rem}
+
+Similar to \Cref{prop:Prot-W-Cqs-is-C-qc-Bob}, Alice's tensor product
+strategies form a special case of her commuting operator strategies
+for \cref{alg:Protocol-W}.
+
+\begin{prop}
+\label{prop:Prot-W-Cqs-is-C-qc-Alice} For any tensor product strategy
+used by Alice in Protocol W, there is a quantum commuting operator
+strategy which produces the same correlation, i.e.
+\[
+\cal C^{\text{Alice}}_{\qs}(\text{W})\subseteq\cal C^{\text{Alice}}_{\qc}(\text{W}).
+\]
+\end{prop}
+
+\branchcolor{blue}{\begin{proof}
+The proof follows directly by taking a tensor product strategy given
+by $\ket{\psi}\in\HilbertSpace_{A}\otimes\HilbertSpace_{A'}\otimes\HilbertSpace_{B_{1}}\otimes\HilbertSpace_{B_{2}}$
+and projective measurements $\{\Pi^{A}_{s|w}:s\in\Sigma_{2}\}_{w\in\Sigma_{1}},\{\Pi^{A'}_{xa|g}:x,a\in\Sigma_{2}\}_{g\in\Sigma_{2}},\{\Pi^{B_{1}}_{b|y}:b\in\Sigma_{2}\}_{y\in\Sigma_{2}},\{\Pi^{B_{2}}_{c|z}:c\in\Sigma_{2}\}_{z\in\Sigma_{2}}$
+as in \Cref{def:Alice-TP-Strat-Prot-W}, defining 
+\[
+\Pi_{sxa|wg}:=\Pi^{A}_{s|w}\otimes\Pi^{A'}_{xa|g}\otimes\mathbf{1}_{B_{1}B_{2}},\quad\Pi_{b|y}:=\Pi^{B_{1}}_{b|y}\otimes\mathbf{1}_{AA'B_{2}},\quad\Pi_{c|z}:=\Pi^{B_{2}}_{c|z}\otimes\mathbf{1}_{AA'B}
+\]
+over the Hilbert space $\HilbertSpace:=\HilbertSpace_{A}\otimes\HilbertSpace_{A'}\otimes\HilbertSpace_{B_{1}}\otimes\HilbertSpace_{B_{2}}$
+and using similar arguments as in \Cref{prop:Prot-W-Cqs-is-C-qc-Bob}.
+\end{proof}
+
+}
+
+\begin{itemize}
+\item Note how the measurements over Bob's two box-operators commute as
+he is honest.
+\item The way we defined Bob's commuting algebraic strategy (see \Cref{def:Bobs-CommAlg-Strat-Prot-W}),
+we can also define Alice's algebraic strategy analogously.
+\end{itemize}
+
+\begin{defn}[Alice's Commuting Algebraic Strategy \& Correlations $\cal C^{\text{Alice}}_{\alg}(\text{W})$]
+ \label{def:Alice-Comm-Alg-Strat-Prot-W} Let $\Sigma_{1}=\{0\}$
+and $\Sigma_{2}=\{0,1\}$. \emph{Alice's commuting algebraic strategy
+for Protocol W} is specified by $(\Alg,\phi)$ where $\Alg$ is a
+$C^{*}$-algebra, whose elements are generated by
+\[
+\mathscr{F}:=\{\mathfrak{f}_{sxa|wg}:w\in\Sigma_{1},\ s,x,a,g\in\Sigma_{2}\}\cup\{\mathfrak{s}_{b|y}:b,y\in\Sigma_{2}\}\cup\{\mathfrak{t}_{c|z}:c,z\in\Sigma_{2}\}\cup\{\fk 1\}
+\]
+subject to relations $R$: for all $w\in\Sigma_{1}$ and $s,x,a,g,b,y,c,z\in\Sigma_{2}$
+together with their primes, $s',x',a',g',b',c'\in\Sigma_{2}$,
+\begin{enumerate}
+\item $\mathfrak{f}^{*}_{sxa|wg}=\mathfrak{f}_{sxa|wg}\text{ , }\mathfrak{s}^{*}_{b|y}=\mathfrak{s}_{b|y}\text{ and, }\mathfrak{t}^{*}_{c|z}=\mathfrak{t}_{c|z}$\hspace*{\fill}(self-adjointness),
+\item $\mathfrak{f}_{sxa|wg}\mathfrak{f}_{s'x'a'|wg}=\delta_{s,s'}\delta_{x,x'}\delta_{a,a'}\mathfrak{f}_{sxa|wg}\text{ , }\mathfrak{s}_{b|y}\mathfrak{s}_{b'|y}=\delta_{b,b'}\mathfrak{s}_{b|y}\text{ and, }\mathfrak{t}_{c|z}\mathfrak{t}_{c'|z}=\delta_{c,c'}\mathfrak{f}_{c|z}$\hspace*{\fill}(orthogonality),
+\item $\sum_{x,a}\mathfrak{f}_{sxa|wg}=\sum_{x,a}\mathfrak{f}_{sxa|wg'}$\hspace*{\fill}(sequential
+no-signalling within Alice's operators),
+\item $[\mathfrak{f}_{sxa|wg},\mathfrak{s}_{b|y}]=[\mathfrak{f}_{sxa|wg},\mathfrak{t}_{c|z}]=0$\hspace*{\fill}(commutation
+relations between Alice and Bob's box-operators),
+\item $[\mathfrak{s}_{b|y},\mathfrak{t}_{c|z}]=0$\hspace*{\fill}(commutation
+relations between Bob's box-operators),
+\item $\sum_{s,x,a}\mathfrak{f}_{sxa|wg}=\sum_{b}\mathfrak{s}_{b|y}=\sum_{c}\mathfrak{t}_{c|z}=\mathfrak{1}$\hspace*{\fill}(normalisation),
+\end{enumerate}
+and $\phi:\Alg\to\mathbb{C}$ is a state. The corresponding correlations
+are given by
+\[
+p(s,x,a,b,c|w,g,y,z)=\phi(\mathfrak{f}_{sxa|wg}\mathfrak{s}_{b|y}\mathfrak{t}_{c|z}),
+\]
+and the set of all such correlations is denoted by $\cal C^{\text{Alice}}_{\alg}(\text{W})$.
+\end{defn}
+
+Similar to \Cref{prop:Prot-W-QC-Alg-Bob}, we have the following.
+\begin{prop}
+\label{prop:Prot-W-QC-Alg-Alice} For Protocol W we have 
+\[
+\cal C^{\text{Alice}}_{\qc}(\text{W})\subseteq\cal C^{\text{Alice}}_{\alg}(\text{W}).
+\]
+\end{prop}
+
+\branchcolor{blue}{\begin{proof}
+This follows directly by generating the algebra $\Alg\subseteq\cal B(\HilbertSpace)$
+using generators $\fk f_{xsa|wg}:=\Pi^{A}_{xsa|wg},\fk s_{b|y}:=\Pi^{B_{1}}_{b|y}$
+and $\fk t_{c|z}:=\Pi^{B_{2}}_{c|z}$ which will satisfy the relations
+in \Cref{def:Alice-Comm-Alg-Strat-Prot-W}, and taking a state $\phi:\Alg\to\mathbb{C}$,
+such that $\phi(\cdot):=\bra{\psi}(\cdot)\ket{\psi}$; where $\Pi^{A}_{xsa|wg},\Pi^{B_{1}}_{b|y}$
+and $\Pi^{B_{2}}_{c|z}$ are projective measurements, and $\ket{\psi}$
+is a state that comes from a quantum commuting strategy (over a Hilbert
+space $\HilbertSpace$) as in \Cref{def:Alice-Comm-Strat-Prot-W}.
+\end{proof}
+
+}
+
+We now derive the expression that gives Alice's winning probability
+for \cref{alg:Protocol-W} given a correlation $p$.
+
+Bob's behaviour can be characterised using classical algorithms $\cal B_{1},\cal B_{2},\cal B_{3},\cal B_{4}$
+(see \Cref{fig:W-Bob-honest}). First $\cal B_{1}$ sends a fixed
+input $w$ to Alice and forwards the string $\gamma_{1}:=(w)$ to
+$\cal B_{2}$. $\cal B_{2}$ receives Alice's bit $s$, randomly samples
+bit $g$, sends it to Alice, and forwards $\gamma_{2}:=(w,s,g)$ to
+$\cal B_{3}$. $\cal B_{3}$ then receives $x,a$, checks if $s=a$
+or $s=a\oplus x$. If not, then Bob aborts. $\cal B_{3}$ then samples
+bits $y,z$ such that $x\oplus y\oplus z=1$, and sends $y$ to the
+register over $\HilbertSpace_{B_{1}}$ and $z$ to the register over $\HilbertSpace_{B_{2}}$,
+ensuring that these registers are shielded from each other. $\cal B_{3}$
+forwards the string $\gamma_{3}:=(w,s,g,x,a,y,z)$ to $\cal B_{4}$.
+Finally, $\cal B_{4}$ receives the output bits $b$ and $c$ from
+the two registers and outputs \emph{accept} if $a\oplus b\oplus c=xyz\oplus1$.
+Alice wins if $\cal B_{4}$ outputs accept, which is when $x\oplus g=0$,
+$s=a$ or $s=a\oplus x$, and $a\oplus b\oplus c=xyz\oplus1$. Given
+this interaction and a correlation $p$, Alice's winning probability
+is given by, 
+\begin{align}
+ & \omega^{\text{Alice}}(\text{W},p)\nonumber \\
+ & :=\sum_{\text{all variables}}p(s,x,a,b,c|w,g,y,z)\pr[w,\gamma_{1}]\pr[g,\gamma_{2}|s,\gamma_{1}]\pr[y,z,\gamma_{3}|x,a,\gamma_{2}]\pr[\cal B_{4}\to\text{accept}|b,c,\gamma_{3}]\nonumber \\
+ & =\sum_{\text{all variables}}\beta^{\text{Alice}}_{sxabc|wgyz}(\text{W})p(s,x,a,b,c|w,g,y,z).\label{eq:alices-cheat-prob-prot-W}
+\end{align}
+
+Here we use
+\[
+\beta^{\text{Alice}}_{sxabc|wgyz}(\text{W}):=\frac{1}{4}(\delta_{s,a}+\delta_{s,a\oplus x})\delta_{x\oplus y\oplus z,1}\delta_{x\oplus g,0}\delta_{a\oplus b\oplus c=xyz\oplus1}
+\]
+
+Taking $\text{type}\in\{\qs,\qc,\alg\}$, Alice's winning probability
+in \cref{alg:Protocol-W} in is given by 
+\[
+\omega^{\text{Alice}}_{\text{type}}(\text{W}):=\sup_{p\in\cal C^{\text{Alice}}_{\text{type}}(\text{W})}\omega^{\text{Alice}}(\text{W},p).
+\]
+
+A malicious Alice's winning probability (or simply Alice's cheating
+probability) for \cref{alg:Protocol-W} is defined as
+\begin{equation}
+p^{*}_{A}(\text{W}):=\omega^{\text{Alice}}_{\qs}(\text{W}).\label{eq:Prot-W-mal-alice-win-prob}
+\end{equation}
+
+Given an algebraic strategy for Alice $(\Alg,\phi)$, we can now define
+the NPA hierarchy to upper bound her winning probability. Since Alice's
+winning probability is given by $\phi(\mathfrak{f}_{sxa|wg}\mathfrak{s}_{b|y}\mathfrak{t}_{c|z})$,
+we can express it using elements $\Gamma^{(\ell)}_{\fk 1,\mathfrak{f}_{sxa|wg}\mathfrak{s}_{b|y}\mathfrak{t}_{c|z}}$
+of a moment matrix for any level $\ell\geq2$. More concretely, we
+have the following NPA hierarchy.
+
+Take the $C^{*}$-algebra $\Alg$ generated by 
+\begin{equation}
+\mathscr{F}^{\text{Alice}}(\text{W}):=\{\mathfrak{f}_{sxa|wg}:w\in\Sigma_{1},\ s,x,a,g\in\Sigma_{2}\}\cup\{\mathfrak{s}_{b|y}:b,y\in\Sigma_{2}\}\cup\{\mathfrak{t}_{c|z}:c,z\in\Sigma_{2}\}\cup\{\fk 1\}\label{eq:Alices-Comm-Alg-Generator-NPA}
+\end{equation}
+that satisfies the relations in \Cref{def:Alice-Comm-Alg-Strat-Prot-W},
+and define the NPA hierarchy as done in \Cref{def:The-NPA-Hierarchy}
+with the following objective function:
+\begin{equation}
+\omega^{(\ell)}_{\text{Alice's NPA}}(\text{W}):=\max_{\Gamma^{(\ell)}}\omega^{(\ell)}_{\text{Alice's NPA}}(\text{W},\Gamma^{(\ell)}),\label{eq:Alice-NPA-Prot-W}
+\end{equation}
+where 
+\begin{equation}
+\omega^{(\ell)}_{\text{Alice's NPA}}(\text{W},\Gamma^{(\ell)}):=\sum_{\text{all variables}}\beta^{\text{Alice}}_{sxabc|wgyz}(\text{W})\Gamma^{(\ell)}_{\fk 1,\mathfrak{f}_{sxa|wg}\mathfrak{s}_{b|y}\mathfrak{t}_{c|z}}.\label{eq:Alice-NPA-Prot-W-Gamma}
+\end{equation}
+
+Similar to \Cref{prop:Bobs-NPA-for-Prot-W}, we have the following.
+\begin{prop}[Alice's NPA hierarchy for Protocol W]
+\label{prop:Alices-NPA-for-Prot-W} For any level $\ell\geq2$, it
+holds that 
+\begin{equation}
+\omega^{\text{Alice}}_{\alg}(\text{W})\leq\omega^{(\ell)}_{\text{Alice's NPA}}(\text{W}).\label{eq:Prot-W-Alice-Alg-leq-NPA}
+\end{equation}
+%
+\end{prop}
+
+\branchcolor{blue}{\begin{proof}
+Taking $\ell'=2$, the $C^{*}$-algebra $\Alg$ generated by $\mathscr{F}^{\text{Alice}}(\text{W})$
+(as in \Cref{eq:Alices-Comm-Alg-Generator-NPA}) that satisfies the
+relations in \Cref{def:Alice-Comm-Alg-Strat-Prot-W}, and the objective
+function $\obj:=\omega^{(\ell)}_{\text{Alice's NPA}}(\text{W})$ (as
+in \Cref{eq:Alice-NPA-Prot-W}), this directly follows from \Cref{thm:Essentially-NPA}.
+\end{proof}
+
+}
+
+Putting \Cref{prop:Prot-W-Cqs-is-C-qc-Alice,prop:Prot-W-QC-Alg-Alice,prop:Alices-NPA-for-Prot-W},
+and \Cref{eq:Prot-W-mal-alice-win-prob} together we get the following
+theorem.
+\begin{thm}
+\label{thm:main-thm-prot-W-mal-Alice} For Protocol W, Alice's winning
+probability is bounded as follows:
+\[
+p^{*}_{A}(\text{W})=\omega^{\text{Alice}}_{\qs}(\text{W})\leq\omega^{\text{Alice}}_{\qc}(\text{W})\leq\omega^{\text{Alice}}_{\alg}(\text{W})\leq\omega^{(\ell)}_{\text{Alice's NPA}}(\text{W})
+\]
+for all levels $\ell\geq2$.
+\end{thm}
+
+
+\subsubsection{Analysis for Protocols P and Q\label{subsec:Analysis-for-Protocols-P-and-Q}}
+
+In this section we discuss how to handle the guarantee an honest party
+has from implementing the prior self-testing phase as described in
+\Cref{prop:Prior-Self-Test-Guarantee}.
+
+\textbf{Analysis for Protocol P: }Since Bob does not perform the prior
+self-test in \cref{alg:Protocol-P}, he does not have a guarantee
+on his boxes. This means that the analysis for an honest Bob is the
+same as in \Cref{subsec:Analysis-Prot-W-Honest-Bob}.
+
+\begin{itemize}
+\item Recall \cref{alg:Protocol-P}. Here, Alice performs prior self-testing:
+i.e she samples a random index $j$, asks Bob to send his boxes from
+all other devices, and performs the GHZ test on them. If all the tests
+pass, then she has the guarantee that the $j$-th device will satisfy
+the GHZ predicate with probability at least $1-\epsilon$. This parameter
+$\epsilon$ depends on the number of devices tested during the prior
+self-test. After the prior self-test is complete, and the devices
+pass the test, Alice runs \cref{alg:Protocol-W} with the $j$-th
+device to complete the task of weak coin flipping.
+\item The analysis for honest Alice in \cref{alg:Protocol-P} is as follows:
+\begin{itemize}
+\item It follows the same structure as in \Cref{subsec:Analysis-Prot-W-Honest-Alice},
+where the adversary has control over Hilbert spaces $\HilbertSpace_{A},\HilbertSpace_{B},\HilbertSpace_{B'}$. 
+\item The adversary prepares a pure state $\ket{\psi}$ over these Hilbert
+spaces. As done in \Cref{subsec:Analysis-Prot-W-Honest-Alice}, Alice's
+box is measured using the box-operators $\Pi^{A}_{a|x}$ (see \Cref{enu:AliceBoxOperator-protocolW-honest-alice},
+\Cref{def:Bobs-TP-Strat-Prot-W}).
+\item Now, the prior self-testing guarantee from \Cref{prop:Prior-Self-Test-Guarantee}
+asserts that the states in the tested device will satisfy the GHZ
+predicate with probability $1-\epsilon$.
+\item More concretely, this guarantee \textcolor{gray}{\emph{asserts }}\textcolor{gray}{the
+existence of measurement operators $\Pi^{BB'}_{d|u}$ and $\Pi^{BB'}_{e|v}$
+( see \Cref{fig:P-Alice-honest}) over Bob's Hilbert space $\HilbertSpace_{BB'}$
+such that, $[\Pi^{BB'}_{d|u},\Pi^{BB'}_{e|v}]=0$ and}\footnote{One could insist on the tensor product structure and require the existence
+of registers $G,G'$ such that $B\otimes B'=G\otimes G'$ and $\Pi_{d|u}$
+acts non-trivially on $G$ while $\Pi_{e|v}$ acts non-trivially on
+$G'$. For us, this will not matter (since we only care about an upper
+bound in this work) and so we directly consider the simpler requirement
+that $\Pi_{d|u}$ and $\Pi_{e|v}$ both act on $B\otimes B'$, and
+commute with each other.}\textcolor{gray}{
+\[
+\frac{1}{4}\sum_{a,x,d,u,e,v}\delta_{x\oplus u\oplus v,1}\delta_{a\oplus d\oplus e,xuv\oplus1}\bra{\psi}\Pi^{A}_{a|x}\Pi^{BB'}_{d|u}\Pi^{BB'}_{e|v}\ket{\psi}\geq1-\epsilon.
+\]
+}
+\item As we did in \Cref{subsec:Analysis-Prot-W-Honest-Alice}, we can view
+Alice as a classical referee that interacts with the adversary in
+control of spaces $\HilbertSpace_{A},\HilbertSpace_{B},$ and $\HilbertSpace_{B'}$. 
+\item We call these additional operators, \textcolor{gray}{\emph{ghost operators}}\textcolor{gray}{{}
+as their existence is guaranteed }from \Cref{prop:Prior-Self-Test-Guarantee},
+but a malicious Bob may or may not use them during the protocol. \textcolor{gray}{}
+\end{itemize}
+\item As in \Cref{subsec:Analysis-Prot-W-Honest-Alice}, the operators that
+capture the measurement applied on the box in Alice's possession are
+also referred to as Alice's ``box-operators''.
+\item This gives us the following definition for Bob's tensor product strategy.
+\end{itemize}
+
+
+\emph{}
+\begin{figure}
+\begin{centering}
+\includegraphics{figures/5_protocol_P_honest_Alice_TP_Strat_Bob}
+\par\end{centering}
+\caption{Analysing \cref{alg:Protocol-P} when Bob is malicious and Alice has
+the prior self-test guarantee, enforced using ghost operators. \label{fig:P-Alice-honest} }
+\end{figure}
+
+\begin{defn}[Bob's Tensor Product Strategy \& Correlations $\cal C^{\text{Bob}}_{\qs}(\text{P},\epsilon)$ ]
+ \label{def:Bobs-TP-Strat-Prot-P} Let $\Sigma=\{0,1\}$. \emph{Bob's
+tensor product strategy for Protocol P with an $\epsilon$-prior self-test
+}is specified by
+\begin{enumerate}
+\item Hilbert spaces $\HilbertSpace_{A},\HilbertSpace_{B},\HilbertSpace_{B'}$,
+\item a state $\ket{\psi}\in\HilbertSpace_{A}\otimes\HilbertSpace_{B}\otimes\HilbertSpace_{B'}$, 
+\item a unitary $U_{s}$ on $\HilbertSpace_{B}\otimes\HilbertSpace_{B'}$ for all $s$,
+and
+\item projective measurements:
+\begin{enumerate}
+\item $\{\Pi^{A}_{a|x}:a\in\Sigma\}_{x\in\Sigma}$ on $\HilbertSpace_{A}$,\hfill{}(Alice's
+box-operators for $\Box_{1}$)
+\item $\{\Pi^{B}_{g|s}:g\in\Sigma\}_{s\in\Sigma}$ on $\HilbertSpace_{B}$,\hfill{}(Bob's
+operator, first message)
+\item $\{\Pi^{B'}_{bc|yz}:b,c\in\Sigma\}_{y,z\in\Sigma}$ on $\HilbertSpace_{B'}$,\hfill{}(Bob's
+operator, second message)
+\item $\{\Pi^{BB'}_{d|u}:d\in\Sigma\}_{u\in\Sigma}$ on $\HilbertSpace_{BB'}$,\hfill{}(Bob's
+ghost operators for box 2)
+\item $\{\Pi^{BB'}_{e|v}:e\in\Sigma\}_{v\in\Sigma}$ on $\HilbertSpace_{BB'}$,\hfill{}(Bob's
+ghost operators for box 3)
+\end{enumerate}
+\end{enumerate}
+subject to the constraints:\footnote{Notational clarification: $\Box_{1}$ is the register that is actually
+held by Alice and Bob's ghost operators for boxes 2 and 3 are modelled
+as acting over the Hilbert space $\HilbertSpace_{BB'}$.}
+\begin{enumerate}
+\item the prior self-test guarantee,
+\begin{equation}
+\frac{1}{4}\sum_{a,x,d,u,e,v}\delta_{x\oplus u\oplus v,1}\delta_{a\oplus d\oplus e,xuv\oplus1}\bra{\psi}\Pi^{A}_{a|x}\Pi^{BB'}_{d|u}\Pi^{BB'}_{e|v}\ket{\psi}\geq1-\epsilon,\label{eq:Prot-P-prior-ST-Guarantee}
+\end{equation}
+\item Bob's ghost operators commute with each other, i.e. for all $d,u,e,v\in\Sigma$,
+\[
+[\Pi^{BB'}_{d|u},\Pi^{BB'}_{e|v}]=0.
+\]
+\end{enumerate}
+The corresponding correlations are given by
+\begin{align*}
+p_{\epsilon}(a,g,b,c|x,s,y,z) & =\bra{\psi}U^{\dagger}_{s}\Pi^{A}_{a|x}\Pi^{B}_{g|s}\Pi^{B'}_{bc|yz}U_{s}\ket{\psi}
+\end{align*}
+and the set of all such correlations is denoted by $\cal C^{\text{Bob}}_{\qs}(\text{P},\epsilon)$.
+\end{defn}
+
+\begin{itemize}
+\item Here \Cref{eq:Prot-P-prior-ST-Guarantee} comes from the value of
+the GHZ game, which is at least $1-\epsilon$.
+\item The fact that the ghost operators commute with the measurement applied
+on Alice's box is immediate due to the tensor product structure.
+\item Similar to \Cref{def:Bobs-Comm-Strat-Prot-W}, one can define the
+quantum commuting operator strategy for \cref{alg:Protocol-P}.
+\end{itemize}
+
+\begin{defn}[Bob's Quantum Commuting Operator Strategy \& Correlations $\cal C^{\text{Bob}}_{\qc}(\text{P},\epsilon)$]
+ \label{def:Bobs-Comm-Strat-Prot-P} Let $\Sigma:=\{0,1\}$. \emph{Bob's
+quantum commuting operator strategy for Protocol P with an $\epsilon$-prior
+self-test} is specified by
+\begin{enumerate}
+\item a Hilbert space $\HilbertSpace$,
+\item a pure state $\ket{\psi}\in\HilbertSpace$, and
+\item projective measurements:
+\begin{enumerate}
+\item $\{\Pi^{A}_{a|x}:a\in\Sigma\}_{x\in\Sigma}$ on $\HilbertSpace$,\hfill{}(Alice's
+box-operator for $\Box_{1}$) 
+\item $\{\Pi^{B}_{gbc|syz}:g,b,c\in\Sigma\}_{s,y,z\in\Sigma}$ on $\HilbertSpace$,\hfill{}(models
+stateful Bob)
+\item $\{\Pi^{B}_{d|u}:d\in\Sigma\}_{u\in\Sigma}$ on $\HilbertSpace$,\hfill{}(Bob's
+ghost operators for box 2)
+\item $\{\Pi^{B}_{e|v}:e\in\Sigma\}_{v\in\Sigma}$ on $\HilbertSpace$,\hfill{}(Bob's
+ghost operators for box 3)
+\end{enumerate}
+\end{enumerate}
+which are subject to the constraints:
+\begin{enumerate}
+\item Alice's and Bob's measurements commute: i.e., for all $a,x,g,b,c,s,y,z\in\Sigma$
+we have,
+\[
+[\Pi^{A}_{a|x},\Pi^{B}_{gbc|syz}]=0,
+\]
+\item sequential no-signalling for Bob: i.e., for all $g,s,y,y',z,z'\in\Sigma$
+we have,
+\[
+\sum_{b,c}\Pi^{B}_{gbc|syz}=\sum_{b,c}\Pi^{B}_{gbc|sy'z'},
+\]
+\item the prior self-test guarantee,
+\begin{equation}
+\frac{1}{4}\sum_{a,x,d,u,e,v}\delta_{x\oplus u\oplus v,1}\delta_{a\oplus d\oplus e,xuv\oplus1}\bra{\psi}\Pi^{A}_{a|x}\Pi^{B'}_{d|u}\Pi^{B}_{e|v}\ket{\psi}\geq1-\epsilon,\label{eq:Prot-P-prior-ST-Guarantee-qc}
+\end{equation}
+\item Bob's ghost operators commute with each other: i.e. for all $d,u,e,v\in\Sigma$,
+\[
+[\Pi^{B}_{d|u},\Pi^{B}_{e|v}]=0,
+\]
+\item Alice's box operator commutes with Bob's ghost operators: i.e. for
+all $a,x,d,u,e,v\in\Sigma$,
+\[
+[\Pi^{A}_{a|x},\Pi^{B}_{d|u}]=[\Pi^{A}_{a|x},\Pi^{B}_{e|v}]=0.
+\]
+\end{enumerate}
+The corresponding correlations are given by
+\[
+p_{\epsilon}(a,g,b,c|x,s,y,z)=\bra{\psi}\Pi^{A}_{a|x}\Pi^{B}_{gbc|syz}\ket{\psi},
+\]
+and the set of all such correlations is denoted by $\cal C^{\text{Bob}}_{\qc}(\text{P},\epsilon)$.
+\end{defn}
+
+It is easy to see that Bob's tensor product strategies form a special
+case of his commuting operator strategies for \cref{alg:Protocol-P}.
+\begin{prop}
+\label{prop:Prot-P-Cqs-is-in-Cqc-Bob} For any tensor product strategy
+used by Bob in Protocol P, there is a quantum commuting operator strategy
+which produces the same correlation, i.e.
+\[
+\cal C^{\text{Bob}}_{\qs}(\text{P},\epsilon)\subseteq\cal C^{\text{Bob}}_{\qc}(\text{P},\epsilon).
+\]
+\end{prop}
+
+\branchcolor{blue}{\begin{proof}
+This proof follows directly from \Cref{prop:Prot-W-Cqs-is-C-qc-Bob}
+and taking the ghost operators 
+\[
+\{\Pi_{d|u}\}_{u},\quad\text{where}\quad\Pi_{d|u}:=\Pi^{BB'}_{d|u}\otimes\mathbf{1}_{A},
+\]
+\[
+\{\Pi_{e|v}\}_{v},\quad\text{where}\quad\Pi_{e|v}:=\Pi^{BB'}_{e|v}\otimes\mathbf{1}_{A}.
+\]
+
+It is easy to see by direct substitution that these operators satisfy
+the commuting relations and the prior self-testing guarantee in \Cref{def:Bobs-TP-Strat-Prot-P}.
+\end{proof}
+
+}
+
+To define Bob's algebraic strategy for \cref{alg:Protocol-P}, we
+use a unital $C^{*}$-algebra with elements $\mathfrak{s}_{a|x},\mathfrak{f}_{gbc|syz}$
+as we did in \Cref{def:Bobs-CommAlg-Strat-Prot-W}.
+
+To capture the existence of operators (that dishonest Bob may or may
+not use) that characterise his two boxes, we introduce elements $\mathfrak{g}_{d|g},\mathfrak{h}_{e|h}$
+as the \emph{ghost operators} into the set of generators that generate
+this algebra. More formally, we have the following definition.
+\begin{defn}[Bob's Commuting Algebraic Strategy \& Correlations $\cal C^{\text{Bob}}_{\alg}(\text{P},\epsilon)$]
+ \label{def:Bobs-Alg-Strat-Prot-P} Consider the alphabet $\Sigma:=\{0,1\}$.
+\emph{Bob's commuting algebraic strategy for Protocol P with an $\epsilon$-prior
+self-test }is specified by $(\Alg,\phi)$ where $\Alg$ is a $C^{*}$-algebra,
+whose elements are generated by 
+\[
+\mathscr{F}:=\left\{ \fk s_{a|x}:a,x\in\Sigma\right\} \cup\left\{ \fk f_{gbc|syz}:g,b,c,s,y,z\in\Sigma\right\} \cup\left\{ \fk g_{d|u}:d,u\in\Sigma\right\} \cup\left\{ \fk h_{e|v}:e,v\in\Sigma\right\} \cup\{\fk 1\}
+\]
+subject to the relations $R$: for all $a,a',x,g,g',b,b',c,c',s,y,y',z,z',d,d',u,e,e',v\in\Sigma$, 
+\begin{enumerate}
+\item $\mathfrak{s}^{*}_{a|x}=\mathfrak{s}_{a|x},\mathfrak{f}^{*}_{gbc|syz}=\mathfrak{f}_{gbc|syz},\fk g^{*}_{d|u}=\fk g_{d|u},\text{ and }\fk h^{*}_{e|v}=\fk h_{e|v}$\hspace*{\fill}(self-adjointness),
+\item $\mathfrak{s}_{a|x}\mathfrak{s}_{a'|x}=\delta_{a,a'}\mathfrak{s}_{a|x},\mathfrak{f}_{gbc|syz}\mathfrak{f}_{g'b'c'|syz}=\delta_{g,g'}\delta_{b,b'}\delta_{c,c'}\mathfrak{f}_{gbc|syz}$\hspace*{\fill}(orthogonality),\medskip{}
+\\
+$\fk g_{d|u}\fk g_{d'|u}=\delta_{d,d'}\fk g_{d|u},\text{ and }\fk h_{e|v}\fk h_{e'|v}=\delta_{e,e'}\fk h_{e|v}$
+\item $\sum_{b,c}\mathfrak{f}_{gbc|syz}=\sum_{b,c}\mathfrak{f}_{gbc|sy'z'}$\hspace*{\fill}(sequential
+no-signalling within Bob's operators),
+\item $[\mathfrak{s}_{a|x},\mathfrak{f}_{gbc|syz}]=0,$\hspace*{\fill}(commutation
+b/w Alice's box-operator and Bob's operators),
+\item $\sum_{a}\mathfrak{s}_{a|x}=\sum_{g,b,c}\mathfrak{f}_{gbc|syz}=\sum_{d}\fk g_{d|u}=\sum_{e}\fk h_{e|v}=\mathfrak{1}$\hspace*{\fill}(normalisation),
+\item $\frac{1}{4}\sum_{a,x,d,u,e,v}\delta_{x\oplus u\oplus v,1}\delta_{a\oplus d\oplus e,xuv\oplus1}\phi(\fk s_{a|x}\fk g_{d|u}\fk h_{e|v})\geq1-\epsilon$\hspace*{\fill}(prior
+self-test guarantee),
+\item $[\fk g_{d|u},\fk h_{e|v}]=0$\hspace*{\fill}(commutation b/w Bob's
+ghost operators),
+\item $[\fk s_{a|x},\fk g_{d|u}]=[\fk s_{a|x},\fk h_{e|v}]=0$\hspace*{\fill}(commutation
+b/w Alice's box-operator and Bob's ghost operators).
+\end{enumerate}
+and $\phi:\Alg\to\mathbb{C}$ is a state. The corresponding correlations
+are given by 
+\[
+p_{\epsilon}(a,g,b,c|x,s,y,z)=\phi(\mathfrak{s}_{a|x}\mathfrak{f}_{gbc|syz}),
+\]
+ and the set of all such correlations is denoted by $\cal C^{\text{Bob}}_{\alg}(\text{P},\epsilon)$. 
+\end{defn}
+
+Now we show that any correlation realised by a quantum commuting strategy
+can be realised by using an algebraic one.
+\begin{prop}
+\label{prop:Prot-P-QC-Alg-Bob} For Protocol P we have 
+\[
+\cal C^{\text{Bob}}_{\qc}(\text{P},\epsilon)\subseteq\cal C^{\text{Bob}}_{\alg}(\text{P},\epsilon).
+\]
+\end{prop}
+
+\branchcolor{blue}{\begin{proof}
+We are given a quantum commuting strategy specified by $\ket{\psi}\in\HilbertSpace$,
+and projective measurements $\{\Pi^{A}_{a|x}:a\in\Sigma\}_{x\in\Sigma}$,
+$\{\Pi^{B}_{gbc|syz}:g,b,c\in\Sigma\}_{s,y,z\in\Sigma}$, $\{\Pi^{B}_{d|u}:d\in\Sigma\}_{u\in\Sigma}$,
+and $\{\Pi^{B}_{e|v}:e\in\Sigma\}_{v\in\Sigma}$ on $\HilbertSpace$ that
+satisfy the constraints in \Cref{def:Bobs-Comm-Strat-Prot-P} (recall
+$\Sigma:=\{0,1\}$). The proof follows by the same arguments used
+in \Cref{prop:Prot-W-QC-Alg-Bob}, by taking the generator set
+\[
+\mathscr{F}:=\left\{ \fk s_{a|x}:a,x\in\Sigma\right\} \cup\left\{ \fk f_{gbc|syz}:g,b,c,s,y,z\in\Sigma\right\} \cup\left\{ \fk g_{d|u}:d,u\in\Sigma\right\} \cup\left\{ \fk h_{e|v}:e,v\in\Sigma\right\} \cup\{\fk 1\}
+\]
+where $\mathfrak{s}_{a|x}:=\Pi^{A}_{a|x}$, $\mathfrak{f}_{gbc|syz}:=\Pi^{B}_{gbc|syz}$,
+$\fk g_{d|u}:=\Pi^{B}_{d|u}$, and $\fk h_{e|v}:=\Pi^{B}_{e|v}$ to
+generate an algebra $\Alg$ that satisfies the relations in\Cref{def:Bobs-Alg-Strat-Prot-P}.
+The commutation relations between the ghost operators and the prior
+self-testing guarantee follow by direct substitution. Taking the state
+$\phi:\Alg\to\mathbb{C}$, as $\phi(\cdot):=\bra{\psi}(\cdot)\ket{\psi}$,
+it is easy to see that the correlations produced are the same,
+\[
+p_{\epsilon}(a,g,b,c|x,s,y,z)=\phi(\mathfrak{s}_{a|x}\mathfrak{f}_{gbc|syz})=\bra{\psi}\Pi^{A}_{a|x}\Pi^{B}_{gbc|syz}\ket{\psi}.
+\]
+\end{proof}
+
+}
+
+\begin{itemize}
+\item Note how adding the ghost operators does not change the expression
+that gives us the correlation.
+\item What does change is that now Alice's box operator $\fk s_{a|x}$ is
+constrained by the prior self-testing guarantee which means that the
+space of strategies a malicious Bob can use is smaller than in \cref{alg:Protocol-W}. 
+\item In other words, 
+\[
+\cal C^{\text{Bob}}_{\alg}(\text{P},\epsilon)\subseteq\cal C^{\text{Bob}}_{\alg}(\text{W})
+\]
+for all $\epsilon\in[0,1]$.
+\item For $\epsilon_{1}<\epsilon_{2}$, the following trivially follows:
+\[
+\cal C^{\text{Bob}}_{\alg}(\text{P},\epsilon_{1})\subseteq\cal C^{\text{Bob}}_{\alg}(\text{P},\epsilon_{2}).
+\]
+\end{itemize}
+
+
+Bob's winning probability for \cref{alg:Protocol-P} is given by,
+
+\[
+\omega^{\text{Bob}}_{\text{type}}(\text{P},\epsilon):=\sup_{p_{\epsilon}\in\cal C^{\text{Bob}}_{\text{type}}(\text{P},\epsilon)}\omega^{\text{Bob}}(\text{W},p_{\epsilon}).
+\]
+
+for $\text{type}\in\{\qs,\qc,\alg\}$.
+
+A malicious Bob's winning probability (or simply Bob's cheating probability)
+for \cref{alg:Protocol-P}, given that Alice has an $\epsilon$-prior
+self-test guarantee, is defined as
+\begin{equation}
+p^{*}_{B}(\text{P},\epsilon):=\omega^{\text{Bob}}_{\qs}(\text{P},\epsilon).\label{eq:Prot-P-mal-bob-win-prob}
+\end{equation}
+
+One can then define the NPA hierarchy as we did in \Cref{eq:Bobs-NPA-Prot-W}.
+
+Take the $C^{*}$-algebra $\Alg$ generated by 
+\begin{equation}
+\mathscr{F}^{\text{Bob}}(\text{P},\epsilon):=\left\{ \fk s_{a|x}:a,x\in\Sigma\right\} \cup\left\{ \fk f_{gbc|syz}:g,b,c,s,y,z\in\Sigma\right\} \cup\left\{ \fk g_{d|u}:d,u\in\Sigma\right\} \cup\left\{ \fk h_{e|v}:e,v\in\Sigma\right\} \cup\{\fk 1\}\label{eq:Bobs-Comm-Alg-Generator-NPA-ProtP}
+\end{equation}
+ that satisfies the relations in \Cref{def:Bobs-Alg-Strat-Prot-P},
+and define the NPA hierarchy as done in \Cref{def:The-NPA-Hierarchy}
+with the following objective function:
+\begin{equation}
+\omega^{(\ell)}_{\text{Bob's NPA}}(\text{P},\epsilon):=\max_{\Gamma^{(\ell)}}\omega^{(\ell)}_{\text{Bob's NPA}}(\text{W},\Gamma^{(\ell)})\label{eq:Bobs-NPA-Prot-P}
+\end{equation}
+
+Note that here while maximising over the possible moment matrices,
+the prior self-test constraint becomes especially important, i.e.
+\[
+\frac{1}{4}\sum_{a,x,d,u,e,v}\delta_{x\oplus u\oplus v,1}\delta_{a\oplus d\oplus e,xuv\oplus1}\Gamma^{(\ell)}_{\fk 1,\fk s_{a|x}\fk g_{d|u}\fk h_{e|v}}\geq1-\epsilon.
+\]
+
+The following proposition follows directly from \Cref{prop:Bobs-NPA-for-Prot-W}.
+\begin{prop}[Bob's NPA hierarchy for Protocol P]
+\label{prop:Bobs-NPA-for-Prot-P} For any level $\ell$ and $\epsilon\in[0,1]$,
+it holds that 
+\begin{equation}
+\omega^{\text{Bob}}_{\alg}(\text{P},\epsilon)\leq\omega^{(\ell)}_{\text{Bob's NPA}}(\text{P},\epsilon).\label{eq:Prot-P-Bobs-Alg-leq-NPA}
+\end{equation}
+\end{prop}
+
+Putting \Cref{prop:Prot-P-Cqs-is-in-Cqc-Bob,prop:Prot-P-QC-Alg-Bob,prop:Bobs-NPA-for-Prot-P},
+and \Cref{eq:Prot-P-mal-bob-win-prob} together we get the following
+theorem.
+\begin{thm}
+\label{thm:main-thm-prot-P-mal-Bob} For Protocol P, Bob's winning
+probability (given an $\epsilon$-prior self-test guarantee for honest
+Alice) is bounded as follows:
+\[
+p^{*}_{B}(\text{P},\epsilon)=\omega^{\text{Bob}}_{\qs}(\text{P},\epsilon)\leq\omega^{\text{Bob}}_{\qc}(\text{P},\epsilon)\leq\omega^{\text{Bob}}_{\alg}(\text{P},\epsilon)\leq\omega^{(\ell)}_{\text{Bob's NPA}}(\text{P},\epsilon)
+\]
+for all levels $\ell$.
+\end{thm}
+
+\textbf{Analysis for Protocol Q:} The analysis for \cref{alg:Protocol-Q}
+follows analogously. Since the analysis for honest Alice stays the
+same as in \Cref{subsec:Analysis-Prot-W-Honest-Alice}, we only consider
+the case in which Bob is honest.
+
+\begin{itemize}
+\item Recall that in \cref{alg:Protocol-Q}, Bob performs the prior self-test.
+Say Bob picks an index $j$, asks Alice to send her box from all but
+the $j$-th device, and performs the prior self-test with those devices.
+Then, both Alice and Bob use the $j$-th device to run \cref{alg:Protocol-W}
+to perform weak coin flipping.
+\item The analysis for honest Bob is as follows:
+\begin{itemize}
+\item It follows the same structure as in \Cref{subsec:Analysis-Prot-W-Honest-Bob},
+where the adversary has control over Hilbert spaces $\HilbertSpace_{A},\HilbertSpace_{A'},\HilbertSpace_{B_{1}},\HilbertSpace_{B_{2}}$.
+The adversary prepares a pure state $\ket{\psi}$ over these Hilbert
+spaces.
+\item As seen in \Cref{subsec:Analysis-Prot-W-Honest-Bob}, Bob's two boxes
+are measured with box-operators $\Pi^{B_{1}}_{b|y}$ and $\Pi^{B_{2}}_{c|z}$
+respectively.
+\item As we saw in the analysis for honest Alice in \cref{alg:Protocol-P},
+the prior self-testing guarantee \textcolor{gray}{\emph{asserts }}\textcolor{gray}{the
+existence of measurement operators $\Pi^{AA'}_{d|u}$ (see \Cref{fig:Q-Bob-honest})over
+Alice's Hilbert space $\HilbertSpace_{AA'}$ such that the GHZ predicate
+is satsfied with the states in the tested device, i.e.}
+\item As we saw in the analysis for honest Alice in \cref{alg:Protocol-P},
+the prior self-test guarantee implies that the states in the tested
+device (i.e. device $j$) will satisfy the GHZ predicate with probability
+$1-\epsilon$. More concretely, the prior self-testing guarantee \textcolor{gray}{\emph{asserts
+}}\textcolor{gray}{the existence of measurement operators $\Pi^{AA'}_{d|u}$,
+called }\textcolor{gray}{\emph{ghost operators}}\textcolor{gray}{,
+over Alice's Hilbert space $\HilbertSpace_{AA'}$ such that, 
+\[
+\frac{1}{4}\sum_{a,x,d,u,e,v}\delta_{x\oplus u\oplus v,1}\delta_{a\oplus d\oplus e,xuv\oplus1}\bra{\psi}\Pi^{AA'}_{d|u}\Pi^{B_{1}}_{b|y}\Pi^{B_{2}}_{c|z}\ket{\psi}\geq1-\epsilon.
+\]
+}
+\end{itemize}
+\item As we did in \Cref{subsec:Analysis-Prot-W-Honest-Bob}, we can view
+Bob as a classical referee that interacts with the adversary in control
+of spaces $\HilbertSpace_{A},\HilbertSpace_{A'},\HilbertSpace_{B_{1}},\HilbertSpace_{B_{2}}$.
+As in \Cref{subsec:Analysis-Prot-W-Honest-Bob}, the operators that
+capture the measurement applied on the boxes in Bob's possession are
+also referred to as Bob's ``box-operators''.
+\item This gives us the following definition for Alice's tensor product
+strategy.
+\end{itemize}
+
+
+\begin{figure}[h]
+\begin{centering}
+\includegraphics{figures/6_protocol_Q_honest_Bob_TP_Strat_Alice}
+\par\end{centering}
+\caption{Analysing \cref{alg:Protocol-Q} when Alice is malicious and Bob has
+the prior self-test guarantee, enforced using ghost operators. \label{fig:Q-Bob-honest}}
+\end{figure}
+
+\begin{defn}[Alice's Tensor Product Strategy \& Correlations $\cal C^{\text{Alice}}_{\qs}(\text{Q},\epsilon)$]
+ \label{def:Alice-TP-Strat-Prot-Q} Let $\Sigma_{1}=\{0\}$ and $\Sigma_{2}=\{0,1\}$.
+\emph{Alice's tensor product strategy for Protocol Q with an $\epsilon$-prior
+self-test} is specified by
+\begin{enumerate}
+\item Hilbert spaces $\HilbertSpace_{A},\HilbertSpace_{A'},\HilbertSpace_{B_{1}},\HilbertSpace_{B_{2}}$,
+\item a pure state $\ket{\psi}\in\HilbertSpace_{A}\otimes\HilbertSpace_{A'}\otimes\HilbertSpace_{B_{1}}\otimes\HilbertSpace_{B_{2}}$,
+and
+\item projective measurements:
+\begin{enumerate}
+\item $\{\Pi^{A}_{s|w}:s\in\Sigma_{2}\}_{w\in\Sigma_{1}}$ on $\HilbertSpace_{A}$,\hfill{}(Alice's
+operator, first message)
+\item $\{\Pi^{A'}_{xa|g}:x,a\in\Sigma_{2}\}_{g\in\Sigma_{2}}$ on $\HilbertSpace_{A'}$,\hfill{}(Alice's
+operator, second message)
+\item $\{\Pi^{B_{1}}_{b|y}:b\in\Sigma_{2}\}_{y\in\Sigma_{2}}$ on $\HilbertSpace_{B_{1}}$,\hfill{}(Bob's
+box operators for $\Box_{2}$) 
+\item $\{\Pi^{B_{2}}_{c|z}:c\in\Sigma_{2}\}_{z\in\Sigma_{2}}$ on $\HilbertSpace_{B_{2}}$\hfill{}(Bob's
+box operators for $\Box_{3}$)
+\item $\{\Pi^{AA'}_{d|u}:d\in\Sigma_{2}\}_{u\in\Sigma_{2}}$ on $\HilbertSpace_{AA'}$\hfill{}(Alice's
+ghost operator),
+\end{enumerate}
+\end{enumerate}
+subject to the constraint:
+\begin{enumerate}
+\item the prior self-test guarantee,
+\[
+\frac{1}{4}\sum_{a,x,d,u,e,v}\delta_{x\oplus u\oplus v,1}\delta_{a\oplus d\oplus e,xuv\oplus1}\bra{\psi}\Pi^{AA'}_{d|u}\Pi^{B_{1}}_{b|y}\Pi^{B_{2}}_{c|z}\ket{\psi}\geq1-\epsilon.
+\]
+\end{enumerate}
+The corresponding correlations are given by
+\[
+p_{\epsilon}(s,x,a,g,c|w,g,y,z)=\bra{\psi}\Pi^{A}_{s|w}\Pi^{A'}_{xa|g}\Pi^{B_{1}}_{b|y}\Pi^{B_{2}}_{c|z}\ket{\psi}
+\]
+and the set of all such correlations is denoted by $\cal C^{\text{Alice}}_{\qs}(\text{Q},\epsilon)$.
+\end{defn}
+
+Analogous to \Cref{def:Alice-Comm-Strat-Prot-W,def:Bobs-Comm-Strat-Prot-P},
+one can define a quantum commuting strategy for Alice in \cref{alg:Protocol-Q}.
+\begin{defn}[Alice's Quantum Commuting Operator Strategy \& Correlations $\cal C^{\text{Alice}}_{\qc}(\text{Q},\epsilon)$]
+ \label{def:Alice-Comm-Strat-Prot-Q} Let $\Sigma_{1}=\{0\}$ and
+$\Sigma_{2}=\{0,1\}$. \emph{Alice's quantum commuting strategy for
+Protocol Q with an $\epsilon$-prior self-test} is specified by
+\begin{enumerate}
+\item a Hilbert space $\HilbertSpace$,
+\item a pure state $\ket{\psi}\in\HilbertSpace$, and
+\item projective measurements:
+\begin{enumerate}
+\item for $w\in\Sigma_{1},g\in\Sigma_{2}$, $\{\Pi^{A}_{sxa|wg}:s,x,a\in\Sigma_{2}\}_{w,g}$
+on $\HilbertSpace$,\hfill{}(models stateful Alice)
+\item for $y\in\Sigma_{2}$, $\{\Pi^{B_{1}}_{b|y}:b\in\Sigma_{2}\}_{y}$
+on $\HilbertSpace$,\hfill{}(Bob's box-operators for $\Box_{2}$)
+\item for $z\in\Sigma_{2}$, $\{\Pi^{B_{2}}_{c|z}:c\in\Sigma_{2}\}_{z}$
+on $\HilbertSpace$,\hfill{}(Bob's box-operators for $\Box_{3}$)
+\item for $u\in\Sigma_{2}$, $\{\Pi^{A}_{d|u}:d\in\Sigma_{2}\}_{u}$ on
+$\HilbertSpace$,\hfill{}(Alice's ghost operators for box 1)
+\end{enumerate}
+\end{enumerate}
+which are subject to the constraints:
+\begin{enumerate}
+\item Alice's and Bob's measurements commute: i.e., for all $w\in\Sigma_{1}$
+and $s,x,a,g,b,y,c,z\in\Sigma_{2}$ we have,
+\[
+[\Pi^{A}_{sxa|wg},\Pi^{B_{1}}_{b|y}]=[\Pi^{A}_{sxa|wg},\Pi^{B_{2}}_{c|z}]=0,
+\]
+\item Bob's operators commute: i.e. for all $b,y,c,z\in\Sigma_{2}$ we have,
+\[
+[\Pi^{B_{1}}_{b|y},\Pi^{B_{2}}_{c|z}]=0,
+\]
+\item sequential no-signalling for Alice: i.e., for all $w\in\Sigma_{1}$,
+$s,g,g'\in\Sigma_{2}$ we have,
+\[
+\sum_{x,a}\Pi^{A}_{sxa|wg}=\sum_{x,a}\Pi^{A}_{sxa|wg'}
+\]
+\item the prior self-test guarantee,
+\[
+\frac{1}{4}\sum_{a,x,d,u,e,v}\delta_{x\oplus u\oplus v,1}\delta_{a\oplus d\oplus e,xuv\oplus1}\bra{\psi}\Pi^{A}_{d|u}\Pi^{B_{1}}_{b|y}\Pi^{B_{2}}_{c|z}\ket{\psi}\geq1-\epsilon,
+\]
+\item Alice's ghost operators commute with Bob's box operators,
+\[
+[\Pi^{A}_{d|u},\Pi^{B_{1}}_{b|y}]=[\Pi^{A}_{d|u},\Pi^{B_{2}}_{c|z}]=0.
+\]
+\end{enumerate}
+The corresponding correlations are given by
+\[
+p_{\epsilon}(s,x,a,g,c|w,g,y,z)=\bra{\psi}\Pi^{A}_{sxa|wg}\Pi^{B_{1}}_{b|y}\Pi^{B_{2}}_{c|z}\ket{\psi},
+\]
+and the set of all such correlations is denoted by $\cal C^{\text{Alice}}_{\qc}(\text{Q},\epsilon)$.
+\end{defn}
+
+Using the same arguments as in \Cref{prop:Prot-W-Cqs-is-C-qc-Alice,prop:Prot-P-Cqs-is-in-Cqc-Bob},
+we have the following.
+\begin{prop}
+\label{prop:Prot-Q-Cqs-is-C-qc-Alice} For any tensor product strategy
+used by Alice in Protocol Q, there is a quantum commuting operator
+strategy which produces the same correlation, i.e.
+\[
+\cal C^{\text{Alice}}_{\qs}(\text{Q},\epsilon)\subseteq\cal C^{\text{Alice}}_{\qc}(\text{Q},\epsilon).
+\]
+\end{prop}
+
+We now define Alice's commuting algebraic strategy.
+\begin{defn}[Alice's Commuting Algebraic Strategy \& Correlations $\cal C^{\text{Alice}}_{\alg}(\text{Q},\epsilon)$]
+ \label{def:Alice-Comm-Alg-Strat-Prot-Q} Let $\Sigma_{1}=\{0\}$
+and $\Sigma_{2}=\{0,1\}$. \emph{Alice's commuting algebraic strategy
+for Protocol Q with an $\epsilon$-prior self-test} is specified by
+$(\Alg,\phi)$ where $\Alg$ is a $C^{*}$-algebra, whose elements
+are generated by
+\[
+\mathscr{F}:=\{\mathfrak{f}_{sxa|wg}:w\in\Sigma_{1},\ s,x,a,g\in\Sigma_{2}\}\cup\{\mathfrak{s}_{b|y}:b,y\in\Sigma_{2}\}\cup\{\mathfrak{t}_{c|z}:c,z\in\Sigma_{2}\}\cup\left\{ \fk g_{d|u}:d,u\in\Sigma_{2}\right\} \cup\{\fk 1\}
+\]
+subject to relations $R$: for all $w\in\Sigma_{1}$ and $s,s',x,x',a,a',g,g',b,b',y,c,c',z,d,d',u\in\Sigma_{2}$,
+\begin{enumerate}
+\item $\mathfrak{f}^{*}_{sxa|wg}=\mathfrak{f}_{sxa|wg}\text{ , }\mathfrak{s}^{*}_{b|y}=\mathfrak{s}_{b|y},\mathfrak{t}^{*}_{c|z}=\mathfrak{t}_{c|z},\text{ and }\fk g^{*}_{d|u}=\fk g_{d|u}$\hspace*{\fill}(self-adjointness),
+\item $\mathfrak{f}_{sxa|wg}\mathfrak{f}_{s'x'a'|wg}=\delta_{s,s'}\delta_{x,x'}\delta_{a,a'}\mathfrak{f}_{sxa|wg}\text{ , }\mathfrak{s}_{b|y}\mathfrak{s}_{b'|y}=\delta_{b,b'}\mathfrak{s}_{b|y},\mathfrak{t}_{c|z}\mathfrak{t}_{c'|z}=\delta_{c,c'}\mathfrak{f}_{c|z},$
+and\hspace*{\fill}(orthogonality),\medskip{}
+\\
+$\fk g_{d|u}\fk g_{d'|u}=\delta_{d,d'}\fk g_{d|u}$
+\item $\sum_{x,a}\mathfrak{f}_{sxa|wg}=\sum_{x,a}\mathfrak{f}_{sxa|wg'}$\hspace*{\fill}(sequential
+no-signalling within Alice's operators),
+\item $[\mathfrak{f}_{sxa|wg},\mathfrak{s}_{b|y}]=[\mathfrak{f}_{sxa|wg},\mathfrak{t}_{c|z}]=0$\hspace*{\fill}(commutation
+b/w between Alice's operators and Bob's box-operators),
+\item $[\mathfrak{s}_{b|y},\mathfrak{t}_{c|z}]=0$\hspace*{\fill}(commutation
+b/w Bob's box-operators),
+\item $\sum_{s,x,a}\mathfrak{f}_{sxa|wg}=\sum_{b}\mathfrak{s}_{b|y}=\sum_{c}\mathfrak{t}_{c|z}=\sum_{d}\fk g_{d|u}=\mathfrak{1}$\hspace*{\fill}(normalisation),
+\item $\frac{1}{4}\sum_{a,x,d,u,e,v}\delta_{x\oplus u\oplus v,1}\delta_{a\oplus d\oplus e,xuv\oplus1}\phi(\fk g_{d|u}\fk s_{b|y}\fk t_{c|z})\geq1-\epsilon$\hspace*{\fill}(prior
+self-test guarantee),
+\item $[\fk g_{d|u},\fk s_{b|y}]=[\fk g_{d|u},\fk t_{c|z}]=0$\hspace*{\fill}(commutation
+b/w Alice's ghost operators and Bob's box-operators),
+\end{enumerate}
+and $\phi:\Alg\to\mathbb{C}$ is a state. The corresponding correlations
+are given by
+\[
+p_{\epsilon}(s,x,a,b,c|w,g,y,z)=\phi(\mathfrak{f}_{sxa|wg}\mathfrak{s}_{b|y}\mathfrak{t}_{c|z}),
+\]
+and the set of all such correlations is denoted by $\cal C^{\text{Alice}}_{\alg}(\text{Q},\epsilon)$.
+\end{defn}
+
+Using the same arguments as in \Cref{prop:Prot-W-QC-Alg-Alice,prop:Prot-P-QC-Alg-Bob},
+we have the following.
+\begin{prop}
+\label{prop:Prot-Q-QC-Alg-Alice} For Protocol Q we have 
+\[
+\cal C^{\text{Alice}}_{\qc}(\text{Q},\epsilon)\subseteq\cal C^{\text{Alice}}_{\alg}(\text{Q},\epsilon).
+\]
+\end{prop}
+
+\begin{itemize}
+\item Similar to \cref{alg:Protocol-P}, adding the ghost operators does
+not change the expression that gives us the correlation. However,
+Bob's box operators $\fk s_{b|y}$ and $\fk t_{c|z}$ are constrained
+by the prior self-testing guarantee which means that the space of
+strategies a malicious Alice can use is smaller than in \cref{alg:Protocol-W}. 
+\item In other words,
+\[
+\cal C^{\text{Alice}}_{\alg}(\text{Q},\epsilon)\subseteq\cal C^{\text{Alice}}_{\alg}(\text{W})
+\]
+for all $\epsilon\in[0,1]$.
+\item For $\epsilon_{1}<\epsilon_{2}$, the following trivially follows:
+\[
+\cal C^{\text{Alice}}_{\alg}(\text{Q},\epsilon_{1})\subseteq\cal C^{\text{Alice}}_{\alg}(\text{Q},\epsilon_{2}).
+\]
+\end{itemize}
+
+
+Alice's winning probability for \cref{alg:Protocol-Q} is given by,
+
+\[
+\omega^{\text{Alice}}_{\text{type}}(\text{Q},\epsilon):=\sup_{p_{\epsilon}\in\cal C^{\text{Alice}}_{\text{type}}(\text{Q},\epsilon)}\omega^{\text{Alice}}(\text{W},p_{\epsilon}).
+\]
+
+for $\text{type}\in\{\qs,\qc,\alg\}$. 
+
+A malicious Alice's winning probability (or simply Alice's cheating
+probability) for \cref{alg:Protocol-Q}, given that Bob has an $\epsilon$-prior
+self-test guarantee, is defined as
+\begin{equation}
+p^{*}_{A}(\text{Q},\epsilon):=\omega^{\text{Alice}}_{\qs}(\text{Q},\epsilon).\label{eq:Prot-Q-mal-alice-win-prob}
+\end{equation}
+
+One can then define the NPA hierarchy as we did in \Cref{eq:Alice-NPA-Prot-W}.
+Recall $\Sigma_{1}:=\{0\},\Sigma_{2}:=\{0,1\}$.
+
+Take the $C^{*}$-algebra $\Alg$ generated by 
+\begin{equation}
+\mathscr{F}^{\text{Alice}}(\text{Q},\epsilon):=\{\mathfrak{f}_{sxa|wg}:w\in\Sigma_{1},\ s,x,a,g\in\Sigma_{2}\}\cup\{\mathfrak{s}_{b|y}:b,y\in\Sigma_{2}\}\cup\{\mathfrak{t}_{c|z}:c,z\in\Sigma_{2}\}\cup\left\{ \fk g_{d|u}:d,u\in\Sigma_{2}\right\} \cup\{\fk 1\}\label{eq:Alice-Comm-Alg-Generator-NPA-ProtQ}
+\end{equation}
+ that satisfies the relations in \Cref{def:Alice-Comm-Alg-Strat-Prot-Q},
+and define the NPA hierarchy as done in \Cref{def:The-NPA-Hierarchy}
+with the following objective function:
+\begin{equation}
+\omega^{(\ell)}_{\text{Alice's NPA}}(\text{Q},\epsilon):=\max_{\Gamma^{(\ell)}}\omega^{(\ell)}_{\text{Alice's NPA}}(\text{W},\Gamma^{(\ell)})\label{eq:Alices-NPA-Prot-Q}
+\end{equation}
+
+Note that here while maximising over the possible moment matrices,
+the prior self-test constraint becomes especially important, i.e.
+\[
+\frac{1}{4}\sum_{a,x,d,u,e,v}\delta_{x\oplus u\oplus v,1}\delta_{a\oplus d\oplus e,xuv\oplus1}\Gamma^{(\ell)}_{\fk 1,\fk g_{d|u}\fk s_{b|y}\fk t_{c|z}}\geq1-\epsilon
+\]
+
+The following proposition follows directly from \Cref{prop:Alices-NPA-for-Prot-W}.
+\begin{prop}[Alice's NPA hierarchy for Protocol Q]
+\label{prop:Alices-NPA-for-Prot-Q} For any level $\ell\geq2$ and
+$\epsilon\in[0,1]$, it holds that 
+\begin{equation}
+\omega^{\text{Alice}}_{\alg}(\text{Q},\epsilon)\leq\omega^{(\ell)}_{\text{Alice's NPA}}(\text{Q},\epsilon).\label{eq:Prot-Q-Alices-Alg-leq-NPA}
+\end{equation}
+\end{prop}
+
+Putting \Cref{prop:Prot-Q-Cqs-is-C-qc-Alice,prop:Prot-Q-QC-Alg-Alice,prop:Alices-NPA-for-Prot-Q},
+and \Cref{eq:Prot-Q-mal-alice-win-prob} together we get the following
+theorem.
+\begin{thm}
+\label{thm:main-thm-prot-Q-mal-Alice} For Protocol Q, Alice's winning
+probability (given an $\epsilon$-prior self-test guarantee for honest
+Bob) is bounded as follows:
+\[
+p^{*}_{B}(\text{Q},\epsilon)=\omega^{\text{Alice}}_{\qs}(\text{Q},\epsilon)\leq\omega^{\text{Alice}}_{\qc}(\text{Q},\epsilon)\leq\omega^{\text{Alice}}_{\alg}(\text{Q},\epsilon)\leq\omega^{(\ell)}_{\text{Alice's NPA}}(\text{Q},\epsilon)
+\]
+for all levels $\ell\geq2$.
+\end{thm}
+
+
+\subsubsection{Numerical Bounds\label{subsec:Numerical-Bounds}}
+
+In this section we give the numerical upper bounds computed by solving
+the respective SDPs for the winning probabilities of malicious parties
+in Protocols W, P, and Q, for device-independent weak coin flipping.
+We first discuss the results for when no compositions are done, and
+the NPA hierarchies defined for the cheating probabilities above are
+run directly. Then, we discuss the results for when one considers
+compositions.
+
+We first computed the numbers for the following (see \Cref{tab:Protocols_WPQ}):
+\begin{enumerate}
+\item \emph{Malicious Bob (resp. malicious Alice) for \cref{alg:Protocol-W}
+using \Cref{eq:Bobs-NPA-Prot-W} (resp. \Cref{eq:Alice-NPA-Prot-W}).}
+Here, the NPA hierarchy matches the analytic values, giving $p^{*}_{B}(W)\approx3/4$
+and $p^{*}_{A}(W)\approx\cos^{2}(\pi/8)$. 
+\item \emph{Malicious Bob for \cref{alg:Protocol-P} using \Cref{eq:Bobs-NPA-Prot-P}.}
+Here, the NPA hierarchy at the 2nd level gives $p^{*}_{B}(P)\leq0.668204$
+which is close to $0.667$ (up to numerical precision), the upper
+bound found in \cite{arora2024improving}, for the limit $\epsilon\to0$.
+Additionally, by simply modifying the value of $\epsilon$ in the
+prior self-test constraint in \Cref{def:Bobs-Alg-Strat-Prot-P}, our
+NPA framework (with ghost operators) can give quantitative upper bounds
+on Bob's cheating probabilities, which was not previously possible.
+See \Cref{fig:Protocol-P-Plots} (left) to see how Bob's cheating
+probability reduces as $\epsilon$ varies from $0.5$ down to $0$.
+\item \emph{Malicious Alice for \cref{alg:Protocol-Q} using \Cref{eq:Alices-NPA-Prot-Q}.}
+Here, the NPA hierarchy at the 2nd level gives $p^{*}_{A}(Q)\leq0.749980$
+which is close to the analytic value $0.75$ (up to numerical precision),
+for the limit $\epsilon\to0$. Again, one can run the SDP for different
+values of $\epsilon$. However, since Bob's best cheating strategy
+works with the devices that use the optimal GHZ strategy, the NPA
+values stay exactly the same (at $0.749980$) for different $\epsilon$.
+\end{enumerate}
+
+\begin{table}[H]
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline 
+Cheating Probability & NPA Level & $\epsilon$ & NPA Value & Precision & Prev. Work \cite{arora2024improving}\tabularnewline
+\hline 
+\hline 
+$p^{*}_{B}(\text{W})$ & 2 & N.A. & 0.749980 & 1e-4 & 0.75 (analytic)\tabularnewline
+\hline 
+$p^{*}_{A}(\text{W})$ & 2 & N.A. & 0.853953 & 1e-4 & 0.853553 (analytic)\tabularnewline
+\hline 
+$p^{*}_{B}(\text{P},\epsilon)$ & 2 & 0 & \textbf{0.668204} & 1e-5 & 0.667 (numeric)\tabularnewline
+\cline{3-6}
+ &  & 0.0237 & 0.715343 & 1e-5 & N.A.\tabularnewline
+\cline{3-6}
+ &  & 0.2895 & 0.750000 & 1e-5 & N.A.\tabularnewline
+\cline{3-6}
+ &  & 0.5 & 0.749999 & 1e-5 & N.A.\tabularnewline
+\hline 
+$p^{*}_{A}(\text{Q},\epsilon)$ & 2 & 0 & 0.749980 & 1e-4 & 0.75 (analytic)\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\caption{\label{tab:Protocols_WPQ} Numeric upper bounds on the cheating probabilities
+of malicious parties in Protocols W, P, and Q.}
+
+\end{table}
+
+Next, we consider compositions. We consider two kinds of compositions,
+as described in \Cref{subsec:Abort-phobic-compositions}: standard
+compositions, and abort phobic compositions (introduced in \cite{arora2024improving}).
+In standard compositions, both Alice and Bob are \emph{lenient}, which
+means that if the losing party detects cheating, they declare themselves
+the winner instead of aborting the whole protocol, thereby giving
+the malicious party another chance to win. In abort-phobic compositions,
+either Alice or Bob, or both are \emph{strict}, in the sense that
+if the party being strict loses and if it detects cheating, then it
+aborts the whole protocol. This forces the malicious party to use
+a more restricted set of strategies, in a way that avoids this abort,
+which gives SDPs that upper bound the new winning probabilities.
+
+\begin{notation}
+When a party is lenient, we denote it by $L$ and when a party is
+strict, we denote it by $\bot$. If Alice is lenient and Bob is strict,
+and they run a protocol $\cal X$, followed by a protocol $\cal Y$,
+then this composition is denoted by $\Comp{}^{L\bot}(\cal X,\cal Y)$.
+If a protocol $\cal X$ is \emph{polarised towards Alice }(i.e. $p^{*}_{A}(\cal X)\geq p^{*}_{B}(\cal X)$),
+then we write it as $\cal X_{A}$. Analogously, $\cal X_{B}$ denotes
+the protocol in which both Alice and Bob run $\cal X$, but now with
+their roles swapped (which means that $p^{*}_{B}(\cal X_{B})\geq p^{*}_{A}(\cal X_{B})$). 
+\end{notation}
+
+Say Alice and Bob want to run a protocol $\cal X$ (polarised towards
+Alice, i.e. $\cal X=\cal X_{A}$), followed by a protocol $\cal Y$
+(polarised towards Alice, i.e. $\cal Y=\cal Y_{A}$) for DI-WCF.
+
+Now we using the fact that $\cal X=\cal X_{A},\cal Y=\cal Y_{A}$,
+and $p^{*}_{A}(\cal Y_{B})=p^{*}_{B}(\cal Y_{A})$, $p^{*}_{B}(\cal Y_{B})=p^{*}_{A}(\cal Y_{A})$,
+to write the cheating probabilities of $\Comp{}^{LL}(\cal X,\cal Y)$
+in terms of $\cal X$ and $\cal Y$.
+\begin{enumerate}
+\item (Case $LL$): When both Alice and Bob are lenient (i.e. in the case
+of standard compositions), their cheating probabilities for $\Comp{}^{LL}(\cal X,\cal Y)$
+are given by the following. 
+\begin{align}
+p^{*}_{A}(\Comp{}^{LL}(\cal X,\cal Y)) & =p^{*}_{A}(\cal X)\cdot p^{*}_{A}(\cal Y)+(1-p^{*}_{A}(\cal X))\cdot p^{*}_{B}(\cal Y)\label{eq:Mal-Alice-Comp-LL}\\
+p^{*}_{B}(\Comp{}^{LL}(\cal X,\cal Y)) & =(1-p^{*}_{B}(\cal X))\cdot p^{*}_{B}(\cal Y)+p^{*}_{B}(\cal X)\cdot p^{*}_{A}(\cal Y)\nonumber 
+\end{align}
+We already know upper bounds to cheating probabilities of malicious
+parties in protocols $\cal X$ and $\cal Y$. Using these, upper bounds
+to cheating probabilities for the composed protocol can be computed
+easily in this case.
+\item (Case $L\bot$): See \Cref{fig:APC-LT}. When Alice is lenient and
+Bob is strict, we have protocol $\Comp{}^{L\bot}(\cal X,\cal Y)$.
+Here, 
+\[
+p^{*}_{B}(\Comp{}^{L\bot}(\cal X,\cal Y))=p^{*}_{B}(\Comp{}^{LL}(\cal X,\cal Y)).
+\]
+For honest Bob, since he is strict and can abort if he detects cheating,
+a malicious Alice's cheating probability is computed as,
+\[
+p^{*}_{A}(\Comp{}^{L\bot}(\cal X,\cal Y))=\max_{v_{A},v_{B},v_{\bot}}\quad p^{*}_{A}(\cal Y)\cdot v_{A}(\cal X)+p^{*}_{B}(\cal Y)\cdot v_{B}(\cal X)+0\cdot v_{\bot}(\cal X)
+\]
+where the maximisation is done over probabilities $v_{A}(\cal X),v_{B}(\cal X),v_{\bot}(\cal X)$,
+which correspond to Alice winning, Bob winning, and Alice aborting
+the protocol respectively. Previously, malicious Alice's objective
+in the NPA involved a maximisation of the function $\omega^{(\ell)}_{\text{Alice's NPA}}(\cal X,\Gamma^{(\ell)})$,
+over moment matrices $\Gamma^{(\ell)}$. Now the objective becomes,\footnote{The second term in \Cref{eq:Mal-Alice-Obj-Bob-Strict-2} doesn't arise
+in the case of standard compositions as $v_{\bot}=0$, which means
+that $v_{B}=1-v_{A}$, and one can simply find the best value for
+$p^{*}_{A}(\cal X)$ and use \Cref{eq:Mal-Alice-Comp-LL}. }
+\begin{align}
+ & \omega^{(\ell)}_{\text{Alice's NPA}}(\Comp{}^{L\bot}(\cal X,\cal Y))\label{eq:Mal-Alice-Obj-Bob-Strict}\\
+ & :=\max_{\Gamma^{(\ell)}}\quad p^{*}_{A}(\cal Y)\cdot\omega^{(\ell)}_{\text{Alice's NPA}}(\cal X,\Gamma^{(\ell)})+p^{*}_{B}(\cal Y)\bigg(\frac{1}{4}\sum_{\text{all variables}}\delta_{x\oplus g,1}\delta_{x\oplus y\oplus z,1}\Gamma^{(\ell)}_{\fk 1,\mathfrak{f}_{sxa|wg}\mathfrak{s}_{b|y}\mathfrak{t}_{c|z}}\bigg).\label{eq:Mal-Alice-Obj-Bob-Strict-2}
+\end{align}
+Why does the $1/4$ factor appear? Honest Bob samples a bit $g$ uniformly
+at random, and once he receives $x$ from Alice, he needs to sample
+another bit $y$, after which bit $z$ gets fixed as $x\oplus y\oplus z=1$.
+$\delta_{x\oplus g,1}$ appears as Bob wins in this scenario. Since
+Bob wins in this scneario, no other tests are done by him. This works
+for all protocols $\cal X\in\{\text{W,P,Q}\}$ as the objectives are
+the same. Protocol $\cal Y$ is immaterial as its cheating probabilities
+are compute beforehand.
+\item (Case $\bot L$): See \Cref{fig:APC-TL}. When Alice is strict and
+Bob is lenient, we have protocol $\Comp{}^{\bot L}(\cal X,\cal Y)$.
+Here,
+\[
+p^{*}_{A}(\Comp{}^{\bot L}(\cal X,\cal Y))=p^{*}_{A}(\Comp{}^{LL}(\cal X,\cal Y)).
+\]
+For honest Alice, since she is strict, Bob's cheating probability
+is computed as 
+\[
+p^{*}_{B}(\Comp{}^{\bot L}(\cal X,\cal Y))=\max_{u_{A},u_{B},u_{\bot}}\quad p^{*}_{B}(\cal Y)\cdot u_{A}(\cal X)+p^{*}_{A}(\cal Y)\cdot u_{B}(\cal X)+0\cdot u_{\bot}(\cal X)
+\]
+where the maximisation is done over probabilities $u_{A}(\cal X),u_{B}(\cal X),u_{\bot}(\cal X)$,
+which correspond to Alice winning, Bob winning, and Alice aborting
+the protocol respectively. Previously, malicious Bob's objective in
+the NPA involved a maximisation of the objective $\omega^{(\ell)}_{\text{Bob's NPA}}(\cal X,\Gamma^{(\ell)})$,
+over moment matrices $\Gamma^{(\ell)}$. Now we have,
+\begin{align*}
+ & \omega^{(\ell)}_{\text{Bob's NPA}}(\Comp{}^{\bot L}(\cal X,\cal Y))\\
+ & :=\max_{\Gamma^{(\ell)}}\quad p^{*}_{B}(\cal Y)\bigg(\frac{1}{8}\sum_{\text{all variables}}\delta_{x\oplus g,0}\delta_{x\oplus y\oplus z,1}\delta_{s,a\oplus x.r}\Gamma^{(\ell)}_{\mathfrak{1},\mathfrak{s}_{a|x}\mathfrak{f}_{gbc|syz}}\bigg)+p^{*}_{A}(\cal Y)\cdot\omega^{(\ell)}_{\text{Bob's NPA}}(\cal X,\Gamma^{(\ell)}).
+\end{align*}
+Here, the factor $1/8$ appears as: honest Alice samples bits $x,r,y$
+uniformly at random, and since $x\oplus y\oplus z=1$, bit $z$ gets
+fixed. $\delta_{x\oplus g,0}$ appears as Alice wins in this scenario,
+and $\delta_{s,a\oplus x.r}$ appears as she is honest and computes
+the ``commitment'' using bits $a,x,r$. Since Alice wins in this
+scneario, no other tests are done by her, and this objective works
+for all protocols $\cal X\in\{\text{W,P,Q}\}$.
+\item (Case $\bot\bot$): When both Alice and Bob are strict, we have protocol
+$\Comp{}^{\bot\bot}(\cal X,\cal Y)$. Here,
+\begin{align*}
+p^{*}_{A}(\Comp{}^{\bot\bot}(\cal X,\cal Y)) & =p^{*}_{A}(\Comp{}^{L\bot}(\cal X,\cal Y)),\\
+p^{*}_{B}(\Comp{}^{\bot\bot}(\cal X,\cal Y)) & =p^{*}_{B}(\Comp{}^{\bot L}(\cal X,\cal Y)).
+\end{align*}
+Previously, it was not known how to analyse the $\bot\bot$ case.
+Our framework makes it easy to do so.
+\end{enumerate}
+%
+\begin{figure}[h]
+\centering{}\subfloat[\label{fig:APC-LT} Composing $\protect\cal X$ with $\protect\cal Y$
+for when Alice is lenient and Bob is strict,\protect \\
+i.e. $\protect\Comp^{L\bot}(\protect\cal X,\protect\cal Y)$. ]{\begin{centering}
+\begin{minipage}[t]{0.47\columnwidth}%
+\begin{center}
+\includegraphics[width=1\columnwidth]{figures/7_abort_phobic_compositions_1}
+\par\end{center}%
+\end{minipage}
+\par\end{centering}
+}\subfloat[\label{fig:APC-TL} Composing $\protect\cal X$ with $\protect\cal Y$
+for when Alice is strict and Bob is lenient, \protect \\
+i.e. $\protect\Comp^{\bot L}(\protect\cal X,\protect\cal Y)$. ]{\begin{centering}
+\begin{minipage}[t]{0.47\columnwidth}%
+\begin{center}
+\includegraphics[width=1\columnwidth]{figures/8_abort_phobic_compositions_2}
+\par\end{center}%
+\end{minipage}
+\par\end{centering}
+}\caption{\label{fig:Abort-Phobic-Compositions-Trees} Trees depicting standard
+and abort-phobic compositions. Here, $\protect\cal X=\protect\cal X_{A}$,
+$\protect\cal Y=\protect\cal Y_{A}$, i.e. both $\protect\cal X,\protect\cal Y$
+are polarised towards Alice. }
+\end{figure}
+
+To handle multiple compositions one can use dynamic programming (as
+done in \cite{arora2024improving}): simply start with the protocols
+at the leaves, for which the cheating probabilities have already been
+computed (in \Cref{subsec:Analysis-Prot-W-Honest-Alice,subsec:Analysis-Prot-W-Honest-Bob,subsec:Analysis-for-Protocols-P-and-Q}),
+and then compute the SDPs in \Cref{eq:Mal-Alice-Comp-LL,eq:Mal-Alice-Obj-Bob-Strict}
+upwards till the values for the root (i.e. the first protocol in the
+composition) are computed. Note that for a protocol $\cal Z$, the
+objectives $\omega^{(\ell)}_{\text{Alice's NPA}}(\cal Z)$ and $\omega^{(\ell)}_{\text{Bob's NPA}}(\cal Z)$
+will always upper bound $p^{*}_{A}(\cal Z)$ and $p^{*}_{B}(\cal Z)$
+respectively as any tensor product strategy for a malicious Alice
+or Bob can be used to construct a valid moment matrix that gets considered
+in the optimisation.
+\begin{notation}
+If protocols $\cal X,\cal Y,\cal Z$ are being composed, then the
+final protocol is denoted by $\Comp(\cal X\cal Y\cal Z)$ for brevity.
+Similarly, if a protocol $\cal X$ is being composed with itself $r$
+times then we denote the final protocol by $\Comp(\cal X^{r})$, or
+simply $\Comp(\cal X)$ if the values have converged. Finally, $p^{*}_{A,B}(\Comp(\cdot))$
+is used to denote the maximum cheating probability of Alice or Bob
+in the composed protocol. 
+\end{notation}
+
+\Cref{tab:Compositions-Prot-W} lists the convergence values for Alice
+and Bob when one composes \cref{alg:Protocol-W} with itself. Previously
+it was unknown how to get upper bounds for abort-phobic compositions
+of \cref{alg:Protocol-W}. For all the cases, the upper bounds converged
+with less than 5 compositions.
+
+ 
+
+\begin{table}[H]
+\begin{centering}
+\begin{tabular}{|c|c|c|c|}
+\hline 
+Cheating Probability & NPA Level & NPA Value & Prev. Work \cite{arora2024improving} (numeric)\tabularnewline
+\hline 
+\hline 
+$p^{*}_{A,B}(\Comp{}^{LL}(\text{W}))$ & 2 & 0.83701 & 0.836\tabularnewline
+\hline 
+$p^{*}_{A,B}(\Comp{}^{\bot L}(\text{W}))$ & 2 & 0.83586 & N.A.\tabularnewline
+\hline 
+$p^{*}_{A,B}(\Comp{}^{L\bot}(\text{W}))$ & 2 & 0.82904 & N.A.\tabularnewline
+\hline 
+$p^{*}_{A,B}(\Comp{}^{\bot\bot}(\text{W}))$ & 2 & \textbf{0.82864} & N.A.\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\caption{\label{tab:Compositions-Prot-W}Upper bounds on cheating probabilities
+for Alice and Bob when composing \cref{alg:Protocol-W} with itself.
+(Precision: 1e-4) }
+
+\end{table}
+
+Similarly, for \cref{alg:Protocol-P}, \Cref{tab:Compositions-Prot-P}
+lists the convergence values for Alice and Bob. Previous work (i.e.
+\cite{arora2024improving}) was only able to compute the bound $p^{*}_{A,B}(\Comp{}^{\bot L}(\text{P}))\leq0.81459$
+for when $\epsilon\to0$. Our techniques (NPA with the ghost operators)
+match this number and also allow us to compute upper bounds for $\epsilon\in[0,1]$,
+along with compositions of type $L\bot$ and $\bot\bot$. Composing
+\cref{alg:Protocol-P} with itself many times when both Alice and
+Bob are strict gives us an upper bound of $0.80002$. \Cref{fig:Protocol-P-Plots}
+shows how (upper bounds on) Alice and Bob's cheating probabilities
+reduce when one composes \cref{alg:Protocol-P} with itself many times.
+
+\begin{table}[H]
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|}
+\hline 
+Cheating Probability & NPA Level & $\epsilon$ & NPA Value & \begin{cellvarwidth}[t]
+\centering
+Prev. Work \cite{arora2024improving}\\
+(numeric and with continuity conjectures)
+\end{cellvarwidth}\tabularnewline
+\hline 
+\hline 
+$p^{*}_{A,B}(\Comp{}^{LL}_{\epsilon}(\text{P}))$ & 2 & 0 & 0.82068 & 0.8199\tabularnewline
+\hline 
+ &  & 0.1 & 0.83649 & N.A.\tabularnewline
+\hline 
+$p^{*}_{A,B}(\Comp{}^{\bot L}_{\epsilon}(\text{P}))$ & 2 & 0 & 0.81368 & 0.81459\tabularnewline
+\hline 
+ &  & 0.1 & 0.82351 & N.A.\tabularnewline
+\hline 
+$p^{*}_{A,B}(\Comp{}^{L\bot}_{\epsilon}(\text{P}))$ & 2 & 0 & 0.80815 & N.A.\tabularnewline
+\hline 
+ &  & 0.1 & 0.82824 & N.A.\tabularnewline
+\hline 
+$p^{*}_{A,B}(\Comp{}^{\bot\bot}_{\epsilon}(\text{P}))$ & 2 & 0 & \textbf{0.80002} & N.A.\tabularnewline
+\hline 
+ &  & 0.1 & 0.82735 & N.A.\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\caption{\label{tab:Compositions-Prot-P}Upper bounds on cheating probabilities
+for Alice and Bob when composing \cref{alg:Protocol-P} with itself.
+(Precision: 1e-4)}
+
+\end{table}
+
+\begin{figure}[H]
+\begin{centering}
+\includegraphics{figures/protocol_P_plots}
+\par\end{centering}
+\caption{\label{fig:Protocol-P-Plots} Left: upper bounds on malicious Bob's
+winning probability in \cref{alg:Protocol-P} vs. the value of $\epsilon$
+from the $\epsilon$-prior self-testing guarantee. Right: upper bounds
+on the maximum cheating probability of Alice or Bob (denoted by $p^{*}_{A,B}(\protect\Comp{}^{\bot\bot}(\text{P}^{r}))$)
+when they compose \cref{alg:Protocol-P}, $r$ many times.}
+\end{figure}
+
+Our techniques also allow us to compose \cref{alg:Protocol-Q} with
+itself, which gives the numbers in \Cref{tab:Compositions-Prot-Q}.
+In \cite{arora2024improving}, it was possible to analyse only the
+case of standard compositions and $L\bot$ compositions. It is also
+clear from \Cref{tab:Compositions-Prot-Q} that composing \cref{alg:Protocol-Q}
+with itself does not offer a clear advantange compared to composing
+\cref{alg:Protocol-W} with itself.
+
+\begin{table}[H]
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|}
+\hline 
+Cheating Probability & NPA Level & $\epsilon$ & NPA Value & \begin{cellvarwidth}[t]
+\centering
+Prev. Work \cite{arora2024improving}\\
+(numeric and with continuity conjectures)
+\end{cellvarwidth}\tabularnewline
+\hline 
+\hline 
+$p^{*}_{A,B}(\Comp{}^{LL}_{\epsilon}(\text{Q}))$ & 2 & 0 & 0.83678 & 0.836\tabularnewline
+\hline 
+ &  & 0.1 & 0.83690 & N.A\tabularnewline
+\hline 
+$p^{*}_{A,B}(\Comp{}^{\bot L}_{\epsilon}(\text{Q}))$ & 2 & 0 & 0.83565 & N.A\tabularnewline
+\hline 
+ &  & 0.1 & 0.83577 & N.A\tabularnewline
+\hline 
+$p^{*}_{A,B}(\Comp{}^{L\bot}_{\epsilon}(\text{Q}))$ & 2 & 0 & 0.82885 & 0.822655\tabularnewline
+\hline 
+ &  & 0.1 & 0.82899 & N.A\tabularnewline
+\hline 
+$p^{*}_{A,B}(\Comp{}^{\bot\bot}_{\epsilon}(\text{Q}))$ & 2 & 0 & 0.82846 & N.A\tabularnewline
+\hline 
+ &  & 0.1 & 0.82858 & N.A\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\caption{\label{tab:Compositions-Prot-Q}Upper bounds on cheating probabilities
+for Alice and Bob when composing \cref{alg:Protocol-Q} with itself.
+(Precision: 1e-4)}
+
+\end{table}
+
+We are also able to compose these protocols arbitrarily with each
+other. For instance, \Cref{tab:Compositions-Prot-Mix} shows the upper
+bounds for when one composes \cref{alg:Protocol-W} (or \cref{alg:Protocol-Q})
+with itself many times, and then runs \cref{alg:Protocol-P} in the
+end. \Cref{tab:Compositions-Prot-Mix} shows that one can effectively
+run \cref{alg:Protocol-W} many times (which requires no self-testing
+overhead), and then end with \cref{alg:Protocol-P}.
+
+\begin{table}[H]
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|}
+\hline 
+Cheating Probability & NPA Level & $\epsilon$ & NPA Value & \begin{cellvarwidth}[t]
+\centering
+Prev. Work \cite{arora2024improving}\\
+(numeric and with continuity conjectures)
+\end{cellvarwidth}\tabularnewline
+\hline 
+\hline 
+$p^{*}_{A,B}(\Comp{}^{L\bot}_{\epsilon}(\text{Q}^{r-1},\text{P}))$ & 2 & 0 & 0.80810 & 0.791044\tabularnewline
+\hline 
+$p^{*}_{A,B}(\Comp{}^{\bot\bot}_{\epsilon}(\text{Q}^{r-1},\text{P}))$ & 2 & 0 & 0.80955 & N.A.\tabularnewline
+\hline 
+$p^{*}_{A,B}(\Comp{}^{\bot\bot}_{\epsilon}(\text{W}^{r-1},\text{P}))$ & 2 & 0 & 0.81027 & N.A\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\caption{\label{tab:Compositions-Prot-Mix}Upper bounds on cheating probabilities
+for Alice and Bob when composing \cref{alg:Protocol-Q} with itself.
+(Precision: 1e-4)}
+
+\end{table}
+
+All the above compositions converged to their reported values with
+less than 5 rounds which means that in practice the one does not need
+many rounds to observe results similar to the converged value. We
+observed that the protocol $\Comp(\text{P}^{r})$, for $r\approx5$,
+gives the smallest upper bound on both Alice and Bob's cheating probabilities,
+which is around $0.80002$, which gives us a DI-WCF protocol with
+bias $\varepsilon\leq0.30002$. This is close to the bias reported
+in \cite{arora2024improving}, which is $\approx0.291044$.
+
+By running the NPA at higher levels, one might expect tighter upper
+bounds on these protocols. However, this will requires more compute. The key numerical results for DI-WCF using our techniques are as
+follows:
+\begin{enumerate}
+\item For \cref{alg:Protocol-P}, when Alice is honest, we have $p^{*}_{B}(\text{P},\epsilon=0)\leq0.668204$,
+which matches $0.667$ from \cite{arora2024improving}.
+\item One can compute upper bounds for $\bot\bot$ type abort-phobic compositions
+of \cref{alg:Protocol-W} with itself, which requires no overhead
+from prior self-testing. Previously SDPs were now known that can handle
+stateful adversaries that are required to model this. We observe that
+$p^{*}_{A,B}(\Comp{}^{\bot\bot}(\text{W}))\approx0.82864$.
+\item Instead of composing \cref{alg:Protocol-Q} with itself $r-1$ times
+and then running \cref{alg:Protocol-P} at the end (where $p^{*}_{A,B}(\Comp{}^{L\bot}_{\epsilon}(\text{Q}^{r-1},\text{P}))\leq0.80810$),
+which requires $r$ rounds of prior self-testing, one can simply compose
+\cref{alg:Protocol-W} with itself $r-1$ times and then run \cref{alg:Protocol-P}
+at the end (where $p^{*}_{A,B}(\Comp{}^{\bot\bot}_{\epsilon}(\text{W}^{r-1},\text{P}))\leq0.81027$)
+when $\epsilon=0$.
+\item One can even analyse \cref{alg:Protocol-P} composed with itself with
+$\bot\bot$ type compositions to get $p^{*}_{A,B}(\Comp{}^{\bot\bot}_{\epsilon}(\text{P}))\leq0.80002$
+when $\epsilon=0$.
+\item As a corollary, one can compose $p^{*}_{A,B}(\Comp{}^{\bot\bot}_{\epsilon}(\text{P}))$
+with the strong coin flipping protocol $\text{S}$ described in \cite{silman2011fully}
+to get a strong coin flipping protocol where a malicious Alice's (or
+malicious Bob's) cheating probability is
+\[
+p^{*}(\Comp{}^{\bot\bot}_{\epsilon}(\text{P}),\text{S})=0.80002\times\cos^{2}(\pi/8)+(1-0.80002)\times0.75=0.8328448.
+\]
+\end{enumerate}
+

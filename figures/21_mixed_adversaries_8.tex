@@ -1,0 +1,56 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,backgrounds}
+
+% ---- palette (same as the other figures) ----
+\definecolor{alicec}{HTML}{0F8B80}   % teal       -- Alice / referee
+\definecolor{qcol}{HTML}{2E3A4F}     % dark slate -- quantum
+\definecolor{inkgray}{HTML}{3C4655}  % classical messages / text
+\definecolor{panel}{HTML}{F3F5F7}    % background panel
+
+\newcommand{\pwfont}{\fontsize{9}{11}\selectfont}
+\newcommand{\pwsmall}{\fontsize{7.5}{9}\selectfont}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\pwfont,
+    cmsg/.style={draw=inkgray, line width=0.7pt, -{Stealth[length=5pt,width=4pt]}},
+    qwire/.style={draw=qcol, line width=1.4pt},
+    lbl/.style={text=inkgray, inner sep=1.5pt},
+  ]
+  % prepare-state triangle: #1 left x, #2 right x, #3 apex x, #4 base y, #5 apex y
+  \newcommand{\prep}[5]{%
+    \draw[qcol, line width=1pt, fill=qcol!8, line join=round]
+         (#1,#4) -- (#3,#5) -- (#2,#4) -- cycle;
+    \node[text=qcol] at (#3,{#4+0.45}) {$|\psi\rangle$};}
+  % measurement triangle (tip down): #1 centre x, #2 top y, #3 label
+  \newcommand{\meas}[3]{%
+    \fill[qcol, line join=round] (#1-0.5,#2) -- (#1+0.5,#2) -- (#1,#2-0.75) -- cycle;}
+  \prep{-2.4}{3.8}{0.7}{0}{0.95}
+  % wires (drawn first; the unitary sits on top)
+  \draw[qwire] (-1.6,0) -- (-1.6,-0.5);
+  \draw[qwire] (1.4,0) -- (1.4,-2.55);
+  \draw[qwire] (3.0,0) -- (3.0,-4.1);
+  % player 1 (stateless): y_1 -> a_1
+  \meas{-1.6}{-0.5}{}
+  \draw[cmsg] (-3.9,-0.68) -- node[lbl, above, pos=0.45] {$y_1$} (-1.98,-0.68);
+  \draw[cmsg, rounded corners=4pt] (-1.6,-1.25) |- node[lbl, above, pos=0.75] {$a_1$} (-3.9,-1.5);
+  % player 2 (stateful): unitary U_{m_1} on both registers
+  \fill[qcol, rounded corners=2pt] (1.0,-1.75) rectangle (3.4,-2.35);
+  \node[text=white] at (2.2,-2.05) {$U_{m_1}$};
+  \draw[cmsg] (-3.9,-2.05) -- node[lbl, above, pos=0.45] {$m_1$} (1.0,-2.05);
+  \meas{1.4}{-2.55}{}
+  \draw[cmsg, rounded corners=4pt] (1.4,-3.3) |- node[lbl, above, pos=0.75] {$m_2$} (-3.9,-3.55);
+  \meas{3.0}{-4.1}{}
+  \draw[cmsg] (-3.9,-4.28) -- node[lbl, above, pos=0.45] {$m_3$} (2.62,-4.28);
+  \draw[cmsg, rounded corners=4pt] (3.0,-4.85) |- node[lbl, above, pos=0.75] {$m_4$} (-3.9,-5.1);
+
+  % ---- legend (two lines, centred) ----
+  \draw[inkgray!40, line width=0.4pt] (-4.1,-5.4) -- (4.1,-5.4);
+  \node[font=\pwsmall, text=inkgray, inner sep=0pt] at (0,-5.9) {\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}l@{\hspace{1.4em}}l@{}}\tikz[baseline=-0.6ex]{\draw[qcol, line width=0.8pt, fill=qcol!8, line join=round] (0,-0.12) -- (0.36,-0.12) -- (0.18,0.13) -- cycle;}\,Prepare quantum state & \tikz[baseline=-0.6ex]{\fill[qcol, rounded corners=1pt] (0,-0.11) rectangle (0.38,0.11);}\,Unitaries \\ \tikz[baseline=-0.6ex]{\fill[qcol] (0,0.12) -- (0.36,0.12) -- (0.18,-0.13) -- cycle;}\,Quantum measurements & \tikz[baseline=-0.6ex]{\draw[qcol, line width=1.4pt] (0,0) -- (0.42,0);}\,Quantum messages\end{tabular}};
+
+  \begin{scope}[on background layer]
+    \fill[panel, rounded corners=6pt] (-4.4,-6.4) rectangle (4.4,1.4);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

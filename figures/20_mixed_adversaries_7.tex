@@ -1,0 +1,70 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,backgrounds}
+
+% ---- palette (same as the other figures) ----
+\definecolor{alicec}{HTML}{0F8B80}   % teal       -- Alice / referee
+\definecolor{qcol}{HTML}{2E3A4F}     % dark slate -- quantum
+\definecolor{inkgray}{HTML}{3C4655}  % classical messages / text
+\definecolor{panel}{HTML}{F3F5F7}    % background panel
+
+\newcommand{\pwfont}{\fontsize{9}{11}\selectfont}
+\newcommand{\pwsmall}{\fontsize{7.5}{9}\selectfont}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\pwfont,
+    cmsg/.style={draw=inkgray, line width=0.7pt, -{Stealth[length=5pt,width=4pt]}},
+    qwire/.style={draw=qcol, line width=1.4pt},
+    lbl/.style={text=inkgray, inner sep=1.5pt},
+  ]
+  % prepare-state triangle: #1 left x, #2 right x, #3 apex x, #4 base y, #5 apex y
+  \newcommand{\prep}[5]{%
+    \draw[qcol, line width=1pt, fill=qcol!8, line join=round]
+         (#1,#4) -- (#3,#5) -- (#2,#4) -- cycle;
+    \node[text=qcol] at (#3,{#4+0.45}) {$|\psi\rangle$};}
+  % measurement triangle (tip down): #1 centre x, #2 top y, #3 label
+  \newcommand{\meas}[3]{%
+    \fill[qcol, line join=round] (#1-0.5,#2) -- (#1+0.5,#2) -- (#1,#2-0.75) -- cycle;}
+  % referee algorithm box: #1 top y, #2 bottom y, #3 label
+  \newcommand{\algbox}[3]{%
+    \draw[alicec, line width=1pt, fill=alicec!6, rounded corners=3pt] (-3.3,#1) rectangle (-1.8,#2);
+    \node[text=alicec] at (-2.55,{(#1+#2)/2}) {$#3$};}
+  % adversary box: #1 top y, #2 bottom y
+  \newcommand{\adv}[2]{%
+    \draw[qcol, line width=1pt, fill=qcol!8, rounded corners=3pt] (1.8,#1) rectangle (3.3,#2);}
+  % messages: \toA{y}{label} adversary -> referee, \toB{y}{label} referee -> adversary
+  \newcommand{\toAdv}[2]{\draw[cmsg] (-1.8,#1) -- node[lbl, above] {$#2$} (1.8,#1);}
+  \newcommand{\toRef}[2]{\draw[cmsg] (1.8,#1) -- node[lbl, above] {$#2$} (-1.8,#1);}
+
+  % ---- referee algorithms (classical, left) ----
+  \algbox{1.0}{-1.15}{\mathcal{A}_1}
+  \algbox{-1.75}{-3.35}{\mathcal{A}_2}
+  \algbox{-3.95}{-4.55}{\mathcal{A}_3}
+  % internal state passed on between the referee's algorithms
+  \draw[alicec, line width=0.8pt, -{Stealth[length=5pt,width=4pt]}] (-2.55,-1.15) -- (-2.55,-1.75);
+  \draw[alicec, line width=0.8pt, -{Stealth[length=5pt,width=4pt]}] (-2.55,-3.35) -- (-2.55,-3.95);
+
+  % ---- adversary (right) ----
+  \adv{1.0}{-0.1}                 % stateless player
+  \adv{-0.55}{-2.35}              % stateful player, round 1
+  \adv{-2.75}{-4.55}              % stateful player, round 2
+  \draw[qcol, line width=1pt] (2.55,-2.35) -- (2.55,-2.75);   % its memory carried over
+
+  % ---- messages ----
+  \toAdv{0.65}{y_1}
+  \toRef{0.2}{a_1}
+  \toAdv{-0.85}{m_1}
+  \toRef{-2.05}{m_2}
+  \toAdv{-3.05}{m_3}
+  \toRef{-4.25}{m_4}
+
+  % ---- legend (one line, centred) ----
+  \draw[inkgray!40, line width=0.4pt] (-4.1,-5.4) -- (4.1,-5.4);
+  \node[font=\pwsmall, text=inkgray, inner sep=0pt] at (0,-5.9) {\tikz[baseline=-0.6ex]{\draw[alicec, line width=0.8pt, fill=alicec!6, rounded corners=1pt] (0,-0.11) rectangle (0.38,0.11);}\,Classical referee\hspace{1em}\tikz[baseline=-0.6ex]{\draw[qcol, line width=0.8pt, fill=qcol!8, rounded corners=1pt] (0,-0.11) rectangle (0.38,0.11);}\,Adversary\hspace{1em}\tikz[baseline=-0.6ex]{\draw[draw=inkgray, line width=0.7pt, -{Stealth[length=5pt,width=4pt]}] (0,0) -- (0.42,0);}\,Classical messages};
+
+  \begin{scope}[on background layer]
+    \fill[panel, rounded corners=6pt] (-4.4,-6.4) rectangle (4.4,1.4);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,1312 @@
+% \chapter{NPA-like Techniques for Device-Independent XOR Oblivious Transfer}
+
+
+% \subsection{Improving Device Independent XOR Oblivious Transfer\label{subsec:Improving-DI-XOR-OT}}
+
+% \branchcolor{darkgray}{\begin{itemize}
+% \item In this section we show how one can design a better protocol for DI-XOR-OT
+% by incorporating the prior self-testing phase into \cref{alg:XOR-OT-Prot-4}.
+% \item We first present the analysis for \cref{alg:XOR-OT-Prot-4}, after
+% which one can incorporate ghost operators as we did in \Cref{subsec:Analysis-for-Protocols-P-and-Q}.
+% \end{itemize}
+% }
+
+% \subsubsection{Analysis for \cref{alg:XOR-OT-Prot-4}---Honest Alice\label{subsec:Prot-OT4-Honest-Alice}}
+
+% \branchcolor{darkgray}{\begin{itemize}
+% \item While this analysis is similar to the NPA techniques applied in \cite{Kundu2022deviceindependent},
+% we consider algebraic strategies that parties can use in order to
+% define the NPA hierarchy.
+% \item Recall \cref{alg:XOR-OT-Prot-4}. Alice holds $\B{}_{1}$ and Bob
+% holds $\B{}_{2}$, constituting some quantum device $(\B{}_{1},\B{}_{2})$
+% that is ideally supposed to correspond to the optimal strategy in
+% the magic square game (see \Cref{def:Magic-Square-Game}).
+% \item We model the Hilbert space corresponding to Alice's box $\B{}_{1}$
+% by $\cal H_{A}$. Bob is modelled to have registers $B$ and $B'$
+% associated with a Hilbert spaces $\cal H_{B}$ and $\cal H_{B'}$
+% respectively.
+% \item The goal of \emph{Alice as a verifier} is to know whether Bob has
+% learned her bits at the end of the protocol or not. This verifier
+% is modelled in a way that it outputs \emph{accept} if Bob has successfully
+% learned Alice's bits without triggering an abort from Alice's side.
+% If Bob is unable to learn her bits without getting caught, the verifier
+% outputs \emph{reject}.
+% \item In the analysis, honest Alice (as a verifier) starts with a parameter
+% $q_{A}\in(0,1)$, which is known to Bob. She samples a bit $c_{A}$
+% which is 0 with probability $1-q_{A}$ and 1 otherwise. The rest of
+% the protocol branches into 2 cases depending on the value of $c_{A}$.
+% \item If $c_{A}=1$, then Alice ``tests'' Bob (see \Cref{fig:Alice-as-Verifier-Prot-OT-4-cA=00003D1}).
+% \begin{itemize}
+% \item Alice samples a trit $x$ uniformly at random, and queries $\B{}_{1}$
+% with it to obtain outcome $a:=(a_{0},a_{1},a_{2})$. This is modelled
+% by applying a projector $\Pi^{A}_{a|x}$, also called \textcolor{gray}{\emph{Alice's
+% box-operator}}, on $\cal H_{A}$.
+% \item Alice samples a trit $y$ and sends it to Bob, who measures registers
+% $B,B'$ using a projective measurement $\Pi^{BB'}_{b|y}$ on $\cal H_{BB'}$
+% to get an outcome \textcolor{gray}{$b:=(b_{0},b_{1},b_{2})$. Bob
+% sends $b$ to Alice.}
+% \item If $a_{y}=b_{x}$, then Alice outputs \textcolor{gray}{\emph{accept}}\textcolor{gray}{.
+% Otherwise she outputs }\textcolor{gray}{\emph{reject}}\textcolor{gray}{.}
+% \end{itemize}
+% \item If $c_{A}=0$, then Alice and Bob run \cref{alg:XOR-OT-Prot-3} (see
+% \Cref{fig:Alice-as-Verifier-Prot-OT-4-cA=00003D0}). 
+% \begin{itemize}
+% \item Without loss of generality, we can assume that Bob never reports $c_{B}=1$
+% and call for a ``test''. This is because since Alice is honest,
+% she will always pass the test and Alice and Bob will have to run \cref{alg:XOR-OT-Prot-2-fav-Alice}
+% in which Bob learns nothing about the bits she will output at the
+% end.
+% \item Alice samples a trit $x$ uniformly at random and queries $\B{}_{1}$
+% with $x$ to obtain outcome $a:=(a_{0},a_{1},a_{2})$. In \cref{alg:XOR-OT-Prot-4},
+% this step is done towards the end, but since the measurement on $\B{}_{1}$
+% commutes with Bob's operations, Alice can choose to do this earlier.
+% \item Then, Alice sends a fixed input $w\in\{0\}$ to Bob.\footnote{We use a fixed input for better readability and consistency as without
+% it, Bob will have to send the first message and apply an operator
+% $\Pi^{B}_{b}$, which is different from the projector $\Pi^{B}_{b|y}$
+% that is applied when $c_{A}=1$. This is similar to how we modelled
+% the honest Bob case in \Cref{subsec:Analysis-Prot-W-Honest-Bob}.} 
+% \item Bob performs the projective measurement $\tilde{\Pi}^{B}_{b|w}$ on
+% $\cal H_{B}$ to get an outcome $b:=(b_{0},b_{1},b_{2})$, and sends
+% $b$ to Alice.
+% \item Alice sends $x$ to Bob, who then sends bits $c:=(c_{0},c_{1},c_{2})$
+% back to Alice. This is modelled by a projective measurement $\tilde{\Pi}^{B'}_{c|x}$
+% on $\cal H_{B'}$.
+% \item If $a\neq c$ she outputs \textcolor{gray}{\emph{reject}}\textcolor{gray}{.
+% If $a=c=(0,0,0)$ and $b_{x}=1$, she outputs }\textcolor{gray}{\emph{reject}}\textcolor{gray}{.
+% Otherwise, she outputs }\textcolor{gray}{\emph{accept}}\textcolor{gray}{.}
+% \end{itemize}
+% \item In this analysis, it is crucial to view Alice as a verifier. Unlike
+% in DI-WCF, Alice \emph{does not know} whether Bob has won (i.e. learned
+% her bits or not), so in the last round, we require malicious Bob to
+% send the bits he has learned (i.e. $c_{0},c_{1},c_{2}$) to the verifier,
+% who checks if Alice's bits (i.e. $a_{0},a_{1},a_{2}$) are the same.
+% This way when we perform the optimisation, a malicious Bob will want
+% to maximise the probability that Alice as a verifier accepts.
+% \item Note how Bob's strategy will produce two correlations, which are dependent
+% on the bit $c_{A}$.
+% \item Bob's tensor product strategy for \cref{alg:XOR-OT-Prot-4} is formalised
+% as follows.
+% \end{itemize}
+% }
+
+% \begin{figure}[p]
+% \begin{centering}
+% \subfloat[\label{fig:Alice-as-Verifier-Prot-OT-4-cA=00003D1} Honest Alice's
+% interaction, as a verifier, when she ``tests'' Bob in \cref{alg:XOR-OT-Prot-4},
+% i.e. $c_{A}=1$, which happens with probability $q_{A}$.]{\begin{centering}
+% \noindent\begin{minipage}[t]{1\columnwidth}%
+% \begin{center}
+% \includegraphics[scale=0.9]{v1-images/9_protocol_OT4_honest_Alice-cA=1}
+% \par\end{center}%
+% \end{minipage}
+% \par\end{centering}
+% }
+% \par\end{centering}
+% \subfloat[\label{fig:Alice-as-Verifier-Prot-OT-4-cA=00003D0} Honest Alice's
+% interaction, as a verifier, when $c_{A}=0$ in \cref{alg:XOR-OT-Prot-4}.
+% This is essentially \cref{alg:XOR-OT-Prot-3}.]{\begin{centering}
+% \noindent\begin{minipage}[t]{1\columnwidth}%
+% \begin{center}
+% \includegraphics[scale=0.85]{v1-images/10_protocol_OT4_honest_Alice-cA=0}
+% \par\end{center}%
+% \end{minipage}
+% \par\end{centering}
+% }\caption{Analysing \cref{alg:XOR-OT-Prot-4} when Alice is honest and Bob is
+% malicious.\label{fig:Analysing-OT4-maliciousBob}}
+% \end{figure}
+
+% \begin{defn}[Bob's Tensor Product Strategy \& Correlations $\cal C^{\text{Bob}}_{\qs}(\mathsf{OT}_{4})$]
+%  \label{def:Bobs-TP-Strat-Prot-OT-4} Consider the following alphabets:
+% $\Sigma_{1}:=\{0\},\Sigma_{3}:=\{0,1,2\}$, and
+% \begin{align*}
+% \Sigma^{A}_{2} & :=\{(a_{0},a_{1},a_{2})\in\{0,1\}^{3}|a_{0}\oplus a_{1}\oplus a_{2}=0\},\\
+% \Sigma^{B}_{2} & :=\{(b_{0},b_{1},b_{2})\in\{0,1\}^{3}|b_{0}\oplus b_{1}\oplus b_{2}=1\}.
+% \end{align*}
+% \emph{Bob's tensor product strategy for Protocol $\mathsf{OT}_{4}$}
+% is specified by 
+% \begin{enumerate}
+% \item Hilbert spaces $\cal H_{A},\cal H_{B},\cal H_{B'}$,
+% \item a pure state $\ket{\psi}\in\cal H_{A}\otimes\cal H_{B}\otimes\cal H_{B'}$,
+% \item projective measurements:
+% \begin{enumerate}
+% \item $\{\Pi^{A}_{a|x}:a\in\Sigma^{A}_{2}\}_{x\in\Sigma_{3}}$ on $\cal H_{A}$,\hfill{}(Alice's
+% box-operators for $\Box_{1}$)
+% \item $\{\Pi^{BB'}_{b|y}:b\in\Sigma^{B}_{2}\}_{y\in\Sigma_{3}}$ on $\cal H_{BB'}$,\hfill{}(Bob's
+% operators, $c_{A}=1$)
+% \item $\{\tilde{\Pi}^{B}_{b|w}:b\in\Sigma^{B}_{2}\}_{w\in\Sigma_{1}}$ on
+% $\cal H_{B}$\hfill{}(Bob's operators, $c_{A}=0$, first message)
+% \item $\{\tilde{\Pi}^{B'}_{c|x}:c\in\Sigma^{A}_{2}\}_{x\in\Sigma_{3}}$
+% on $\cal H_{B'}$\hfill{}(Bob's operators, $c_{A}=0$, second message).
+% \end{enumerate}
+% \end{enumerate}
+% The corresponding correlations are given by the following. 
+% \begin{enumerate}
+% \item Let $p_{1}=(p(a,b|x,y,c_{A}=1))_{abxy}$ with $p(a,b|x,y,c_{A}=1):=\bra{\psi}\Pi^{A}_{a|x}\Pi^{BB'}_{b|y}\ket{\psi}$.
+% \item Let $p_{0}=(p(a,b,c|x,w,c_{A}=0))_{abcxw}$ with $p(a,b,c|x,w,c_{A}=0):=\bra{\psi}\Pi^{A}_{a|x}\tilde{\Pi}^{B}_{b|w}\tilde{\Pi}^{B'}_{c|x}\ket{\psi}$.
+% \end{enumerate}
+% The set of such correlations $(p_{0},p_{1})$ is denoted by $\cal C^{\text{Bob}}_{\qs}(\mathsf{OT}_{4})$.
+% \end{defn}
+
+% Once the bit $c_{A}$ is sampled by Alice, it is implicitly assumed
+% that this bit is then sent to Bob. For brevity we do not include this
+% stage in the analysis.
+
+% Note that similar to \Cref{rem:Alice-Strat-Commuting-Instead-of-Seq},
+% since the input $w\in\Sigma_{1}$ is fixed, one can simply write the
+% standard NPA to compute upper bounds for Bob's strategy. This is the
+% reason the standard NPA could be used in \cite{Kundu2022deviceindependent}.
+% For protocols which do not involve a fixed input $w$, one would again
+% need to incorporate a unitary $U_{w}$ in Bob's tensor product strategy.
+
+% \branchcolor{darkgray}{One can then define a quantum commuting operator strategy for malicious
+% Bob in \cref{alg:XOR-OT-Prot-4}.}
+% \begin{defn}[Bob's Quantum Commuting Operator Strategy \& Correlations $\cal C^{\text{Bob}}_{\qc}(\mathsf{OT}_{4})$]
+%  \label{def:Bobs-Comm-Strat-Prot-OT-4} Consider the following alphabets:
+% $\Sigma_{1}:=\{0\},\Sigma_{3}:=\{0,1,2\}$, and
+% \begin{align*}
+% \Sigma^{A}_{2} & :=\{(a_{0},a_{1},a_{2})\in\{0,1\}^{3}|a_{0}\oplus a_{1}\oplus a_{2}=0\},\\
+% \Sigma^{B}_{2} & :=\{(b_{0},b_{1},b_{2})\in\{0,1\}^{3}|b_{0}\oplus b_{1}\oplus b_{2}=1\}.
+% \end{align*}
+% \emph{Bob's quantum commuting operator strategy for Protocol $\mathsf{OT}_{4}$}
+% is specified by 
+% \begin{enumerate}
+% \item a Hilbert space $\cal H$,
+% \item a pure state $\ket{\psi}\in\cal H$, and
+% \item projective measurements:
+% \begin{enumerate}
+% \item $\{\Pi^{A}_{a|x}:a\in\Sigma^{A}_{2}\}_{x\in\Sigma_{3}}$ on $\cal H$,\hfill{}(Alice's
+% box-operators for $\Box_{1}$)
+% \item $\{\Pi^{B}_{b|y}:b\in\Sigma^{B}_{2}\}_{y\in\Sigma_{3}}$ on $\cal H$,\hfill{}(Bob's
+% operator, $c_{A}=1$)
+% \item $\{\tilde{\Pi}^{B}_{bc|wx}:b\in\Sigma^{B}_{2},c\in\Sigma^{A}_{2}\}_{w\in\Sigma_{1}}$
+% on $\cal H$,\hfill{}(Bob's operator, $c_{A}=0$)
+% \end{enumerate}
+% \end{enumerate}
+% which are subject to the constraints:
+% \begin{enumerate}
+% \item Alice's and Bob's measurements commute: i.e., for all $w\in\Sigma_{1},x,y\in\Sigma_{3},a,c\in\Sigma^{A}_{2},b\in\Sigma^{B}_{2}$
+% we have,
+% \[
+% [\Pi^{A}_{a|x},\Pi^{B}_{b|y}]=[\Pi^{A}_{a|x},\tilde{\Pi}^{B}_{bc|wx}]=0,
+% \]
+% \item sequential no-signalling for Bob: i.e., for all $w\in\Sigma_{1},x\in\Sigma_{3},b\in\Sigma^{B}_{2}$
+% we have,
+% \[
+% \sum_{c}\tilde{\Pi}^{B}_{bc|wx}=\sum_{c}\tilde{\Pi}^{B}_{bc|wx'}.
+% \]
+% \end{enumerate}
+% The corresponding correlations are given by the following.
+% \begin{enumerate}
+% \item Let $p_{1}=(p(a,b|x,y,c_{A}=1))_{abxy}$ with $p(a,b|x,y,c_{A}=1):=\bra{\psi}\Pi^{A}_{a|x}\Pi^{B}_{b|y}\ket{\psi}$. 
+% \item Let $p_{0}=(p(a,b,c|x,w,c_{A}=0))_{abcx}$ with $p(a,b,c|x,w,c_{A}=0):=\bra{\psi}\Pi^{A}_{a|x}\tilde{\Pi}^{B}_{bc|wx}\ket{\psi}$.
+% \end{enumerate}
+% The set of such correlations $(p_{0},p_{1})$ is denoted by $\cal C^{\text{Bob}}_{\qc}(\mathsf{OT}_{4})$.
+
+% \end{defn}
+
+% \branchcolor{darkgray}{Similar to \Cref{prop:Prot-W-Cqs-is-C-qc-Bob,prop:Prot-W-Cqs-is-C-qc-Alice,prop:Prot-P-Cqs-is-in-Cqc-Bob,prop:Prot-Q-Cqs-is-C-qc-Alice},
+% it easily follows by considering each distribution $p_{0}$ and $p_{1}$
+% separately, that the correlations from any tensor product strategy
+% can be obtained using a quantum commuting one. }
+% \begin{prop}
+% \label{prop:Prot-OT4-Cqs-is-C-qc-Bob} For any tensor product strategy
+% used by Bob in Protocol $\mathsf{OT}_{4}$, there is a quantum commuting
+% operator strategy which produces the same correlation, i.e.
+% \[
+% \cal C^{\text{Bob}}_{\qs}(\mathsf{OT}_{4})\subseteq\cal C^{\text{Bob}}_{\qc}(\mathsf{OT}_{4}).
+% \]
+% \end{prop}
+
+% \branchcolor{darkgray}{Bob's algebraic strategy can also be defined analogously.}
+% \begin{defn}[Bob's Commuting Algebraic Strategy \& Correlations $\cal C^{\text{Bob}}_{\alg}(\mathsf{OT}_{4})$]
+%  \label{def:Bobs-CommAlg-Strat-Prot-OT4} Consider the following
+% alphabets: $\Sigma_{1}:=\{0\},\Sigma_{3}:=\{0,1,2\}$, and
+% \begin{align*}
+% \Sigma^{A}_{2} & :=\{(a_{0},a_{1},a_{2})\in\{0,1\}^{3}|a_{0}\oplus a_{1}\oplus a_{2}=0\},\\
+% \Sigma^{B}_{2} & :=\{(b_{0},b_{1},b_{2})\in\{0,1\}^{3}|b_{0}\oplus b_{1}\oplus b_{2}=1\}.
+% \end{align*}
+% \emph{Bob's commuting algebraic strategy for Protocol $\mathsf{OT}_{4}$}
+% is specified by $(\Alg,\phi)$ where $\Alg$ is a $C^{*}$-algebra,
+% whose elements are generated by 
+% \[
+% \mathscr{F}:=\left\{ \fk s_{a|x}:a\in\Sigma^{A}_{2},x\in\Sigma_{3}\right\} \cup\left\{ \fk f_{b|y}:b\in\Sigma^{B}_{2},y\in\Sigma_{3}\right\} \cup\left\{ \fk t_{bc|wx}:b\in\Sigma^{B}_{2},c\in\Sigma^{A}_{2},w\in\Sigma_{1},x\in\Sigma_{3}\right\} \cup\{\fk 1\}
+% \]
+% subject to the relations $R$: for all $w\in\Sigma_{1},x,y\in\Sigma_{3},a,c\in\Sigma^{A}_{2},b\in\Sigma^{B}_{2}$, 
+% \begin{enumerate}
+% \item $\mathfrak{s}^{*}_{a|x}=\mathfrak{s}_{a|x},\mathfrak{f}^{*}_{b|y}=\mathfrak{f}_{b|y},\text{ and }\fk t^{*}_{bc|wx}=\fk t_{bc|wx}$\hspace*{\fill}(self-adjointness),
+% \item $\mathfrak{s}_{a|x}\mathfrak{s}_{a'|x}=\delta_{a,a'}\mathfrak{s}_{a|x},\mathfrak{f}_{b|y}\mathfrak{f}_{b'|y}=\delta_{b,b'}\mathfrak{f}_{b|y},\text{ and }\fk t_{bc|wx}\fk t_{b'c'|wx}=\delta_{b,b'}\delta_{c,c'}\fk t_{bc|wx}$\hspace*{\fill}(orthogonality),
+% \item $[\mathfrak{s}_{a|x},\mathfrak{f}_{b|y}]=[\mathfrak{s}_{a|x},\fk t_{bc|wx}]=0,$\hspace*{\fill}(commutation
+% b/w Alice's box-operators and Bob's operators),
+% \item $\sum_{c}\fk t_{bc|wx}=\sum_{c}\fk t_{bc|wx'}$,\hspace*{\fill}(sequential
+% no-signalling within Bob's operators),
+% \item $\sum_{a}\mathfrak{s}_{a|x}=\sum_{b}\mathfrak{f}_{b|y}=\sum_{b,c}\fk t_{bc|wx}=\mathfrak{1}$\hspace*{\fill}(normalisation),
+% \end{enumerate}
+% and $\phi:\Alg\to\mathbb{C}$ is a state. The corresponding correlations
+% are given by the following. 
+% \begin{enumerate}
+% \item Let $p_{1}=(p(a,b|x,y,c_{A}=1))_{abxy}$ with $p(a,b|x,y,c_{A}=1):=\phi(\mathfrak{s}_{a|x}\mathfrak{f}_{b|y})$.
+% \item Let $p_{0}=(p(a,b,c|x,w,c_{A}=0))_{abcxw}$ with $p(a,b,c|x,w,c_{A}=0):=\phi(\mathfrak{s}_{a|x}\fk t_{bc|wx})$.
+% \end{enumerate}
+% The set of such correlations $(p_{0},p_{1})$ is denoted by $\cal C^{\text{Bob}}_{\alg}(\mathsf{OT}_{4})$.
+% \end{defn}
+
+% \branchcolor{darkgray}{Similar to \Cref{prop:Prot-W-QC-Alg-Bob,prop:Prot-W-QC-Alg-Alice,prop:Prot-P-QC-Alg-Bob,prop:Prot-Q-QC-Alg-Alice},
+% we have the following.}
+% \begin{prop}
+% \label{prop:Prot-OT4-QC-Alg-Bob} For Protocol $\mathsf{OT}_{4}$
+% we have 
+% \[
+% \cal C^{\text{Bob}}_{\qc}(\mathsf{OT}_{4})\subseteq\cal C^{\text{Bob}}_{\alg}(\mathsf{OT}_{4}).
+% \]
+% \end{prop}
+
+% Alice's behavior as a verifier can be characterised using classical
+% algorithms $\cal A_{1},\cal A_{2},\cal A_{3},\cal A_{4}$ (see \Cref{fig:Alice-as-Verifier-Prot-OT-4-cA=00003D1,fig:Alice-as-Verifier-Prot-OT-4-cA=00003D0}).
+% The first algorithm $\cal A_{1}$ randomly samples bit $c_{A}$ which
+% is 0 with probability $1-q_{A}$ and 1 with probability $q_{A}$.
+% It also samples a trit $x\in\{0,1,2\}$ uniformly at random, sends
+% it to Bob, and forwards the transcript $\tau_{1}:=(c_{A},x)$ to $\cal A_{2}$.
+% Then, $\cal A_{2}$ receives $a:=(a_{0},a_{1},a_{2})$ from Bob. Then,
+% the analysis splits into the following 2 cases.
+% \begin{enumerate}
+% \item If $c_{A}=1$ (see \Cref{fig:Alice-as-Verifier-Prot-OT-4-cA=00003D1}),
+% then $\cal A_{2}$ samples a trit $y\in\{0,1,2\}$ uniformly at random,
+% sends it to Bob, and forwards $\tau_{2}:=(c_{A},x,a,y)$ to $\cal A_{3}$.
+% Finally, $\cal A_{3}$ receives $b:=(b_{0},b_{1},b_{2})$ from Bob,
+% and outputs \emph{accept} if $a_{y}=b_{x}$, and \emph{reject }otherwise.
+% \item If $c_{A}=0$ (see \Cref{fig:Alice-as-Verifier-Prot-OT-4-cA=00003D0}),
+% then $\cal A_{2}$ sends $w\in\{0\}$ to Bob and forwards $\tau_{2}:=(c_{A},x,a,w)$
+% to $\cal A_{3}$. Next, once $\cal A_{3}$ receives message $b:=(b_{0},b_{1},b_{2})$,
+% it sends $x$ to Bob, and forwards $\tau_{3}:=\tau_{2}$ to $\cal A_{4}$.
+% Finally, if $a\neq c$, then $\cal A_{4}$ outputs \emph{reject}.
+% If $a=c=(0,0,0)$ and $b_{x}=1$, then $\cal A_{4}$ outputs \emph{reject}.
+% Otherwise, it outputs \emph{accept}.
+% \end{enumerate}
+% %
+% \branchcolor{darkgray}{Given this interaction and correlations $p_{0},p_{1}$ corresponding
+% to whether $c_{A}$ is 0 or 1 respectively, Bob's winning probability
+% can be expressed as follows.}
+% \begin{align*}
+%  & \omega^{\text{Bob}}(\mathsf{OT}_{4},p_{0},p_{1})\\
+%  & :=p(c_{A}=1)\sum_{a,b,x,y}p_{1}(a,b|x,y,c_{A}=1)\pr[x]\pr[y|a,x,c_{A}=1]\pr[\cal A_{3}\to\text{accept}|a,x,y,b,c_{A}=1]\\
+%  & \quad\quad+p(c_{A}=0)\sum_{a,b,c,x,w}p_{0}(a,b,c|x,w,c_{A}=0)\pr[x]\pr[w|a,x,c_{A}=0]\pr[\cal A_{4}\to\text{accept}|a,x,w,b,c,c_{A}=0]\\
+%  & =q_{A}\sum_{a,b,x,y}\beta^{\text{Bob},c_{A}=1}_{ab|xy}(\mathsf{OT}_{4})p_{1}(a,b|x,y,c_{A}=1)+(1-q_{A})\sum_{a,b,x,w}\beta^{\text{Bob},c_{A}=0}_{ab|xy}(\mathsf{OT}_{4})p_{0}(a,b|x,w,c_{A}=0)
+% \end{align*}
+
+% Here the last line follows by taking
+% \[
+% \beta^{\text{Bob},c_{A}=1}_{ab|xy}(\mathsf{OT}_{4}):=\frac{1}{9}\delta_{a_{y},b_{x}}\quad\text{ and }\quad\beta^{\text{Bob},c_{A}=0}_{ab|xy}(\mathsf{OT}_{4}):=\frac{1}{3}\delta_{a,c}\bigg(1-\delta_{(a_{0},a_{1},a_{2}),(0,0,0)}\delta_{b_{x},1}\bigg)
+% \]
+% and $p(c_{A}=1)=q_{A}$.
+
+% Taking $\text{type}\in\{\qs,\qc,\alg\}$, Bob's winning probability
+% in \cref{alg:XOR-OT-Prot-4} is defined as 
+% \[
+% \omega^{\text{Bob}}_{\text{type}}(\mathsf{OT}_{4}):=\sup_{(p_{0},p_{1})\in\cal C^{\text{Bob}}_{\text{type}}(\mathsf{OT}_{4})}\omega^{\text{Bob}}(\mathsf{OT}_{4},p_{0},p_{1}).
+% \]
+
+% A malicious Bob's winning probability (or simply Bob's cheating probability)
+% in \cref{alg:XOR-OT-Prot-4} is defined as
+% \begin{equation}
+% p^{*}_{B}(\mathsf{OT}_{4}):=\omega^{\text{Bob}}_{\qs}(\mathsf{OT}_{4}).\label{eq:Prot-OT4-mal-bob-win-prob}
+% \end{equation}
+
+% \branchcolor{darkgray}{Given an algebraic strategy for Bob $(\Alg,\phi)$, we can now define
+% the NPA hierarchy to upper bound his winning probability.}
+
+% Take the $C^{*}$-algebra $\Alg$ generated by 
+% \begin{equation}
+% \mathscr{F}^{\text{Bob}}(\mathsf{OT}_{4}):=\left\{ \fk s_{a|x}:a\in\Sigma^{A}_{2},x\in\Sigma_{3}\right\} \cup\left\{ \fk f_{b|y}:b\in\Sigma^{B}_{2},y\in\Sigma_{3}\right\} \cup\left\{ \fk t_{bc|wx}:b\in\Sigma^{B}_{2},c\in\Sigma^{A}_{2},w\in\Sigma_{1},x\in\Sigma_{3}\right\} \cup\{\fk 1\}\label{eq:Bobs-Comm-Alg-Generator-NPA-OT4}
+% \end{equation}
+%  that satisfies the relations in \Cref{def:Bobs-CommAlg-Strat-Prot-OT4},
+% and define the NPA hierarchy as done in \Cref{def:The-NPA-Hierarchy}
+% with the following objective function:
+% \begin{equation}
+% \omega^{(\ell)}_{\text{Bob's NPA}}(\mathsf{OT}_{4}):=\max_{\Gamma^{(\ell)}}\omega^{(\ell)}_{\text{Bob's NPA}}(\mathsf{OT}_{4},\Gamma^{(\ell)}),\label{eq:Bobs-NPA-Prot-OT4}
+% \end{equation}
+% where
+% \begin{align}
+%  & \omega^{(\ell)}_{\text{Bob's NPA}}(\mathsf{OT}_{4},\Gamma^{(\ell)})\label{eq:Bobs-NPA-Prot-OT4-Gamma}\\
+%  & :=q_{A}\sum_{a,b,x,y}\beta^{\text{Bob},c_{A}=1}_{ab|xy}(\mathsf{OT}_{4})\Gamma^{(\ell)}_{\fk 1,\fk s_{a|x}\fk f_{b|y}}+(1-q_{A})\sum_{a,b,x,w}\beta^{\text{Bob},c_{A}=0}_{ab|xy}(\mathsf{OT}_{4})\Gamma_{\fk 1,\fk s_{a|x}\fk t_{bc|wx}}.
+% \end{align}
+
+% \branchcolor{darkgray}{Using the same reasoning as in \Cref{prop:Bobs-NPA-for-Prot-W}, we
+% have the following.}
+% \begin{prop}[Bob's NPA hierarchy for Protocol $\mathsf{OT}_{4}$]
+% \label{prop:Bobs-NPA-for-Prot-OT4} For any level $\ell$, it holds
+% that 
+% \begin{equation}
+% \omega^{\text{Bob}}_{\alg}(\mathsf{OT}_{4})\leq\omega^{(\ell)}_{\text{Bob's NPA}}(\mathsf{OT}_{4}).\label{eq:Prot-W-Bobs-Alg-leq-NPA-1}
+% \end{equation}
+% \end{prop}
+
+% \branchcolor{darkgray}{Putting \Cref{prop:Prot-OT4-Cqs-is-C-qc-Bob,prop:Prot-OT4-QC-Alg-Bob,prop:Bobs-NPA-for-Prot-OT4},
+% and \Cref{eq:Prot-OT4-mal-bob-win-prob} together we have the following.}
+% \begin{thm}
+% \label{thm:main-thm-prot-OT4-mal-Bob}For Protocol $\mathsf{OT}_{4}$,
+% Bob's winning probability is bounded as follows:
+% \[
+% p^{*}_{B}(\mathsf{OT}_{4})=\omega^{\text{Bob}}_{\qs}(\mathsf{OT}_{4})\leq\omega^{\text{Bob}}_{\qc}(\mathsf{OT}_{4})\leq\omega^{\text{Bob}}_{\alg}(\mathsf{OT}_{4})\leq\omega^{(\ell)}_{\text{Bob's NPA}}(\mathsf{OT}_{4})
+% \]
+% for all levels $\ell$.
+% \end{thm}
+
+
+% \subsubsection{Analysis for \cref{alg:XOR-OT-Prot-4}---Honest Bob\label{subsec:Prot-OT4-Honest-Bob}}
+
+% \branchcolor{darkgray}{\begin{itemize}
+% \item We now present the analysis for \cref{alg:XOR-OT-Prot-4}, for when
+% Bob is honest and Alice is malicious.
+% \item Similar to \Cref{subsec:Prot-OT4-Honest-Alice}, we show how \emph{Bob
+% as a verifier }is modelled in a way that it outputs \emph{accept}
+% if Alice has successfully learned Bobs trit without triggering an
+% abort from Bob's side. If Alice is unable to learn Bob's trit without
+% getting caught, then the verifier outputs \emph{reject}.
+% \item Bob's box $\B{}_{2}$ is modelled by the Hilbert space $\cal H_{B}$.
+% \item Alice is modelled to have a register $A$ associated with a Hilbert
+% space $\cal H_{A}$.
+% \item Bob starts with a parameter $q_{B}\in(0,1)$, which is known to Alice.
+% \item When Alice is malicious, without loss of generality we can assume
+% that she never reports $c_{A}=1$ and call for a ``test''. This
+% is because an honest Bob will always pass the test and Alice and Bob
+% will have to run \cref{alg:XOR-OT-Prot-1-fav-Bob} in which Alice
+% learns nothing about Bob's trit.
+% \item Bob samples a bit $c_{B}$ which is 0 with probability $1-q_{B}$
+% and 1 otherwise. The rest of the protocol branches into 2 cases depending
+% on the value of $c_{B}$.
+% \item If $c_{B}=1$, then Bob ``tests'' Alice (see \Cref{fig:Bob-as-Verifier-Prot-OT-4-cB=00003D1}).
+% \begin{itemize}
+% \item Bob samples a trit $y$ and queries $\B{}_{2}$ with it to obtain
+% outcome $b:=(b_{0},b_{1},b_{2})$. This is modelled by applying a
+% projector $\Pi^{B}_{b|y}$, also called \textcolor{gray}{\emph{Bob's
+% box-operator}}, on $\cal H_{B}$.
+% \item Bob samples a trit $x$ and sends it to Alice, who measures register
+% $A$ using a projective measurement $\Pi^{A}_{a|x}$ on $\cal H_{A}$
+% to get an outcome $a=(a_{0},a_{1},a_{2})$. Alice sends $a$ to Bob.
+% \item If $a_{y}=b_{x}$, then Bob outputs \textcolor{gray}{\emph{accept}}\textcolor{gray}{.
+% Otherwise he outputs }\textcolor{gray}{\emph{reject}}\textcolor{gray}{.}
+% \end{itemize}
+% \item If $c_{A}=0$, then Alice and Bob run \cref{alg:XOR-OT-Prot-3} (see
+% \Cref{fig:Bob-as-Verifier-Prot-OT-4-cB=00003D0}). 
+% \begin{itemize}
+% \item Bob samples a trit $y$ uniformly at random and queries $\B{}_{2}$
+% with it to obtain outcome $b:=(b_{0},b_{1},b_{2})$. This is modelled
+% by applying a projector $\Pi^{B}_{b|y}$, also called \textcolor{gray}{\emph{Bob's
+% box-operator}}, on $\cal H_{B}$.
+% \item Then, Bob sends $b$ to Alice.
+% \item At this point in the protocol, an honest Alice samples a trit $x$,
+% and sends it to Bob. She also queries her box with $x$ to obtain
+% her output bits. Bob does not interact with Alice after this, and
+% also does not perform any tests in the protocol. This step can be
+% skipped in the analysis without loss of generality.
+% \item We want Bob as a verifier to know whether Alice has learned his trit
+% $y$ or not. Therefore, Bob (as a verifier) asks Alice to send the
+% trit she has learned (denoted by $c$). Alice sends this to Bob after
+% he sends her \textcolor{gray}{$b$, which means that this step can
+% be modelled using a projective measurement $\tilde{\Pi}^{A}_{c|b}$
+% on $\cal H_{A}$. To avoid confusion with the label $b$ in $\Pi^{B}_{b|y}$,
+% we say that Bob sets $z:=b$, and sends $z$ to Alice. Then, the projector
+% is given by $\tilde{\Pi}^{A}_{c|z}$.}
+% \item If $y=c$, then Bob as a verified outputs \textcolor{gray}{\emph{accept}}\textcolor{gray}{.
+% Else he outputs }\textcolor{gray}{\emph{reject}}\textcolor{gray}{.}
+% \end{itemize}
+% \item Similar to the honest Alice scenario (from \Cref{subsec:Prot-OT4-Honest-Alice}),
+% here it is crucial to view honest Bob as a verifier. 
+% \item Note how Alice's strategy will produce two correlations, which are
+% dependent on the bit $c_{B}$.
+% \item Alice's tensor product strategy for \cref{alg:XOR-OT-Prot-4} is formalised
+% as follows.
+% \end{itemize}
+% }
+
+% \begin{figure}[p]
+% \begin{centering}
+% \subfloat[\label{fig:Bob-as-Verifier-Prot-OT-4-cB=00003D1} Honest Bob's interaction,
+% as a verifier, when he ``tests'' Alice in \cref{alg:XOR-OT-Prot-4},
+% i.e. $c_{B}=1$.]{\begin{centering}
+% \noindent\begin{minipage}[t]{1\columnwidth}%
+% \begin{center}
+% \includegraphics{v1-images/11_protocol_OT4_honest_Bob-cB=1}
+% \par\end{center}%
+% \end{minipage}
+% \par\end{centering}
+% }
+% \par\end{centering}
+% \subfloat[\label{fig:Bob-as-Verifier-Prot-OT-4-cB=00003D0} Honest Bob's interaction,
+% as a verifier, when $c_{B}=0$ in \cref{alg:XOR-OT-Prot-4}.]{\begin{centering}
+% \noindent\begin{minipage}[t]{1\columnwidth}%
+% \begin{center}
+% \includegraphics{v1-images/12_protocol_OT4_honest_Bob-cB=0}
+% \par\end{center}%
+% \end{minipage}
+% \par\end{centering}
+% }\caption{Analysing \cref{alg:XOR-OT-Prot-4} when Bob is honest and Alice is
+% malicious.\label{fig:Analysing-OT4-maliciousAlice}}
+% \end{figure}
+
+% \begin{defn}[Alice's Tensor Product Strategy \& Correlations $\cal C^{\text{Alice}}_{\qs}(\mathsf{OT}_{4})$]
+%  \label{def:Alice-TP-Strat-Prot-OT-4} Consider the following alphabets:
+% $\Sigma_{1}:=\{0\},\Sigma_{3}:=\{0,1,2\}$, and
+% \begin{align*}
+% \Sigma^{A}_{2} & :=\{(a_{0},a_{1},a_{2})\in\{0,1\}^{3}|a_{0}\oplus a_{1}\oplus a_{2}=0\},\\
+% \Sigma^{B}_{2} & :=\{(b_{0},b_{1},b_{2})\in\{0,1\}^{3}|b_{0}\oplus b_{1}\oplus b_{2}=1\}.
+% \end{align*}
+% \emph{Alice's tensor product strategy for Protocol $\mathsf{OT}_{4}$}
+% is specified by 
+% \begin{enumerate}
+% \item Hilbert spaces $\cal H_{A},\cal H_{B}$,
+% \item a pure state $\ket{\psi}\in\cal H_{A}\otimes\cal H_{B}$,
+% \item projective measurements:
+% \begin{enumerate}
+% \item $\{\Pi^{B}_{b|y}:b\in\Sigma^{B}_{2}\}_{y\in\Sigma_{3}}$ on $\cal H_{B}$,\hfill{}(Bob's
+% box-operators for $\Box_{2}$)
+% \item $\{\Pi^{A}_{a|x}:a\in\Sigma^{A}_{2}\}_{x\in\Sigma_{3}}$ on $\cal H_{A}$,\hfill{}(Alice's
+% operators, $c_{B}=1$)
+% \item $\{\tilde{\Pi}^{A}_{c|z}:c\in\Sigma_{3}\}_{z\in\Sigma^{B}_{2}}$ on
+% $\cal H_{A}$,\hfill{}(Alice's operators, $c_{B}=0$).
+% \end{enumerate}
+% \end{enumerate}
+% The corresponding correlations are given by the following. 
+% \begin{enumerate}
+% \item Let $p_{1}=(p(b,a|y,x,c_{B}=1))_{bayx}$ with $p(b,a|y,x,c_{B}=1):=\bra{\psi}\Pi^{B}_{b|y}\Pi^{A}_{a|x}\ket{\psi}$.
+% \item Let $p_{0}=(p(b,c|y,z,c_{B}=0))_{bcyz}$ with $p(b,c|y,z,c_{B}=0):=\bra{\psi}\Pi^{B}_{b|y}\tilde{\Pi}^{A}_{c|z}\ket{\psi}$.
+% \end{enumerate}
+% The set of such correlations $(p_{0},p_{1})$ is denoted by $\cal C^{\text{Alice}}_{\qs}(\mathsf{OT}_{4})$.
+% \end{defn}
+
+% Once the bit $c_{B}$ is sampled by Bob, it is implicitly assumed
+% that this bit is then sent to Alice. For brevity we do not include
+% this stage in the analysis.
+
+% \branchcolor{darkgray}{One can then define a quantum commuting operator strategy for malicious
+% Alice in \cref{alg:XOR-OT-Prot-4}.}
+% \begin{defn}[Alice's Quantum Commuting Operator Strategy \& Correlations $\cal C^{\text{Alice}}_{\qc}(\mathsf{OT}_{4})$]
+%  \label{def:Alice-Comm-Strat-Prot-OT-4} Consider the following alphabets:
+% $\Sigma_{1}:=\{0\},\Sigma_{3}:=\{0,1,2\}$, and
+% \begin{align*}
+% \Sigma^{A}_{2} & :=\{(a_{0},a_{1},a_{2})\in\{0,1\}^{3}|a_{0}\oplus a_{1}\oplus a_{2}=0\},\\
+% \Sigma^{B}_{2} & :=\{(b_{0},b_{1},b_{2})\in\{0,1\}^{3}|b_{0}\oplus b_{1}\oplus b_{2}=1\}.
+% \end{align*}
+% \emph{Alice's quantum commuting operator strategy for Protocol $\mathsf{OT}_{4}$}
+% is specified by 
+% \begin{enumerate}
+% \item a Hilbert space $\cal H$,
+% \item a pure state $\ket{\psi}\in\cal H$, and
+% \item projective measurements:
+% \begin{enumerate}
+% \item $\{\Pi^{B}_{b|y}:b\in\Sigma^{B}_{2}\}_{y\in\Sigma_{3}}$ on $\cal H$,\hfill{}(Bob's
+% box-operators for $\Box_{2}$)
+% \item $\{\Pi^{A}_{a|x}:a\in\Sigma^{A}_{2}\}_{x\in\Sigma_{3}}$ on $\cal H$,\hfill{}(Alice's
+% operators, $c_{B}=1$)
+% \item $\{\tilde{\Pi}^{A}_{c|z}:c\in\Sigma_{3}\}_{z\in\Sigma^{B}_{2}}$ on
+% $\cal H$,\hfill{}(Alice's operators, $c_{B}=0$)
+% \end{enumerate}
+% \end{enumerate}
+% which are subject to the constraint:
+% \begin{enumerate}
+% \item Alice's and Bob's measurements commute: i.e., for all $x,y,c\in\Sigma_{3},a\in\Sigma^{A}_{2},b,z\in\Sigma^{B}_{2}$
+% \[
+% [\Pi^{B}_{b|y},\Pi^{A}_{a|x}]=[\Pi^{B}_{b|y},\tilde{\Pi}^{A}_{c|z}]=0
+% \]
+% \end{enumerate}
+% The corresponding correlations are given by the following. 
+% \begin{enumerate}
+% \item Let $p_{1}=(p(b,a|y,x,c_{B}=1))_{bayx}$ with $p(b,a|y,x,c_{B}=1):=\bra{\psi}\Pi^{B}_{b|y}\Pi^{A}_{a|x}\ket{\psi}$.
+% \item Let $p_{0}=(p(b,c|y,z,c_{B}=0))_{bcyz}$ with $p(b,c|y,z,c_{B}=0):=\bra{\psi}\Pi^{B}_{b|y}\tilde{\Pi}^{A}_{c|z}\ket{\psi}$.
+% \end{enumerate}
+% The set of such correlations $(p_{0},p_{1})$ is denoted by $\cal C^{\text{Alice}}_{\qc}(\mathsf{OT}_{4})$.
+% \end{defn}
+
+% \branchcolor{darkgray}{Similar to \Cref{prop:Prot-W-Cqs-is-C-qc-Bob,prop:Prot-W-Cqs-is-C-qc-Alice,prop:Prot-P-Cqs-is-in-Cqc-Bob,prop:Prot-Q-Cqs-is-C-qc-Alice,prop:Prot-OT4-Cqs-is-C-qc-Bob},
+% it easily follows by considering each distribution $p_{0}$ and $p_{1}$
+% separately, that the correlations from any tensor product strategy
+% can be obtained using a quantum commuting one.}
+% \begin{prop}
+% \label{prop:Prot-OT4-Cqs-is-C-qc-Alice} For any tensor product strategy
+% used by Alice in Protocol $\mathsf{OT}_{4}$, there is a quantum commuting
+% operator strategy which produces the same correlation, i.e.
+% \[
+% \cal C^{\text{Alice}}_{\qs}(\mathsf{OT}_{4})\subseteq\cal C^{\text{Alice}}_{\qc}(\mathsf{OT}_{4}).
+% \]
+% \end{prop}
+
+% \branchcolor{darkgray}{Alice's algebraic strategy can also be defined analogously.}
+% \begin{defn}[Alice's Commuting Algebraic Strategy \& Correlations $\cal C^{\text{Alice}}_{\alg}(\mathsf{OT}_{4})$]
+%  \label{def:Alice-CommAlg-Strat-Prot-OT4} Consider the following
+% alphabets: $\Sigma_{1}:=\{0\},\Sigma_{3}:=\{0,1,2\}$, and
+% \begin{align*}
+% \Sigma^{A}_{2} & :=\{(a_{0},a_{1},a_{2})\in\{0,1\}^{3}|a_{0}\oplus a_{1}\oplus a_{2}=0\},\\
+% \Sigma^{B}_{2} & :=\{(b_{0},b_{1},b_{2})\in\{0,1\}^{3}|b_{0}\oplus b_{1}\oplus b_{2}=1\}.
+% \end{align*}
+% \emph{Alice's commuting algebraic strategy for Protocol $\mathsf{OT}_{4}$}
+% is specified by $(\Alg,\phi)$ where $\Alg$ is a $C^{*}$-algebra,
+% whose elements are generated by 
+% \[
+% \mathscr{F}:=\left\{ \fk f_{b|y}:b\in\Sigma^{B}_{2},y\in\Sigma_{3}\right\} \cup\left\{ \fk s_{a|x}:a\in\Sigma^{A}_{2},x\in\Sigma_{3}\right\} \cup\left\{ \fk t_{c|z}:c\in\Sigma_{3},z\in\Sigma^{B}_{2}\right\} \cup\{\fk 1\}
+% \]
+% subject to the relations $R$: for all $x,y,c\in\Sigma_{3},a\in\Sigma^{A}_{2},b,z\in\Sigma^{B}_{2}$, 
+% \begin{enumerate}
+% \item $\mathfrak{f}^{*}_{b|y}=\mathfrak{f}_{b|y},\mathfrak{s}^{*}_{a|x}=\mathfrak{s}_{a|x},\text{ and }\fk t^{*}_{c|z}=\fk t_{c|z}$\hspace*{\fill}(self-adjointness),
+% \item $\mathfrak{f}_{b|y}\mathfrak{f}_{b'|y}=\delta_{b,b'}\mathfrak{f}_{b|y},\mathfrak{s}_{a|x}\mathfrak{s}_{a'|x}=\delta_{a,a'}\mathfrak{s}_{a|x},\text{ and }\fk t_{c|z}\fk t_{c'|z}=\delta_{c,c'}\fk t_{c|z}$\hspace*{\fill}(orthogonality),
+% \item $[\mathfrak{f}_{b|y},\mathfrak{s}_{a|x}]=[\mathfrak{f}_{b|y},\fk t_{c|z}]=0,$\hspace*{\fill}(commutation
+% b/w Bob's box-operators and Alice's operators),
+% \item $\sum_{b}\mathfrak{f}_{b|y}=\sum_{a}\mathfrak{s}_{a|x}=\sum_{c}\fk t_{c|z}=\mathfrak{1}$\hspace*{\fill}(normalisation),
+% \end{enumerate}
+% and $\phi:\Alg\to\mathbb{C}$ is a state. The corresponding correlations
+% are given by the following. 
+% \begin{enumerate}
+% \item Let $p_{1}=(p(b,a|y,x,c_{B}=1))_{bayx}$ with $p(b,a|y,x,c_{B}=1):=\phi(\fk f_{b|y}\fk s_{a|x})$.
+% \item Let $p_{0}=(p(b,c|y,z,c_{B}=0))_{bcyz}$ with $p(b,c|y,z,c_{B}=0):=\phi(\fk f_{b|y}\fk t_{c|z})$.
+% \end{enumerate}
+% The set of such correlations $(p_{0},p_{1})$ is denoted by $\cal C^{\text{Alice}}_{\alg}(\mathsf{OT}_{4})$.
+% \end{defn}
+
+% \branchcolor{darkgray}{Similar to \Cref{prop:Prot-W-QC-Alg-Bob,prop:Prot-W-QC-Alg-Alice,prop:Prot-P-QC-Alg-Bob,prop:Prot-Q-QC-Alg-Alice,prop:Prot-OT4-QC-Alg-Bob},
+% we have the following.}
+% \begin{prop}
+% \label{prop:Prot-OT4-QC-Alg-Alice} For Protocol $\mathsf{OT}_{4}$
+% we have 
+% \[
+% \cal C^{\text{Alice}}_{\qc}(\mathsf{OT}_{4})\subseteq\cal C^{\text{Alice}}_{\alg}(\mathsf{OT}_{4}).
+% \]
+% \end{prop}
+
+% Bob's behavior as a verifier can be characterised using classical
+% algorithms $\cal B_{1},\cal B_{2},\cal B_{3}$ (see \Cref{fig:Bob-as-Verifier-Prot-OT-4-cB=00003D1,fig:Bob-as-Verifier-Prot-OT-4-cB=00003D0}).
+% The first algorithm $\cal B_{1}$ randomly samples a bit $c_{B}$
+% which is 0 with probability $1-q_{B}$ and 1 with probability $q_{B}$.
+% It also samples a trit $y\in\{0,1,2\}$ uniformly at random, sends
+% it to Bob, and forwards the transcript $\gamma_{1}:=(c_{B},y)$ to
+% $\cal B_{2}$. Then, $\cal B_{2}$ receives $b:=(b_{0},b_{1},b_{2})$
+% from Alice. The analysis splits into the following 2 cases.
+% \begin{enumerate}
+% \item If $c_{B}=1$ (see \Cref{fig:Bob-as-Verifier-Prot-OT-4-cB=00003D1}),
+% then $\cal B_{2}$ samples a trit $x\in\{0,1,2\}$ uniformly at random,
+% sends it to Alice, and forwards $\gamma_{2}:=(c_{B},y,b,x)$ to $\cal B_{3}$.
+% Finally, $\cal B_{3}$ receives $a:=(a_{0},a_{1},a_{2})$ from Alice,
+% and outputs \emph{accept }if $a_{y}=b_{x}$, and \emph{reject }otherwise.
+% \item If $c_{B}=0$ (see \Cref{fig:Bob-as-Verifier-Prot-OT-4-cB=00003D0}),
+% then $\cal B_{2}$ sends $z:=b$ to Alice and forwards $\gamma_{2}:=(c_{B},y,b,z)$
+% to $\cal B_{3}$. Then, $\cal B_{3}$ receives a trit $c$ from Alice
+% and checks if $c=y$ holds true. If so, then it outputs \emph{accept},
+% and otherwise it outputs \emph{reject}. 
+% \end{enumerate}
+% %
+% \branchcolor{darkgray}{Given this interaction and correlations $p_{0},p_{1}$ corresponding
+% to whether $c_{A}$ is 0 or 1 respectively, Alice's winning probability
+% can be expressed as follows.}
+
+% \begin{align*}
+%  & \omega^{\text{Bob}}(\mathsf{OT}_{4},p_{0},p_{1})\\
+%  & :=p(c_{B}=1)\sum_{b,a,y,x}p_{1}(b,a|y,x,c_{B}=1)\pr[y]\pr[x|y,b]\pr[\cal B_{3}\to\text{accept}|y,b,x,a]\\
+%  & \quad\quad+p(c_{B}=0)\sum_{b,c,y,z}p_{0}(b,c|y,z,c_{B}=0)\pr[y]\pr[z|y,b]\pr[\cal B_{3}\to\text{accept}|y,b,z,c]\\
+%  & =q_{B}\sum_{b,a,y,x}\beta^{\text{Alice},c_{B}=1}_{ba|yx}(\mathsf{OT}_{4})p_{1}(b,a|y,x,c_{B}=1)+(1-q_{B})\sum_{b,c,y,z}\beta^{\text{Alice},c_{B}=0}_{bc|yz}(\mathsf{OT}_{4})p_{0}(b,c|y,z,c_{B}=0)
+% \end{align*}
+
+% Here the last line follows by taking
+% \[
+% \beta^{\text{Alice},c_{B}=1}_{ba|yx}(\mathsf{OT}_{4}):=\frac{1}{9}\delta_{a_{y},b_{x}}\quad\text{ and }\quad\beta^{\text{Alice},c_{B}=0}_{bc|yz}(\mathsf{OT}_{4}):=\frac{1}{3}\delta_{z,b}\delta_{c,y}
+% \]
+%  and $p(c_{B}=1)=q_{B}$.
+
+% Taking $\text{type}\in\{\qs,\qc,\alg\}$, Alice's winning probability
+% in \cref{alg:XOR-OT-Prot-4} is defined as 
+% \[
+% \omega^{\text{Alice}}_{\text{type}}(\mathsf{OT}_{4}):=\sup_{(p_{0},p_{1})\in\cal C^{\text{Alice}}_{\text{type}}(\mathsf{OT}_{4})}\omega^{\text{Alice}}(\mathsf{OT}_{4},p_{0},p_{1}).
+% \]
+
+% A malicious Alice's winning probability (or simply Alice's cheating
+% probability) in \cref{alg:XOR-OT-Prot-4} is defined as
+% \begin{equation}
+% p^{*}_{A}(\mathsf{OT}_{4}):=\omega^{\text{Alice}}_{\qs}(\mathsf{OT}_{4}).\label{eq:Prot-OT4-mal-alice-win-prob}
+% \end{equation}
+
+% \branchcolor{darkgray}{Given an algebraic strategy for Bob $(\Alg,\phi)$, we can now define
+% the NPA hierarchy to upper bound his winning probability.}
+
+% Take the $C^{*}$-algebra $\Alg$ generated by 
+% \begin{equation}
+% \mathscr{F}^{\text{Alice}}(\mathsf{OT}_{4}):=\left\{ \fk f_{b|y}:b\in\Sigma^{B}_{2},y\in\Sigma_{3}\right\} \cup\left\{ \fk s_{a|x}:a\in\Sigma^{A}_{2},x\in\Sigma_{3}\right\} \cup\left\{ \fk t_{c|z}:c\in\Sigma_{3},z\in\Sigma^{B}_{2}\right\} \cup\{\fk 1\}\label{eq:Alices-Comm-Alg-Generator-NPA-OT4}
+% \end{equation}
+%  that satisfies the relations in \Cref{def:Alice-CommAlg-Strat-Prot-OT4},
+% and define the NPA hierarchy as done in \Cref{def:The-NPA-Hierarchy}
+% with the following objective function:
+% \begin{equation}
+% \omega^{(\ell)}_{\text{Alice's NPA}}(\mathsf{OT}_{4}):=\max_{\Gamma^{(\ell)}}\omega^{(\ell)}_{\text{Alice's NPA}}(\mathsf{OT}_{4},\Gamma^{(\ell)}),\label{eq:Alices-NPA-Prot-OT4}
+% \end{equation}
+% where
+% \begin{align}
+%  & \omega^{(\ell)}_{\text{Alice's NPA}}(\mathsf{OT}_{4},\Gamma^{(\ell)})\label{eq:Alices-NPA-Prot-OT4-Gamma}\\
+%  & :=q_{B}\sum_{b,a,y,x}\beta^{\text{Alice},c_{B}=1}_{ba|yx}(\mathsf{OT}_{4})\Gamma^{(\ell)}_{\fk 1,\fk f_{b|y}\fk s_{a|x}}+(1-q_{B})\sum_{b,c,y,z}\beta^{\text{Alice},c_{B}=0}_{bc|yz}(\mathsf{OT}_{4})\Gamma^{(\ell)}_{\fk 1,\fk f_{b|y}\fk t_{c|z}}.
+% \end{align}
+
+% \branchcolor{darkgray}{Using the same reasoning as in \Cref{prop:Bobs-NPA-for-Prot-W}, we
+% have the following.}
+% \begin{prop}[Alice's NPA hierarchy for Protocol $\mathsf{OT}_{4}$]
+% \label{prop:Alices-NPA-for-Prot-OT4} For any level $\ell$, it holds
+% that 
+% \begin{equation}
+% \omega^{\text{Alice}}_{\alg}(\mathsf{OT}_{4})\leq\omega^{(\ell)}_{\text{Alice's NPA}}(\mathsf{OT}_{4}).\label{eq:Prot-W-Bobs-Alg-leq-NPA-1-1}
+% \end{equation}
+% \end{prop}
+
+% \branchcolor{darkgray}{Putting \Cref{prop:Prot-OT4-Cqs-is-C-qc-Alice,prop:Prot-OT4-QC-Alg-Alice,prop:Alices-NPA-for-Prot-OT4},
+% and \Cref{eq:Prot-OT4-mal-alice-win-prob} together we have the following.}
+% \begin{thm}
+% \label{thm:main-thm-prot-OT4-mal-Alice}For Protocol $\mathsf{OT}_{4}$,
+% Alice's winning probability is bounded as follows:
+% \[
+% p^{*}_{A}(\mathsf{OT}_{4})=\omega^{\text{Alice}}_{\qs}(\mathsf{OT}_{4})\leq\omega^{\text{Alice}}_{\qc}(\mathsf{OT}_{4})\leq\omega^{\text{Alice}}_{\alg}(\mathsf{OT}_{4})\leq\omega^{(\ell)}_{\text{Alice's NPA}}(\mathsf{OT}_{4})
+% \]
+% for all levels $\ell$.
+% \end{thm}
+
+
+% \subsubsection{Improved Protocols for DI-XOR-OT (using prior self-testing)\label{subsec:Improved-Protocols-for-OT}}
+
+% In this section we describe how one can use the prior self-testing
+% phase to give one of Alice or Bob a guarantee on the box in their
+% possession.
+
+% \branchcolor{darkgray}{\begin{itemize}
+% \item The idea is quite straightforward: one simply adds a prior self-test
+% phase (as done in \cref{alg:Protocol-P,alg:Protocol-Q}), for Alice
+% or Bob, after which they both run \cref{alg:XOR-OT-Prot-4}.
+% \item The protocol in which Alice performs the prior self-testing phase
+% goes as follows. Alice and Bob both start with parameters $q_{A},q_{B}\in(0,1)$.
+% \begin{itemize}
+% \item Alice and Bob start with $n$ devices $(\B{}^{(i)}_{1},\B{}^{(i)}_{2})_{i\in[n]}$
+% that are designed to play the magic square game.
+% \item Alice samples an index $j\leftarrow[n]$ and asks Bob to send boxes
+% labelled with indices in $[n]\backslash\{j\}$.
+% \item Then, Alice performs a test on all devices $i\in[n]\backslash\{j\}$
+% by querying the boxes $\B{}^{(i)}_{1},\B{}^{(i)}_{2}$ in the $i$-th
+% device with randomly sampled trits $x_{i}$ and $y_{i}$ respectively.
+% The $i$-th device's boxes then output $a^{(i)}_{0},a^{(i)}_{1},a^{(i)}_{2}$
+% and $b^{(i)}_{0},b^{(i)}_{1},b^{(i)}_{2}$ respectively. If $a^{(i)}_{y}\ne b^{(i)}_{x}$
+% for any $i$, then Alice aborts the protocol. Otherwise the prior
+% self-test passes.
+% \item If the prior self-test passes, then Alice and Bob run \cref{alg:XOR-OT-Prot-4}
+% with parameters $q_{A}$ and $q_{B}$.
+% \end{itemize}
+% \item Note that since Alice has a prior self-test guarantee on her box (see
+% \Cref{prop:Prior-Self-Test-Guarantee}), we can essentially set $q_{A}=0$,
+% as Alice does not need to ``test'' Bob once \cref{alg:XOR-OT-Prot-4}
+% starts. 
+% \end{itemize}
+% }
+
+% \renewcommand{\thealgorithm}{$\mathsf{OT}_4^A$}
+% \begin{algorithm}[H]
+% \caption{\label{alg:Protocol-OT4A} DI-XOR-OT with Prior Self-Testing by Alice}
+
+% Alice and Bob start with $n$ devices designed to play the magic square
+% game, where the $i$-th device is denoted by the tuple of boxes $(\B{}^{(i)}_{1},\B{}^{(i)}_{2})$
+% for $i\in[n]$. At the beginning, Alice holds $\B{}^{(i)}_{1}$ for
+% all $i\in[n]$, and Bob holds the rest.
+% \begin{enumerate}
+% \item Alice uniformly samples an index $j\leftarrow[n]$, and sends it to
+% Bob.
+% \item Bob sends boxes $\B{}^{(i)}_{2}$ to Alice, for all $i\in[n]\backslash\{j\}$.
+% \item Alice performs the magic square game test on all devices $(\B{}^{(i)}_{1},\B{}^{(i)}_{2})$
+% for all $i\in[n]\backslash\{j\}$. If any of these fail the magic
+% square game's predicate, then she aborts.
+% \item If she did not abort, Alice announces to Bob that the tests passed,
+% and they use device $j$ and run \cref{alg:XOR-OT-Prot-4}.
+% \end{enumerate}
+% \end{algorithm}
+
+% \branchcolor{darkgray}{The analysis follows directly from \Cref{subsec:Prot-OT4-Honest-Alice}
+% and the idea of \emph{ghost operators} used in \Cref{subsec:Analysis-for-Protocols-P-and-Q}.
+% \begin{itemize}
+% \item The adversary has control over Alice's box $\B{}_{1}$ (over $\cal H_{A}$),
+% registers $B,B'$ (over $\cal H_{B}$ and $\cal H_{B'}$ resp.) and
+% has prepared a pure state $\ket{\psi}$ over these Hilbert spaces.
+% \item Recall the alphabets: $\Sigma_{1}:=\{0\},\Sigma_{3}:=\{0,1,2\}$,
+% and
+% \begin{align*}
+% \Sigma^{A}_{2} & :=\{(a_{0},a_{1},a_{2})\in\{0,1\}^{3}|a_{0}\oplus a_{1}\oplus a_{2}=0\},\\
+% \Sigma^{B}_{2} & :=\{(b_{0},b_{1},b_{2})\in\{0,1\}^{3}|b_{0}\oplus b_{1}\oplus b_{2}=1\}.
+% \end{align*}
+% \item The projective measurements involved are $\Pi^{A}_{a|x},\Pi^{BB'}_{b|y},\tilde{\Pi}^{B}_{b|w},$
+% and $\tilde{\Pi}^{B'}_{c|x}$ as in \Cref{subsec:Prot-OT4-Honest-Alice}.
+% \item Now, the prior self-testing guarantee from \Cref{prop:Prior-Self-Test-Guarantee}
+% asserts that the states in the tested device will satisfy the magic
+% square game's predicate with probability $1-\epsilon$.
+% \item More concretely, this guarantee \textcolor{gray}{\emph{asserts }}\textcolor{gray}{the
+% existence of measurement operators, called }\emph{ghost operators}\textcolor{gray}{,
+% $\Pi^{BB'}_{d|u}$ on $\cal H_{BB'}$ such that 
+% \[
+% \frac{1}{9}\sum_{a,x,d,u}\delta_{a_{u},d_{x}}\bra{\psi}\Pi^{A}_{a|x}\Pi^{BB'}_{d|u}\ket{\psi}\geq1-\epsilon.
+% \]
+% where $x,u\in\Sigma_{3}$, $a\in\Sigma^{A}_{2}$, and $d\in\Sigma^{B}_{2}$.}
+% \item This gives us the following definition for Bob's tensor product strategy.
+% \end{itemize}
+% }
+% \begin{defn}[Bob's Tensor Product Strategy \& Correlations $\cal C^{\text{Bob}}_{\qs}(\mathsf{OT}^{A}_{4},\epsilon)$]
+%  \label{def:Bobs-TP-Strat-Prot-OT-4-1} Consider the following alphabets:
+% $\Sigma_{1}:=\{0\},\Sigma_{3}:=\{0,1,2\}$, and
+% \begin{align*}
+% \Sigma^{A}_{2} & :=\{(a_{0},a_{1},a_{2})\in\{0,1\}^{3}|a_{0}\oplus a_{1}\oplus a_{2}=0\},\\
+% \Sigma^{B}_{2} & :=\{(b_{0},b_{1},b_{2})\in\{0,1\}^{3}|b_{0}\oplus b_{1}\oplus b_{2}=1\}.
+% \end{align*}
+% \emph{Bob's tensor product strategy for Protocol $\mathsf{OT}^{A}_{4}$
+% with an $\epsilon$-prior self-test} is specified by 
+% \begin{enumerate}
+% \item Hilbert spaces $\cal H_{A},\cal H_{B},\cal H_{B'}$,
+% \item a pure state $\ket{\psi}\in\cal H_{A}\otimes\cal H_{B}\otimes\cal H_{B'}$,
+% \item projective measurements:
+% \begin{enumerate}
+% \item $\{\Pi^{A}_{a|x}:a\in\Sigma^{A}_{2}\}_{x\in\Sigma_{3}}$ on $\cal H_{A}$,\hfill{}(Alice's
+% box-operators for $\Box_{1}$)
+% \item $\{\Pi^{BB'}_{b|y}:b\in\Sigma^{B}_{2}\}_{y\in\Sigma_{3}}$ on $\cal H_{BB'}$,\hfill{}(Bob's
+% operators, $c_{A}=1$)
+% \item $\{\tilde{\Pi}^{B}_{b|w}:b\in\Sigma^{B}_{2}\}_{w\in\Sigma_{1}}$ on
+% $\cal H_{B}$,\hfill{}(Bob's operators, $c_{A}=0$, first message)
+% \item $\{\tilde{\Pi}^{B'}_{c|x}:c\in\Sigma^{A}_{2}\}_{x\in\Sigma_{3}}$
+% on $\cal H_{B'}$,\hfill{}(Bob's operators, $c_{A}=0$, second message)
+% \item $\{\Pi^{BB'}_{d|u}:d\in\Sigma^{B}_{2}\}_{u\in\Sigma_{3}}$ on $\cal H_{BB'}$,\hfill{}(Bob's
+% ghost operators for box 2)
+% \end{enumerate}
+% \end{enumerate}
+% subject to the constraint:
+% \begin{enumerate}
+% \item the prior self-test guarantee,
+% \[
+% \frac{1}{9}\sum_{a,x,d,u}\delta_{a_{u},d_{x}}\bra{\psi}\Pi^{A}_{a|x}\Pi^{BB'}_{d|u}\ket{\psi}\geq1-\epsilon.
+% \]
+% \end{enumerate}
+% The corresponding correlations are given by the following.
+% \begin{enumerate}
+% \item Let $p_{1}=(p(a,b|x,y,c_{A}=1))_{abxy}$ with $p(a,b|x,y,c_{A}=1):=\bra{\psi}\Pi^{A}_{a|x}\Pi^{BB'}_{b|y}\ket{\psi}$.
+% \item Let $p_{0}=(p(a,b,c|x,w,c_{A}=0))_{abcxw}$ with $p(a,b,c|x,w,c_{A}=0):=\bra{\psi}\Pi^{A}_{a|x}\tilde{\Pi}^{B}_{b|w}\tilde{\Pi}^{B'}_{c|x}\ket{\psi}$.
+% \end{enumerate}
+% The set of such correlations $(p_{0},p_{1})$ is denoted by $\cal C^{\text{Bob}}_{\qs}(\mathsf{OT}^{A}_{4},\epsilon)$.
+% \end{defn}
+
+% \branchcolor{darkgray}{One can then define a quantum commuting operator strategy for malicious
+% Bob in \cref{alg:Protocol-OT4A}.}
+% \begin{defn}[Bob's Quantum Commuting Operator Strategy \& Correlations $\cal C^{\text{Bob}}_{\qc}(\mathsf{OT}^{A}_{4},\epsilon)$]
+%  \label{def:Bobs-Comm-Strat-Prot-OT-4A} Consider the following alphabets:
+% $\Sigma_{1}:=\{0\},\Sigma_{3}:=\{0,1,2\}$, and
+% \begin{align*}
+% \Sigma^{A}_{2} & :=\{(a_{0},a_{1},a_{2})\in\{0,1\}^{3}|a_{0}\oplus a_{1}\oplus a_{2}=0\},\\
+% \Sigma^{B}_{2} & :=\{(b_{0},b_{1},b_{2})\in\{0,1\}^{3}|b_{0}\oplus b_{1}\oplus b_{2}=1\}.
+% \end{align*}
+% \emph{Bob's quantum commuting operator strategy for Protocol $\mathsf{OT}^{A}_{4}$
+% with an $\epsilon$-prior self-test} is specified by 
+% \begin{enumerate}
+% \item a Hilbert space $\cal H$,
+% \item a pure state $\ket{\psi}\in\cal H$, and
+% \item projective measurements:
+% \begin{enumerate}
+% \item $\{\Pi^{A}_{a|x}:a\in\Sigma^{A}_{2}\}_{x\in\Sigma_{3}}$ on $\cal H$,\hfill{}(Alice's
+% box-operators for $\Box_{1}$)
+% \item $\{\Pi^{B}_{b|y}:b\in\Sigma^{B}_{2}\}_{y\in\Sigma_{3}}$ on $\cal H$,\hfill{}(Bob's
+% operator, $c_{A}=1$)
+% \item $\{\tilde{\Pi}^{B}_{bc|wx}:b\in\Sigma^{B}_{2},c\in\Sigma^{A}_{2}\}_{w\in\Sigma_{1}}$
+% on $\cal H$,\hfill{}(Bob's operator, $c_{A}=0$)
+% \item $\{\Pi^{B}_{d|u}:d\in\Sigma^{B}_{2}\}_{u\in\Sigma_{3}}$ on $\cal H$,\hfill{}(Bob's
+% ghost operators for box 2)
+% \end{enumerate}
+% \end{enumerate}
+% which are subject to the constraints:
+% \begin{enumerate}
+% \item Alice's and Bob's measurements commute: i.e., for all $w\in\Sigma_{1},x,y\in\Sigma_{3},a,c\in\Sigma^{A}_{2},b\in\Sigma^{B}_{2}$
+% we have,
+% \[
+% [\Pi^{A}_{a|x},\Pi^{B}_{b|y}]=[\Pi^{A}_{a|x},\tilde{\Pi}^{B}_{bc|wx}]=0,
+% \]
+% \item sequential no-signalling for Bob: i.e., for all $w\in\Sigma_{1},x\in\Sigma_{3},b\in\Sigma^{B}_{2}$
+% we have,
+% \[
+% \sum_{c}\tilde{\Pi}^{B}_{bc|wx}=\sum_{c}\tilde{\Pi}^{B}_{bc|wx'},
+% \]
+% \item Alice's box-operators commute with Bob's ghost operators: i.e. for
+% all $a\in\Sigma^{A}_{2},d\in\Sigma^{B}_{2},x,u\in\Sigma_{3}$
+% \[
+% [\Pi^{A}_{a|x},\Pi^{B}_{d|u}]=0
+% \]
+% \item the prior self-test guarantee,
+% \[
+% \frac{1}{9}\sum_{a,x,d,u}\delta_{a_{u},d_{x}}\bra{\psi}\Pi^{A}_{a|x}\Pi^{B}_{d|u}\ket{\psi}\geq1-\epsilon.
+% \]
+% \end{enumerate}
+% The corresponding correlations are given by the following.
+% \begin{enumerate}
+% \item Let $p_{1}=(p(a,b|x,y,c_{A}=1))_{abxy}$ with $p(a,b|x,y,c_{A}=1):=\bra{\psi}\Pi^{A}_{a|x}\Pi^{B}_{b|y}\ket{\psi}$. 
+% \item Let $p_{0}=(p(a,b,c|x,w,c_{A}=0))_{abcx}$ with $p(a,b,c|x,w,c_{A}=0):=\bra{\psi}\Pi^{A}_{a|x}\tilde{\Pi}^{B}_{bc|wx}\ket{\psi}$.
+% \end{enumerate}
+% The set of such correlations $(p_{0},p_{1})$ is denoted by $\cal C^{\text{Bob}}_{\qc}(\mathsf{OT}^{A}_{4},\epsilon)$.
+% \end{defn}
+
+% \branchcolor{darkgray}{Similar to \Cref{prop:Prot-W-Cqs-is-C-qc-Bob,prop:Prot-W-Cqs-is-C-qc-Alice,prop:Prot-P-Cqs-is-in-Cqc-Bob,prop:Prot-Q-Cqs-is-C-qc-Alice,prop:Prot-OT4-Cqs-is-C-qc-Bob,prop:Prot-OT4-Cqs-is-C-qc-Alice},
+% it easily follows by considering each distribution $p_{0}$ and $p_{1}$
+% separately, that the correlations from any tensor product strategy
+% can be obtained using a quantum commuting one.}
+% \begin{prop}
+% \label{prop:Prot-OT4A-Cqs-is-C-qc-Bob} For any tensor product strategy
+% used by Bob in Protocol $\mathsf{OT}^{A}_{4}$, there is a quantum
+% commuting operator strategy which produces the same correlation, i.e.
+% \[
+% \cal C^{\text{Bob}}_{\qs}(\mathsf{OT}^{A}_{4},\epsilon)\subseteq\cal C^{\text{Bob}}_{\qc}(\mathsf{OT}^{A}_{4},\epsilon).
+% \]
+% \end{prop}
+
+% \branchcolor{darkgray}{Bob's algebraic strategy can also be defined analogously.}
+% \begin{defn}[Bob's Commuting Algebraic Strategy \& Correlations $\cal C^{\text{Bob}}_{\alg}(\mathsf{OT}^{A}_{4},\epsilon)$]
+%  \label{def:Bobs-CommAlg-Strat-Prot-OT4A} Consider the following
+% alphabets: $\Sigma_{1}:=\{0\},\Sigma_{3}:=\{0,1,2\}$, and
+% \begin{align*}
+% \Sigma^{A}_{2} & :=\{(a_{0},a_{1},a_{2})\in\{0,1\}^{3}|a_{0}\oplus a_{1}\oplus a_{2}=0\},\\
+% \Sigma^{B}_{2} & :=\{(b_{0},b_{1},b_{2})\in\{0,1\}^{3}|b_{0}\oplus b_{1}\oplus b_{2}=1\}.
+% \end{align*}
+% \emph{Bob's commuting algebraic strategy for Protocol $\mathsf{OT}^{A}_{4}$
+% with an $\epsilon$-prior self-test} is specified by $(\Alg,\phi)$
+% where $\Alg$ is a $C^{*}$-algebra, whose elements are generated
+% by
+% \begin{align*}
+% \mathscr{F} & :=\left\{ \fk s_{a|x}:a\in\Sigma^{A}_{2},x\in\Sigma_{3}\right\} \cup\left\{ \fk f_{b|y}:b\in\Sigma^{B}_{2},y\in\Sigma_{3}\right\} \\
+%  & \quad\quad\cup\left\{ \fk t_{bc|wx}:b\in\Sigma^{B}_{2},c\in\Sigma^{A}_{2},w\in\Sigma_{1},x\in\Sigma_{3}\right\} \cup\left\{ \fk g_{d|u}:d\in\Sigma^{B}_{2},u\in\Sigma_{3}\right\} \cup\{\fk 1\}
+% \end{align*}
+% subject to the relations $R$: for all $w\in\Sigma_{1},x,y,u\in\Sigma_{3},a,c\in\Sigma^{A}_{2},b,d\in\Sigma^{B}_{2}$, 
+% \begin{enumerate}
+% \item $\mathfrak{s}^{*}_{a|x}=\mathfrak{s}_{a|x},\mathfrak{f}^{*}_{b|y}=\mathfrak{f}_{b|y},\fk t^{*}_{bc|wx}=\fk t_{bc|wx},\text{ and }\fk g^{*}_{d|u}=\fk g_{d|u}$\hspace*{\fill}(self-adjointness),
+% \item $\mathfrak{s}_{a|x}\mathfrak{s}_{a'|x}=\delta_{a,a'}\mathfrak{s}_{a|x},\mathfrak{f}_{b|y}\mathfrak{f}_{b'|y}=\delta_{b,b'}\mathfrak{f}_{b|y},\fk t_{bc|wx}\fk t_{b'c'|wx}=\delta_{b,b'}\delta_{c,c'}\fk t_{bc|wx}$,
+% and\hspace*{\fill}(orthogonality),\\
+% $\fk g_{d|u}\fk g_{d'|u}=\delta_{d,d'}\fk g_{d|u}$
+% \item $[\mathfrak{s}_{a|x},\mathfrak{f}_{b|y}]=[\mathfrak{s}_{a|x},\fk t_{bc|wx}]=0,$\hspace*{\fill}(commutation
+% b/w Alice's box-operators and Bob's operators),
+% \item $[\fk s_{a|x},\fk g_{d|u}]=0$\hspace*{\fill}(commutation b/w Alice's
+% box-operators and Bob's ghost operators),
+% \item $\frac{1}{9}\sum_{a,x,d,u}\delta_{a_{u},d_{x}}\phi(\fk s_{a|x}\fk g_{d|u})\geq1-\epsilon.$\hspace*{\fill}(prior
+% self-test guarantee),
+% \item $\sum_{c}\fk t_{bc|wx}=\sum_{c}\fk t_{bc|wx'}$,\hspace*{\fill}(sequential
+% no-signalling within Bob's operators),
+% \item $\sum_{a}\mathfrak{s}_{a|x}=\sum_{b}\mathfrak{f}_{b|y}=\sum_{b,c}\fk t_{bc|wx}=\sum_{d}\fk g_{d|u}=\mathfrak{1}$\hspace*{\fill}(normalisation),
+% \end{enumerate}
+% and $\phi:\Alg\to\mathbb{C}$ is a state. The corresponding correlations
+% are given by the following. 
+% \begin{enumerate}
+% \item Let $p_{1}=(p(a,b|x,y,c_{A}=1))_{abxy}$ with $p(a,b|x,y,c_{A}=1):=\phi(\mathfrak{s}_{a|x}\mathfrak{f}_{b|y})$.
+% \item Let $p_{0}=(p(a,b,c|x,w,c_{A}=0))_{abcxw}$ with $p(a,b,c|x,w,c_{A}=0):=\phi(\mathfrak{s}_{a|x}\fk t_{bc|wx})$.
+% \end{enumerate}
+% The set of such correlations $(p_{0},p_{1})$ is denoted by $\cal C^{\text{Bob}}_{\alg}(\mathsf{OT}^{A}_{4},\epsilon)$.
+% \end{defn}
+
+% \branchcolor{darkgray}{Similar to \Cref{prop:Prot-W-QC-Alg-Bob,prop:Prot-W-QC-Alg-Alice,prop:Prot-P-QC-Alg-Bob,prop:Prot-Q-QC-Alg-Alice,prop:Prot-OT4-QC-Alg-Bob,prop:Prot-OT4-QC-Alg-Alice},
+% we have the following.}
+% \begin{prop}
+% \label{prop:Prot-OT4A-QC-Alg-Bob} For Protocol $\mathsf{OT}^{A}_{4}$
+% we have 
+% \[
+% \cal C^{\text{Bob}}_{\qc}(\mathsf{OT}^{A}_{4},\epsilon)\subseteq\cal C^{\text{Bob}}_{\alg}(\mathsf{OT}^{A}_{4},\epsilon).
+% \]
+% \end{prop}
+
+% \branchcolor{darkgray}{\begin{itemize}
+% \item Note how adding the ghost operators does not change the expression
+% that gives us the correlation.
+% \item What does change is that now Alice’s box operator $\fk s_{a|x}$ constrained
+% by the prior self-testing guarantee which means that the space of
+% strategies a malicious Bob can use is smaller than in \cref{alg:XOR-OT-Prot-4}.
+% \item In other words,
+% \[
+% \cal C^{\text{Bob}}_{\alg}(\mathsf{OT}^{A}_{4},\epsilon)\subseteq\cal C^{\text{Bob}}_{\alg}(\mathsf{OT}_{4})
+% \]
+%  for all $\epsilon\in[0,1]$.
+% \end{itemize}
+% }
+
+% Bob's winning probability for \cref{alg:Protocol-OT4A} is given by,
+
+% \[
+% \omega^{\text{Bob}}_{\text{type}}(\mathsf{OT}^{A}_{4},\epsilon):=\sup_{(p_{0},p_{1})\in\cal C^{\text{Bob}}_{\text{type}}(\mathsf{OT}^{A}_{4},\epsilon)}\omega^{\text{Bob}}(\mathsf{OT}_{4},p_{0},p_{1})
+% \]
+% for $\text{type}\in\{\qs,\qc,\alg\}$.
+
+% A malicious Bob’s winning probability (or simply Bob’s cheating probability)
+% for \cref{alg:Protocol-OT4A}, given that Alice has an $\epsilon$-prior
+% self-test guarantee, is defined as
+% \begin{equation}
+% p^{*}_{B}(\mathsf{OT}^{A}_{4},\epsilon):=\omega^{\text{Bob}}_{\qs}(\mathsf{OT}^{A}_{4},\epsilon).\label{eq:Prot-OT4A-mal-bob-win-prob}
+% \end{equation}
+
+% \branchcolor{darkgray}{One can then define the following NPA hierarchy. }
+
+% Take the $C^{*}$-algebra $\Alg$ generated by 
+% \begin{align}
+% \mathscr{F}^{\text{Bob}}(\mathsf{OT}^{A}_{4},\epsilon) & :=\left\{ \fk s_{a|x}:a\in\Sigma^{A}_{2},x\in\Sigma_{3}\right\} \cup\left\{ \fk f_{b|y}:b\in\Sigma^{B}_{2},y\in\Sigma_{3}\right\} \label{eq:Bobs-Comm-Alg-Generator-NPA-OT4-1}\\
+%  & \quad\quad\cup\left\{ \fk t_{bc|wx}:b\in\Sigma^{B}_{2},c\in\Sigma^{A}_{2},w\in\Sigma_{1},x\in\Sigma_{3}\right\} \cup\left\{ \fk g_{d|u}:d\in\Sigma^{B}_{2},u\in\Sigma_{3}\right\} \cup\{\fk 1\}
+% \end{align}
+%  that satisfies the relations in \Cref{def:Bobs-CommAlg-Strat-Prot-OT4A},
+% and define the NPA hierarchy as done in \Cref{def:The-NPA-Hierarchy}
+% with the following objective function:
+% \begin{equation}
+% \omega^{(\ell)}_{\text{Bob's NPA}}(\mathsf{OT}^{A}_{4},\epsilon):=\max_{\Gamma^{(\ell)}}\omega^{(\ell)}_{\text{Bob's NPA}}(\mathsf{OT}_{4},\Gamma^{(\ell)}).\label{eq:Bobs-NPA-Prot-OT4A}
+% \end{equation}
+%  Note that here while maximising over the possible moment matrices,
+% the prior self-test constraint becomes especially important, i.e.
+% \[
+% \frac{1}{9}\sum_{a,x,d,u}\delta_{a_{y},b_{x}}\Gamma^{(\ell)}_{\fk 1,\fk s_{a|x}\fk g_{d|u}}\geq1-\epsilon.
+% \]
+
+% \branchcolor{darkgray}{The following proposition follows directly from \Cref{prop:Bobs-NPA-for-Prot-OT4}. }
+% \begin{prop}[Bob's NPA hierarchy for Protocol $\mathsf{OT}^{A}_{4}$]
+% \label{prop:Bobs-NPA-for-Prot-OT4A} For any level $\ell$, it holds
+% that 
+% \begin{equation}
+% \omega^{\text{Bob}}_{\alg}(\mathsf{OT}^{A}_{4},\epsilon)\leq\omega^{(\ell)}_{\text{Bob's NPA}}(\mathsf{OT}^{A}_{4},\epsilon).\label{eq:Prot-W-Bobs-Alg-leq-NPA-1-2}
+% \end{equation}
+% \end{prop}
+
+% \branchcolor{darkgray}{Putting \Cref{prop:Prot-OT4A-Cqs-is-C-qc-Bob,prop:Prot-OT4A-QC-Alg-Bob,prop:Bobs-NPA-for-Prot-OT4A},
+% and \Cref{eq:Prot-OT4A-mal-bob-win-prob} together we have the following.}
+% \begin{thm}
+% \label{thm:main-thm-prot-OT4A-mal-Bob}For Protocol $\mathsf{OT}^{A}_{4}$,
+% Bob's winning probability is bounded as follows:
+% \[
+% p^{*}_{B}(\mathsf{OT}^{A}_{4},\epsilon)=\omega^{\text{Bob}}_{\qs}(\mathsf{OT}^{A}_{4},\epsilon)\leq\omega^{\text{Bob}}_{\qc}(\mathsf{OT}^{A}_{4},\epsilon)\leq\omega^{\text{Bob}}_{\alg}(\mathsf{OT}^{A}_{4},\epsilon)\leq\omega^{(\ell)}_{\text{Bob's NPA}}(\mathsf{OT}^{A}_{4},\epsilon)
+% \]
+% for all levels $\ell$.
+% \end{thm}
+
+% The analysis for honest Bob in \cref{alg:Protocol-OT4A} is the same
+% as that of \cref{alg:XOR-OT-Prot-4} as done in \Cref{subsec:Prot-OT4-Honest-Bob}.
+
+% Now we describe how one can use the prior self-testing phase to give
+% Bob a guarantee on the box in his possession.
+
+% \branchcolor{darkgray}{This protocol is similar to \cref{alg:Protocol-OT4A}, except that
+% now Bob performs the prior self-test in the beginning.}
+
+% \renewcommand{\thealgorithm}{$\mathsf{OT}_4^B$}
+% \begin{algorithm}[H]
+% \caption{\label{alg:Protocol-OT4B} DI-XOR-OT with Prior Self-Testing by Bob}
+
+% Alice and Bob start with $n$ devices designed to play the magic square
+% game, where the $i$-th device is denoted by the tuple of boxes $(\B{}^{(i)}_{1},\B{}^{(i)}_{2})$
+% for $i\in[n]$. At the beginning, Alice holds $\B{}^{(i)}_{1}$ for
+% all $i\in[n]$, and Bob holds the rest.
+% \begin{enumerate}
+% \item Bob uniformly samples an index $j\leftarrow[n]$, and sends it to
+% Alice.
+% \item Alice sends boxes $\B{}^{(i)}_{1}$ to Bob, for all $i\in[n]\backslash\{j\}$.
+% \item Bob performs the magic square game test on all devices $(\B{}^{(i)}_{1},\B{}^{(i)}_{2})$
+% for all $i\in[n]\backslash\{j\}$. If any of these fail the magic
+% square game's predicate, then he aborts.
+% \item If he did not abort, Bob announces to Alice that the tests passed,
+% and they use device $j$ and run \cref{alg:XOR-OT-Prot-4}.
+% \end{enumerate}
+% \end{algorithm}
+
+% \branchcolor{darkgray}{The analysis follows directly from \cref{subsec:Prot-OT4-Honest-Bob}
+% and the idea of \emph{ghost operators} used in \Cref{subsec:Analysis-for-Protocols-P-and-Q}.
+% \begin{itemize}
+% \item The adversary has control over Bob's box $\B{}_{2}$ (over $\cal H_{B}$),
+% register $A$ over $\cal H_{A}$, and has prepared a pure state $\ket{\psi}$
+% over these Hilbert spaces.
+% \item Recall the alphabets: $\Sigma_{1}:=\{0\},\Sigma_{3}:=\{0,1,2\}$,
+% and
+% \begin{align*}
+% \Sigma^{A}_{2} & :=\{(a_{0},a_{1},a_{2})\in\{0,1\}^{3}|a_{0}\oplus a_{1}\oplus a_{2}=0\},\\
+% \Sigma^{B}_{2} & :=\{(b_{0},b_{1},b_{2})\in\{0,1\}^{3}|b_{0}\oplus b_{1}\oplus b_{2}=1\}.
+% \end{align*}
+% \item The projective measurements involved are $\Pi^{B}_{b|y},\Pi^{A}_{a|x}$,
+% and $\tilde{\Pi}^{A}_{c|z},$ as in \Cref{subsec:Prot-OT4-Honest-Bob}.
+% \item Now, the prior self-testing guarantee from \Cref{prop:Prior-Self-Test-Guarantee}
+% asserts that the states in the tested device will satisfy the magic
+% square game's predicate with probability $1-\epsilon$.
+% \item More concretely, this guarantee \textcolor{gray}{\emph{asserts }}\textcolor{gray}{the
+% existence of measurement operators, called }\emph{ghost operators}\textcolor{gray}{,
+% $\Pi^{A}_{d|u}$ on $\cal H_{A}$ such that 
+% \[
+% \frac{1}{9}\sum_{b,y,d,u}\delta_{b_{u},d_{y}}\bra{\psi}\Pi^{B}_{b|y}\Pi^{A}_{d|u}\ket{\psi}\geq1-\epsilon.
+% \]
+% }
+% \item This gives us the following definition for Alice's tensor product
+% strategy. 
+% \end{itemize}
+% }
+% \begin{defn}[Alice's Tensor Product Strategy \& Correlations $\cal C^{\text{Alice}}_{\qs}(\mathsf{OT}^{B}_{4},\epsilon)$]
+%  \label{def:Alice-TP-Strat-Prot-OT-4B} Consider the following alphabets:
+% $\Sigma_{1}:=\{0\},\Sigma_{3}:=\{0,1,2\}$, and
+% \begin{align*}
+% \Sigma^{A}_{2} & :=\{(a_{0},a_{1},a_{2})\in\{0,1\}^{3}|a_{0}\oplus a_{1}\oplus a_{2}=0\},\\
+% \Sigma^{B}_{2} & :=\{(b_{0},b_{1},b_{2})\in\{0,1\}^{3}|b_{0}\oplus b_{1}\oplus b_{2}=1\}.
+% \end{align*}
+% \emph{Alice's tensor product strategy for Protocol $\mathsf{OT}_{4}$}
+% \emph{with an $\epsilon$-prior self-test} is specified by 
+% \begin{enumerate}
+% \item Hilbert spaces $\cal H_{A},\cal H_{B}$,
+% \item a pure state $\ket{\psi}\in\cal H_{A}\otimes\cal H_{B}$,
+% \item projective measurements:
+% \begin{enumerate}
+% \item $\{\Pi^{B}_{b|y}:b\in\Sigma^{B}_{2}\}_{y\in\Sigma_{3}}$ on $\cal H_{B}$,\hfill{}(Bob's
+% box-operators for $\Box_{2}$)
+% \item $\{\Pi^{A}_{a|x}:a\in\Sigma^{A}_{2}\}_{x\in\Sigma_{3}}$ on $\cal H_{A}$,\hfill{}(Alice's
+% operators, $c_{B}=1$)
+% \item $\{\tilde{\Pi}^{A}_{c|z}:c\in\Sigma_{3}\}_{z\in\Sigma^{B}_{2}}$ on
+% $\cal H_{A}$,\hfill{}(Alice's operators, $c_{B}=0$)
+% \item $\{\Pi^{A}_{d|u}:d\in\Sigma^{A}_{2}\}_{u\in\Sigma_{3}}$ on $\cal H_{A}$,\hfill{}(Alice's
+% ghost operators for box 1)
+% \end{enumerate}
+% \end{enumerate}
+% subject to the constraint:
+% \begin{enumerate}
+% \item the prior self-test guarantee,
+% \[
+% \frac{1}{9}\sum_{b,y,d,u}\delta_{b_{u},d_{y}}\bra{\psi}\Pi^{B}_{b|y}\Pi^{A}_{d|u}\ket{\psi}\geq1-\epsilon.
+% \]
+% \end{enumerate}
+% The corresponding correlations are given by the following. 
+% \begin{enumerate}
+% \item Let $p_{1}=(p(b,a|y,x,c_{B}=1))_{bayx}$ with $p(b,a|y,x,c_{B}=1):=\bra{\psi}\Pi^{B}_{b|y}\Pi^{A}_{a|x}\ket{\psi}$.
+% \item Let $p_{0}=(p(b,c|y,z,c_{B}=0))_{bcyz}$ with $p(b,c|y,z,c_{B}=0):=\bra{\psi}\Pi^{B}_{b|y}\tilde{\Pi}^{A}_{c|z}\ket{\psi}$.
+% \end{enumerate}
+% The set of such correlations $(p_{0},p_{1})$ is denoted by $\cal C^{\text{Alice}}_{\qs}(\mathsf{OT}^{B}_{4},\epsilon)$.
+% \end{defn}
+
+% \branchcolor{darkgray}{One can then define a quantum commuting operator strategy for malicious
+% Bob in \cref{alg:Protocol-OT4B}.}
+% \begin{defn}[Alice's Quantum Commuting Operator Strategy \& Correlations $\cal C^{\text{Alice}}_{\qc}(\mathsf{OT}^{B}_{4},\epsilon)$]
+%  \label{def:Alice-Comm-Strat-Prot-OT-4B} Consider the following
+% alphabets: $\Sigma_{1}:=\{0\},\Sigma_{3}:=\{0,1,2\}$, and
+% \begin{align*}
+% \Sigma^{A}_{2} & :=\{(a_{0},a_{1},a_{2})\in\{0,1\}^{3}|a_{0}\oplus a_{1}\oplus a_{2}=0\},\\
+% \Sigma^{B}_{2} & :=\{(b_{0},b_{1},b_{2})\in\{0,1\}^{3}|b_{0}\oplus b_{1}\oplus b_{2}=1\}.
+% \end{align*}
+% \emph{Alice's quantum commuting operator strategy for Protocol $\mathsf{OT}_{4}$
+% with an $\epsilon$-prior self-test} is specified by 
+% \begin{enumerate}
+% \item a Hilbert space $\cal H$,
+% \item a pure state $\ket{\psi}\in\cal H$, and
+% \item projective measurements:
+% \begin{enumerate}
+% \item $\{\Pi^{B}_{b|y}:b\in\Sigma^{B}_{2}\}_{y\in\Sigma_{3}}$ on $\cal H$,\hfill{}(Bob's
+% box-operators for $\Box_{2}$)
+% \item $\{\Pi^{A}_{a|x}:a\in\Sigma^{A}_{2}\}_{x\in\Sigma_{3}}$ on $\cal H$,\hfill{}(Alice's
+% operators, $c_{B}=1$)
+% \item $\{\tilde{\Pi}^{A}_{c|z}:c\in\Sigma_{3}\}_{z\in\Sigma^{B}_{2}}$ on
+% $\cal H$,\hfill{}(Alice's operators, $c_{B}=0$)
+% \item $\{\Pi^{A}_{d|u}:d\in\Sigma^{A}_{2}\}_{u\in\Sigma_{3}}$ on $\cal H$,\hfill{}(Alice's
+% ghost operators for box 1)
+% \end{enumerate}
+% \end{enumerate}
+% which are subject to the constraint:
+% \begin{enumerate}
+% \item Alice's and Bob's measurements commute: i.e., for all $x,y,c\in\Sigma_{3},a\in\Sigma^{A}_{2},b,z\in\Sigma^{B}_{2}$
+% \[
+% [\Pi^{B}_{b|y},\Pi^{A}_{a|x}]=[\Pi^{B}_{b|y},\tilde{\Pi}^{A}_{c|z}]=0,
+% \]
+% \item Alice's ghost operators commute with Bob's box-operators: i.e., for
+% all $d\in\Sigma^{A}_{2},b\in\Sigma^{B}_{2},y,u\in\Sigma_{3}$,
+% \[
+% [\Pi^{B}_{b|y},\Pi^{A}_{d|u}]=0,
+% \]
+% \item the prior self-test guarantee,
+% \[
+% \frac{1}{9}\sum_{b,y,d,u}\delta_{b_{u},d_{y}}\bra{\psi}\Pi^{B}_{b|y}\Pi^{A}_{d|u}\ket{\psi}\geq1-\epsilon.
+% \]
+% \end{enumerate}
+% The corresponding correlations are given by the following. 
+% \begin{enumerate}
+% \item Let $p_{1}=(p(b,a|y,x,c_{B}=1))_{bayx}$ with $p(b,a|y,x,c_{B}=1):=\bra{\psi}\Pi^{B}_{b|y}\Pi^{A}_{a|x}\ket{\psi}$.
+% \item Let $p_{0}=(p(b,c|y,z,c_{B}=0))_{bcyz}$ with $p(b,c|y,z,c_{B}=0):=\bra{\psi}\Pi^{B}_{b|y}\tilde{\Pi}^{A}_{c|z}\ket{\psi}$.
+% \end{enumerate}
+% The set of such correlations $(p_{0},p_{1})$ is denoted by $\cal C^{\text{Alice}}_{\qc}(\mathsf{OT}^{B}_{4},\epsilon)$.
+% \end{defn}
+
+% \branchcolor{darkgray}{Similar to \Cref{prop:Prot-W-Cqs-is-C-qc-Bob,prop:Prot-W-Cqs-is-C-qc-Alice,prop:Prot-P-Cqs-is-in-Cqc-Bob,prop:Prot-Q-Cqs-is-C-qc-Alice,prop:Prot-OT4-Cqs-is-C-qc-Bob,prop:Prot-OT4-Cqs-is-C-qc-Alice,prop:Prot-OT4A-Cqs-is-C-qc-Bob},
+% it easily follows by considering each distribution $p_{0}$ and $p_{1}$
+% separately, that the correlations from any tensor product strategy
+% can be obtained using a quantum commuting one.}
+% \begin{prop}
+% \label{prop:Prot-OT4B-Cqs-is-C-qc-Alice} For any tensor product strategy
+% used by Alice in Protocol $\mathsf{OT}^{B}_{4}$, there is a quantum
+% commuting operator strategy which produces the same correlation, i.e.
+% \[
+% \cal C^{\text{Alice}}_{\qs}(\mathsf{OT}^{B}_{4},\epsilon)\subseteq\cal C^{\text{Alice}}_{\qc}(\mathsf{OT}^{B}_{4},\epsilon).
+% \]
+% \end{prop}
+
+% \branchcolor{darkgray}{Alice's algebraic strategy can also be defined analogously.}
+% \begin{defn}[Alice's Commuting Algebraic Strategy \& Correlations $\cal C^{\text{Alice}}_{\alg}(\mathsf{OT}^{B}_{4},\epsilon)$]
+%  \label{def:Alice-CommAlg-Strat-Prot-OT4B} Consider the following
+% alphabets: $\Sigma_{1}:=\{0\},\Sigma_{3}:=\{0,1,2\}$, and
+% \begin{align*}
+% \Sigma^{A}_{2} & :=\{(a_{0},a_{1},a_{2})\in\{0,1\}^{3}|a_{0}\oplus a_{1}\oplus a_{2}=0\},\\
+% \Sigma^{B}_{2} & :=\{(b_{0},b_{1},b_{2})\in\{0,1\}^{3}|b_{0}\oplus b_{1}\oplus b_{2}=1\}.
+% \end{align*}
+% \emph{Alice's commuting algebraic strategy for Protocol $\mathsf{OT}_{4}$}
+% \emph{with an $\epsilon$-prior self-test} is specified by $(\Alg,\phi)$
+% where $\Alg$ is a $C^{*}$-algebra, whose elements are generated
+% by 
+% \[
+% \mathscr{F}:=\left\{ \fk f_{b|y}:b\in\Sigma^{B}_{2},y\in\Sigma_{3}\right\} \cup\left\{ \fk s_{a|x}:a\in\Sigma^{A}_{2},x\in\Sigma_{3}\right\} \cup\left\{ \fk t_{c|z}:c\in\Sigma_{3},z\in\Sigma^{B}_{2}\right\} \cup\left\{ \fk g_{d|u}:d\in\Sigma^{A}_{2},u\in\Sigma_{3}\right\} \cup\{\fk 1\}
+% \]
+% subject to the relations $R$: for all $x,y,c,u\in\Sigma_{3},a,d\in\Sigma^{A}_{2},b,z\in\Sigma^{B}_{2}$, 
+% \begin{enumerate}
+% \item $\mathfrak{f}^{*}_{b|y}=\mathfrak{f}_{b|y},\mathfrak{s}^{*}_{a|x}=\mathfrak{s}_{a|x},\fk t^{*}_{c|z}=\fk t_{c|z},\fk g^{*}_{d|u}=\fk g_{d|u}$\hspace*{\fill}(self-adjointness),
+% \item $\mathfrak{f}_{b|y}\mathfrak{f}_{b'|y}=\delta_{b,b'}\mathfrak{f}_{b|y},\mathfrak{s}_{a|x}\mathfrak{s}_{a'|x}=\delta_{a,a'}\mathfrak{s}_{a|x},\fk t_{c|z}\fk t_{c'|z}=\delta_{c,c'}\fk t_{c|z}$
+% and,\hspace*{\fill}(orthogonality),\\
+% $\fk g_{d|u}\fk g_{d'|u}=\delta_{d,d'}\fk g_{d|u}$
+% \item $[\mathfrak{f}_{b|y},\mathfrak{s}_{a|x}]=[\mathfrak{f}_{b|y},\fk t_{c|z}]=0$\hspace*{\fill}(commutation
+% b/w Bob's box-operators and Alice's operators),
+% \item $[\fk f_{b|y},\fk g_{d|u}]=0$\hspace*{\fill}(commutation b/w Bob's
+% box-operators and Alice's ghost operators),
+% \item $\frac{1}{9}\sum_{b,y,d,u}\delta_{b_{u},d_{y}}\phi(\fk f_{b|y}\fk g_{d|u})\geq1-\epsilon.$\hspace*{\fill}(prior
+% self-test guarantee),
+% \item $\sum_{b}\mathfrak{f}_{b|y}=\sum_{a}\mathfrak{s}_{a|x}=\sum_{c}\fk t_{c|z}=\mathfrak{1}$\hspace*{\fill}(normalisation),
+% \end{enumerate}
+% and $\phi:\Alg\to\mathbb{C}$ is a state. The corresponding correlations
+% are given by the following. 
+% \begin{enumerate}
+% \item Let $p_{1}=(p(b,a|y,x,c_{B}=1))_{bayx}$ with $p(b,a|y,x,c_{B}=1):=\phi(\fk f_{b|y}\fk s_{a|x})$.
+% \item Let $p_{0}=(p(b,c|y,z,c_{B}=0))_{bcyz}$ with $p(b,c|y,z,c_{B}=0):=\phi(\fk f_{b|y}\fk t_{c|z})$.
+% \end{enumerate}
+% The set of such correlations $(p_{0},p_{1})$ is denoted by $\cal C^{\text{Alice}}_{\alg}(\mathsf{OT}^{B}_{4},\epsilon)$.
+% \end{defn}
+
+% \branchcolor{darkgray}{Similar to \Cref{prop:Prot-W-QC-Alg-Bob,prop:Prot-W-QC-Alg-Alice,prop:Prot-P-QC-Alg-Bob,prop:Prot-Q-QC-Alg-Alice,prop:Prot-OT4-QC-Alg-Bob,prop:Prot-OT4-QC-Alg-Alice,prop:Prot-OT4A-QC-Alg-Bob},
+% we have the following.}
+% \begin{prop}
+% \label{prop:Prot-OT4B-QC-Alg-Alice} For Protocol $\mathsf{OT}^{B}_{4}$
+% we have 
+% \[
+% \cal C^{\text{Alice}}_{\qc}(\mathsf{OT}^{B}_{4},\epsilon)\subseteq\cal C^{\text{Alice}}_{\alg}(\mathsf{OT}^{B}_{4},\epsilon).
+% \]
+% \end{prop}
+
+% Alice's winning probability for \cref{alg:Protocol-OT4B} is given
+% by,
+
+% \[
+% \omega^{\text{Alice}}_{\text{type}}(\mathsf{OT}^{B}_{4},\epsilon):=\sup_{(p_{0},p_{1})\in\cal C^{\text{Alice}}_{\text{type}}(\mathsf{OT}^{B}_{4},\epsilon)}\omega^{\text{Alice}}(\mathsf{OT}_{4},p_{0},p_{1})
+% \]
+% for $\text{type}\in\{\qs,\qc,\alg\}$.
+
+% A malicious Alice’s winning probability (or simply Alice’s cheating
+% probability) for \cref{alg:Protocol-OT4B}, given that Bob has an
+% $\epsilon$-prior self-test guarantee, is defined as
+% \begin{equation}
+% p^{*}_{A}(\mathsf{OT}^{B}_{4},\epsilon):=\omega^{\text{Alice}}_{\qs}(\mathsf{OT}^{B}_{4},\epsilon).\label{eq:Prot-OT4B-mal-alice-win-prob}
+% \end{equation}
+
+% \branchcolor{darkgray}{One can then define the following NPA hierarchy.}
+
+% Take the $C^{*}$-algebra $\Alg$ generated by 
+% \begin{align}
+% \mathscr{F}^{\text{Alice}}(\mathsf{OT}^{B}_{4},\epsilon) & :=\left\{ \fk f_{b|y}:b\in\Sigma^{B}_{2},y\in\Sigma_{3}\right\} \cup\left\{ \fk s_{a|x}:a\in\Sigma^{A}_{2},x\in\Sigma_{3}\right\} \label{eq:Alice-Comm-Alg-Generator-NPA-OT4B}\\
+%  & \quad\quad\cup\left\{ \fk t_{c|z}:c\in\Sigma_{3},z\in\Sigma^{B}_{2}\right\} \cup\left\{ \fk g_{d|u}:d\in\Sigma^{A}_{2},u\in\Sigma_{3}\right\} \cup\{\fk 1\}
+% \end{align}
+%  that satisfies the relations in \Cref{def:Alice-CommAlg-Strat-Prot-OT4B},
+% and define the NPA hierarchy as done in \Cref{def:The-NPA-Hierarchy}
+% with the following objective function:
+% \begin{equation}
+% \omega^{(\ell)}_{\text{Alice's NPA}}(\mathsf{OT}^{B}_{4},\epsilon):=\max_{\Gamma^{(\ell)}}\omega^{(\ell)}_{\text{Alice's NPA}}(\mathsf{OT}_{4},\Gamma^{(\ell)}).\label{eq:Alices-NPA-Prot-OT4B}
+% \end{equation}
+%  Note that here while maximising over the possible moment matrices,
+% the prior self-test constraint becomes especially important, i.e.
+% \[
+% \frac{1}{9}\sum_{b,y,d,u}\delta_{b_{u},d_{y}}\Gamma^{(\ell)}_{\fk 1,\fk f_{b|y}\fk g_{d|u}}\geq1-\epsilon.
+% \]
+
+% \branchcolor{darkgray}{The following proposition follows directly from \Cref{prop:Alices-NPA-for-Prot-OT4}.}
+% \begin{prop}[Alice's NPA hierarchy for Protocol $\mathsf{OT}^{B}_{4}$]
+% \label{prop:Alices-NPA-for-Prot-OT4B} For any level $\ell$, it
+% holds that 
+% \begin{equation}
+% \omega^{\text{Alice}}_{\alg}(\mathsf{OT}^{B}_{4},\epsilon)\leq\omega^{(\ell)}_{\text{Alice's NPA}}(\mathsf{OT}^{B}_{4},\epsilon).\label{eq:Prot-OT4B-Alices-Alg-leq-NPA}
+% \end{equation}
+% \end{prop}
+
+% \branchcolor{darkgray}{Putting \Cref{prop:Prot-OT4B-Cqs-is-C-qc-Alice,prop:Prot-OT4B-QC-Alg-Alice,prop:Alices-NPA-for-Prot-OT4B},
+% and \Cref{eq:Prot-OT4B-mal-alice-win-prob} together we have the following.}
+% \begin{thm}
+% \label{thm:main-thm-prot-OT4A-mal-Bob-1}For Protocol $\mathsf{OT}^{A}_{4}$,
+% Bob's winning probability is bounded as follows:
+% \[
+% p^{*}_{B}(\mathsf{OT}^{A}_{4},\epsilon)=\omega^{\text{Bob}}_{\qs}(\mathsf{OT}^{A}_{4},\epsilon)\leq\omega^{\text{Bob}}_{\qc}(\mathsf{OT}^{A}_{4},\epsilon)\leq\omega^{\text{Bob}}_{\alg}(\mathsf{OT}^{A}_{4},\epsilon)\leq\omega^{(\ell)}_{\text{Bob's NPA}}(\mathsf{OT}^{A}_{4},\epsilon)
+% \]
+% for all levels $\ell$.
+% \end{thm}
+
+% The analysis for honest Alice for \cref{alg:Protocol-OT4B} is the
+% same as in \Cref{subsec:Prot-OT4-Honest-Alice}.
+
+% \subsubsection{Numerical Bounds}
+
+% In this section we give the numerical upper bounds computed by solving
+% the respective SDPs for the winning probabilities of malicious parties
+% in Protocols $\mathsf{OT}_{4},\mathsf{OT}^{A}_{4},$ and $\mathsf{OT}^{B}_{4}$.
+% \begin{enumerate}
+% \item \emph{Malicious Bob (resp. malicious Alice) for \cref{alg:XOR-OT-Prot-4}
+% using \Cref{eq:Bobs-NPA-Prot-OT4} (resp. \Cref{eq:Alices-NPA-Prot-OT4}).}
+% Here, the NPA hierarchy (at the 2nd level) matches the numerical values
+% given in \cite{Kundu2022deviceindependent}, giving $p^{*}_{A}(\mathsf{OT}_{4})\approx0.96089$
+% and $p^{*}_{B}(\mathsf{OT}_{4})\approx0.98253$, for when $q_{A}=q_{B}=0.6$.
+% \item \emph{Malicious Bob for \cref{alg:Protocol-OT4A} using \Cref{eq:Bobs-NPA-Prot-OT4A}.
+% }Here, the NPA hierarchy (at the 2nd level) gives $p^{*}_{B}(\mathsf{OT}^{A}_{4},\epsilon=0)\approx0.97503$
+% for when $q_{A}=0.6$.
+% \item \emph{Malicious Alice for \Cref{alg:Protocol-OT4B} using \Cref{eq:Alices-NPA-Prot-OT4B}.
+% }Here, the NPA hierarchy (at the 2nd level) gives $p^{*}_{A}(\mathsf{OT}^{B}_{4},\epsilon=0)\approx0.93700$
+% for when $q_{B}=0.6$. \emph{Additionally, }since we consider the
+% $\epsilon=0$ case, one can fully neglect Bob's ``test'' in c\Cref{alg:Protocol-OT4B}
+% by taking $q_{B}=0$, and run the NPA hierarchy at the 2nd level.
+% As one might expect, this gives $p^{*}_{A}(\mathsf{OT}^{B}_{4},\epsilon=0)\approx0.83600$
+% which is approximately equal to Alice's cheating probability for \cref{alg:XOR-OT-Prot-3}
+% in the device-dependent setting, where an honest Bob trusts his state
+% and measurements.
+% \end{enumerate}
+% This is summarised in the following table (see \Cref{tab:Protocols_OT}).
+
+% \begin{table}[H]
+% \begin{centering}
+% \begin{tabular}{|c|c|c|c|c|}
+% \hline 
+% Adversarial Setting & Protocol & \begin{cellvarwidth}[t]
+% \centering
+% Prev. Work \cite{Kundu2022deviceindependent}\\
+% Upper Bounds on $(p^{*}_{A},p^{*}_{B})$ 
+% \end{cellvarwidth} & \begin{cellvarwidth}[t]
+% \centering
+% NPA Value\\
+% Malicious Alice
+% \end{cellvarwidth} & \begin{cellvarwidth}[t]
+% \centering
+% NPA Value\\
+% Malicious Bob
+% \end{cellvarwidth}\tabularnewline
+% \hline 
+% \hline 
+% Device-Dependent & $\mathsf{OT}_{3}$ & $(0.83333,\quad0.93628)$ & --- & ---\tabularnewline
+% \hline 
+% Device-Independent & $\mathsf{OT}_{3}$ & $(1,\quad1)$ & --- & ---\tabularnewline
+% \cline{2-5}
+%  & $\mathsf{OT}_{4}(q_{A}=0.6,q_{B}=0.6)$ & $(0.96440,\quad0.99204)$ & 0.96089 & 0.98253\tabularnewline
+% \cline{2-5}
+%  & $\mathsf{OT}^{A}_{4}(q_{A}=0.6,q_{B}=0.6,\epsilon=0)$ & N.A. & 0.96089  & 0.97503\tabularnewline
+% \cline{2-5}
+%  & $\mathsf{OT}^{B}_{4}(q_{A}=0.6,q_{B}=0.6,\epsilon=0)$ & N.A. & 0.93700 & 0.98253\tabularnewline
+% \cline{2-5}
+%  & $\mathsf{OT}^{B}_{4}(q_{A}=0.6,q_{B}=0,\epsilon=0)$ & N.A. & \textbf{0.83600} & \textbf{0.98271}\tabularnewline
+% \hline 
+% \end{tabular}
+% \par\end{centering}
+% \caption{\label{tab:Protocols_OT} Numeric upper bounds on the cheating probabilities
+% of malicious parties in Protocols $\mathsf{OT}_{4},\mathsf{OT}^{A}_{4},$
+% and $\mathsf{OT}^{B}_{4}$. The NPA values were computed at the 2nd
+% level with a precision of 1e-4.}
+% \end{table}
+
+% \branchcolor{darkgray}{Say in the case of honest Bob, if he has the prior self-test, why
+% would he consider keeping $q_{B}>0$? This would make sense in the
+% case in which Bob does not have a ``full'' guarantee on his device,
+% i.e. when $\epsilon>0$ in his prior self-test. We leave it for future
+% work to see how Alice's cheating probability changes depending on
+% different values of $\epsilon$ for when Bob has the $\epsilon$-prior
+% self-test guarantee vs the value of $q_{B}$ in \cref{alg:Protocol-OT4B}.}
+
+% The numerics confirm that one can apply the prior self-test for either
+% Alice and Bob, and obtain better protocols for DI-XOR-OT.

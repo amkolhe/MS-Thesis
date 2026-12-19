@@ -1,0 +1,105 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{backgrounds,calc}
+
+%---------------- Colour palette (same as the protocol figures) ----------------
+\definecolor{stdc}{HTML}{6A3FA0}     % purple    -- standard composition
+\definecolor{apc}{HTML}{C62828}      % red       -- abort-phobic composition (in parentheses)
+\definecolor{inkgray}{HTML}{3C4655}  % dark grey -- tree
+\definecolor{panel}{HTML}{F3F5F7}    % light grey background panel
+
+%---------------- Font sizes (absolute, in pt) ----------------
+% Drawn at final size for a half-width subfigure (about 7.4 cm wide): insert it unscaled.
+\newcommand{\ctfont}{\fontsize{8}{9.5}\selectfont}     % probabilities, legend
+\newcommand{\ctsmall}{\fontsize{6.5}{7.5}\selectfont}  % "Alice wins" / "Bob wins"
+
+\tikzset{
+  state/.style={circle, draw=inkgray, line width=0.8pt, fill=white,
+                minimum size=0.85cm, inner sep=0pt, font=\fontsize{10}{12}\selectfont},
+  edge/.style={draw=inkgray, line width=0.7pt},
+  who/.style={font=\ctsmall, text=gray, align=center},   % "Alice wins" / "Bob wins"
+  std/.style={text=stdc},                                % standard composition
+  ap/.style={text=apc},                                  % abort-phobic composition
+  aedge/.style={draw=apc, line width=0.7pt},             % abort branch (abort-phobic only)
+}
+% Two-line "X wins" label
+\newcommand{\wins}[1]{#1\\[-2pt]wins}
+
+\begin{document}
+\begin{tikzpicture}[font=\ctfont]
+
+  %================ Nodes ================
+  \node[state] (QA) at (0,0)       {$\mathcal{Q}_A$};
+  \node[state] (PA) at (-2.2,-2.6) {$\mathcal{P}_A$};
+  \node[state] (PB) at (2.2,-2.6)  {$\mathcal{P}_B$};
+
+  % leaves
+  \coordinate (L1) at (-3.4,-5.3);
+  \coordinate (L2) at (-1.0,-5.3);
+  \coordinate (L3) at (1.0,-5.3);
+  \coordinate (L4) at (3.4,-5.3);
+  \node[who, below] at (L1) {\wins{Alice}};
+  \node[who, below] at (L2) {\wins{Bob}};
+  \node[who, below] at (L3) {\wins{Alice}};
+  \node[who, below] at (L4) {\wins{Bob}};
+
+  %================ Abort branches (abort-phobic only, in red) ================
+  \draw[aedge] (QA.east) -- ++(1.2,0) coordinate (AX);
+  \node[ap, above] at ($(QA.east)+(0.6,0.02)$) {$(\nu_\perp)$};
+  \node[ap, anchor=west] at (AX) {$(\perp)$};
+  \draw[aedge] (PA.east) -- ++(0.6,0) coordinate (APA);
+  \node[ap, anchor=west] at (APA) {$(\perp)$};
+  \draw[aedge] (PB.east) -- ++(0.6,0) coordinate (APB);
+  \node[ap, anchor=west] at (APB) {$(\perp)$};
+
+  %================ Q_A -> P_A (Alice wins) ================
+  \draw[edge] (QA) -- (PA);
+  \node[who, anchor=east] at (-0.6,-0.42) {\wins{Alice}};
+  \node[std, anchor=east] at (-1.02,-1.1) {$\alpha'$};                % just left of the wire
+  \node[ap, anchor=east]  at (-1.5,-1.63) {$(\nu_A)$};                % just left of the wire
+
+  %================ Q_A -> P_B (Bob wins) ================
+  \draw[edge] (QA) -- (PB);
+  \node[who, anchor=west] at (0.6,-0.42) {\wins{Bob}};
+  \node[std, anchor=west] at (1.02,-1.1) {$1 - \alpha'$};             % just right of the wire
+  \node[ap, anchor=west]  at (1.5,-1.63) {$(\nu_B)$};                 % just right of the wire
+
+  %================ P_A -> leaves ================
+  \draw[edge] (PA) -- (L1);
+  \draw[edge] (PA) -- (L2);
+  \node[who, anchor=east] at (-2.55,-3.15) {\wins{Alice}};
+  \node[who, anchor=west] at (-1.85,-3.15) {\wins{Bob}};
+  \node[std, anchor=east] at (-2.88,-3.8)  {$\alpha$};                % left of the left wire
+  \node[ap,  anchor=east] at (-3.15,-4.45) {$(\alpha)$};
+  \node[std, anchor=west] at (-1.52,-3.8)  {$1-\alpha$};              % right of the right wire
+  \node[ap,  anchor=west] at (-1.23,-4.45) {$(1-\alpha)$};
+
+  %================ P_B -> leaves ================
+  \draw[edge] (PB) -- (L3);
+  \draw[edge] (PB) -- (L4);
+  \node[who, anchor=east] at (1.85,-3.15) {\wins{Alice}};
+  \node[who, anchor=west] at (2.55,-3.15) {\wins{Bob}};
+  \node[std, anchor=east] at (1.52,-3.8)  {$\beta$};                  % left of the left wire
+  \node[ap,  anchor=east] at (1.23,-4.45) {$(\beta)$};
+  \node[std, anchor=west] at (2.88,-3.8)  {$1-\beta$};                % right of the right wire
+  \node[ap,  anchor=west] at (3.15,-4.45) {$(1-\beta)$};
+
+  %================ Legend (left) and definitions (right) ================
+  \begin{scope}[shift={(-3.6,-6.2)}, font=\ctsmall]
+    % legend
+    \fill[stdc] (0,-0.08) rectangle (0.18,0.08);
+    \node[anchor=west, text=stdc] at (0.24,0) {Standard composition};
+    \fill[apc] (0,-0.44) rectangle (0.18,-0.28);
+    \node[anchor=west, text=apc] at (0.24,-0.36) {( \,) Abort-phobic composition};
+    % definitions
+    \node[anchor=west, text=inkgray] at (4.4,0)     {$\alpha := p^*_A(\mathcal{P}_A)$,\quad $\alpha' := p^*_A(\mathcal{Q}_A)$};
+    \node[anchor=west, text=inkgray] at (4.4,-0.36) {$\beta := p^*_A(\mathcal{P}_B) = p^*_B(\mathcal{P}_A)$};
+  \end{scope}
+
+  %================ Background panel ================
+  \begin{scope}[on background layer]
+    \fill[panel, rounded corners=6pt] (-4.15,-6.95) rectangle (4.95,0.85);
+  \end{scope}
+
+\end{tikzpicture}
+\end{document}
