@@ -11,6 +11,16 @@ Akshay Bansal, Atul~Singh Arora, Thomas Van~Himbeeck, and Jamie Sikora.
 \newblock Impossibility of adversarial self-testing and secure sampling.
 \newblock {\em Physical Review Research}, 6(3):L032039, 2024.
 
+\bibitem[BH12]{bravyi2012magic}
+Sergey Bravyi and Jeongwan Haah.
+\newblock Magic-state distillation with low overhead.
+\newblock {\em Physical Review A—Atomic, Molecular, and Optical Physics}, 86(5):052329, 2012.
+
+\bibitem[BK05]{bravyi2005universal}
+Sergey Bravyi and Alexei Kitaev.
+\newblock Universal quantum computation with ideal clifford gates and noisy ancillas.
+\newblock {\em Physical Review A—Atomic, Molecular, and Optical Physics}, 71(2):022316, 2005.
+
 \bibitem[BK13]{bravyi2013classification}
 Sergey Bravyi and Robert K{\"o}nig.
 \newblock Classification of topologically protected gates for local stabilizer codes.
@@ -35,6 +45,16 @@ Daniel Gottesman and Isaac~L Chuang.
 David Gosset, Robin Kothari, and Chenyi Zhang.
 \newblock Multi-qubit toffoli with exponentially fewer t gates.
 \newblock {\em arXiv preprint arXiv:2510.07223}, 2025.
+
+\bibitem[Got24]{gottesman2024surviving}
+Daniel Gottesman.
+\newblock Surviving as a quantum computer in a classical world.
+\newblock {\em Textbook manuscript preprint}, 8(8.1):8--2, 2024.
+
+\bibitem[Kni04]{knill2004fault}
+Emanuel Knill.
+\newblock Fault-tolerant postselected quantum computation: Schemes.
+\newblock {\em arXiv preprint quant-ph/0402171}, 2004.
 
 \bibitem[KST22]{Kundu2022deviceindependent}
 Srijita Kundu, Jamie Sikora, and Ernest Y.-Z. Tan.

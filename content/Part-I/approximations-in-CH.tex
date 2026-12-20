@@ -1,0 +1,566 @@
+% \chapter{Introducing the Clifford Hierarchy}
+\chapter{Approximations in the Clifford Hierarchy}
+
+\TODOs{QUOTE: "One must try" Paul Diract to Richard Feynman}
+
+In this section we study two ways of introducing approximation in the Clifford hierarchy. The first way is the most natural and involves unitaries that are $\e$-close to ones in the exact hierarchy. The second, that is more structural, involves requiring the correction $UPU^\dagger$ (involved during gate teleportation) to be close to a unitary in a lower level of the exact hierarchy. While these definitions are toy models that force objects in the hierarchy to be unitary, they give an insight on the robustness of the Clifford hierarchy. In the next section, we consider a broader definition that involves channels and which is applicable in a broader range of scenarios.
+
+We first explore the properties of the two definitions for when the error is constant in the size of the system and how these definitions play a role while teleporting a gate at some level in the exact hierarchy. Then, we explore the properties of these definitions for when the error decays inverse polynomially in the size of the system.
+
+\subsection{An Approximate Clifford Hierarchy for Constant Error $\CH^k_{\BigO(1)}$}
+
+% \subsubsection{Defining the Hierarchy $\CH^k_{\BigO(1)}$}
+
+\begin{definition}[The Approximate Clifford Hierarchy for Constant Error $\CH^k_{\BigO(1)}$]\label{def:ach_constant}
+Let $\epsilon \geq 0$. The approximate Clifford hierarchy for constant error $\{\CH_{\epsilon}^{k}\}_{k\in \Integers^+}$ is defined as:
+\begin{enumerate}
+    \item For $k = 1,2$,
+    $$\CH_{\epsilon}^{k} := \CH^k.$$
+    \item For integer $k \geq 3$,
+    \[ \CH_{\epsilon}^{k} := \left\{ U \in \UnitaryGrp(d) \mid \OpNorm(U, \CH^{k}) \leq \epsilon \right\}. \]
+\end{enumerate}
+When $\e$ is not specified, we denote this class of gates by $\CH^k_{\BigO(1)}$. To make the number of qubits more explicit, we use the notation $\CH^{k,n}_{\BigO(1)}$.
+\end{definition}
+
+One can think of the gates in the exact Clifford hierarchy as those which are implemented fault-tolerantly in stabilizer codes using teleportation as a primitive. Fig. \ref{fig:exact-ch-gate-tp} shows how gate $U\in\CH^k$ is teleported fault-tolerantly.
+
+
+\TODOs{FIGURE}
+% \begin{figure}[htbp]
+% \centering
+% \begin{quantikz}
+% \lstick{$\ket{\psi}\in \mathcal{H}_2^{\otimes n}$} & \qw & \gate[2]{Bell} & \cw \vcw{2} \\
+% \lstick[2]{$\bigg(\frac{\ket{00}+\ket{11}}{\sqrt{2}}\bigg)^{\otimes n}$} & \qw & & \cw \vcw{1} \\
+%  & \qw & \gate[style={fill=yellow}]{U} & \gate{UPU^\dagger} & \rstick{$U\ket{\psi}$} \qw
+% \end{quantikz}
+% \caption{Gate Teleportation of gate $U\in \CH^k$. Circuit: $(UPU^\dagger)UP\ket{\psi} = U\ket{\psi}$. Here Alice holds the input state and $n$ qubits from the resource state (in the middle wire), and Bob holds the remaining $n$ qubits in the last wire}
+% \label{fig:exact-ch-gate-tp}
+% \end{figure}
+
+It is known that for stabilizer codes, logical operators corresponding to Clifford unitaries have fault-tolerant gadgets \cite{gottesman2024surviving}. This can be used to implement the Bell measurement, and the corrections (that are in the Clifford group) required to teleport gates in the $3rd$ level of the hierarchy given access to a state $(I\otimes U)\ket{\Phi^+},$ where $U\in\CH^3$. Then, using gates in $\CH^3$, we can implement gates in $\CH^4$ and so on. Therefore, implementing a gate $U\in\CH^k$ requires access to the state $(I\otimes U)\ket{\Phi^+}$. This state is normally prepared using magic state distillation or similar protocols, which means that we often have access to a noisy state instead.
+
+\begin{assumption}\label{assumption:coherent-error-local-on-Bob}
+    As we want the final operation on the state to be a unitary, we assume access to the following noisy state:
+    \begin{align}\label{eq:sigma_e_constant_err}
+    \sigma_\e := (I\otimes V_\e U)\ket{\Phi^+}
+    \end{align}
+    where $V_\e$ is a unitary such that $\OpNorm(V_\e,I)\leq \e$, i.e. errors are assumed to be coherent and applied only to Bob's qubits while preparing the resource state, i.e. at the location marked in yellow in Fig. \ref{fig:exact-ch-gate-tp}.
+\end{assumption}
+
+Now we define the conjugating approximate Clifford hierarchy.
+
+\begin{definition}[Conjugating Approximate Clifford Hierarchy for Constant Error $\widetilde{\CH^{k}_\e}$]\label{def:uach}
+Let $\e \geq 0$. The conjugating approximate Clifford hierarchy for constant error $\{\widetilde{\CH^k_{\e}}\}_{k\geq 1}$ is defined as:
+\begin{enumerate}
+    \item For integer $k = 1$,
+    $$\widetilde{\CH^k_{\epsilon}} := \CH^k.$$
+    \item For integer $k \geq 2$,
+    \[ \widetilde{\CH^k_{\e}} := \left\{ U \in U(d) \mid \forall P \in \PauliGrp_n,\ \ \OpNorm(UPU^\dagger, \CH^{k-1}) \leq \epsilon \right\}. \]
+\end{enumerate}
+To make the number of qubits more explicit, we use the notation $\widetilde{\CH^{k,n}_\e}$.
+\end{definition}
+
+Note how here the second level also involves some approximation as this definition is more structural than operationally useful. The following proposition shows that these two versions of the approximate Clifford hierarchy are related, which will be useful later.
+
+\begin{proposition}\label{prop:direct_ach_conjugate_ach_relation}
+    For integer $k\in \Integers^+$,
+    $$\CH_{\e}^{k} \subseteq \widetilde{\CH^k_{2\e}}$$
+\end{proposition}
+
+\begin{proof}
+    For $k=1,2$, the statement is obvious, so we need to prove the statement for integer $k\geq 3$. Take any $U \in \CH_{\e}^{k}$. Take $V$ to be the unitary in $\CH^k$ such that $\|U - V\| \leq \e$. Let $P \in \PauliGrp_n$. It is easy to see that the distance between the gates obtained on conjugating $P$ by $U$ versus by $V$ is at most $2\e$.
+
+    \begin{subequations}\label{eq:proof-of-prop:direct_ach_conjugate_ach_relation}
+    \begin{align}
+    \|UPU^\dagger - VPV^\dagger\| &= \|UPU^\dagger - UPV^\dagger + UPV^\dagger - VPV^\dagger\| \\
+    &= \|UP(U^\dagger - V^\dagger) - (U-V)PV^\dagger\|\\
+    &\leq \|U^\dagger - V^\dagger\| + \|U-V\|\\
+    &=2\|U-V\|\\
+    &\leq 2\e
+    \end{align}
+    \end{subequations}
+
+    Here we use the triangle inequality and the fact that the operator norm is invariant under unitaries and the conjugate transpose. Since $V\in \CH^k$, $VPV^\dagger \in \CH^{k-1}$, which is $2\e$-close to $UPU^\dagger$, which by definition implies that $U\in \widetilde{\CH_{2\e}^k}$.
+\end{proof}
+
+This proposition shows that if $U$ is a gate that is $\e$-close to some gate $V$ in $\CH^k$, then the corrections required to implement this gate precisely are $2\e$-close to the corresponding corrections for $V$. While the conjugating definition captures the recursive structure of the standard Clifford, it is not operational as a $U\in \CH^k$ will not be implemented precisely as the corrections themselves may not be fault-tolerant (i.e. not in $\CH^{k-1}$ exactly).
+
+Now we note how definition \ref{def:ach_constant} is operational given the noisy resource state in Eq. \ref{eq:sigma_e_constant_err}. As gates in the first and second level do not require teleportation, we need not worry about preparing resource states to implement them in stabilizer codes. For $k=3$, the only place for $\e$-approximation is in the highlighted part of Fig. \ref{fig:exact-ch-gate-tp} which involves applying $U$ to create the resource state. It is very likely that we end up applying $U_\e$ instead, which is $\e$-close to $U$. For $k > 3$, the corrections too will involve $\e$-approximations, which gives us the following result.
+
+\begin{proposition}[Error Scaling in Teleportation]\label{prop:error-scaling-in-tp}
+    If $U\in \CH^k$ is the gate we want to teleport, we end up applying $U_1\in\CH_\e^k$ while preparing the resource (such that $\OpNorm(U_1, U) \leq \e_1$), and we use $U_2\in\widetilde{\CH^k_\e}$ in the correction (such that $\OpNorm(U_2PU_2^\dagger, UPU^\dagger) \leq \e_2$), then we end up applying a gate that is $\e_1 + \e_2$-close to $U\in\CH^k$.
+
+    Moreover, if the error for each stage involving teleporting lower gates of the hierarchy to implement $U\in\CH^k$ is $\e$, then the final gate that is applied is $\mathcal{O}(k.\e)$-close to $U$.
+\end{proposition}
+
+\begin{proof}
+    The final gate we apply to the state is $U_2PU_2^\dagger U_1P$. A simple calculation shows,
+    $$
+    \begin{aligned}
+        \OpNorm(U_2PU_2^\dagger U_1P, U) 
+        &= \| U_2PU_2^\dagger U_1P - U \| \\
+        &= \|U_2PU_2^\dagger - UPU_1^\dagger \| \\
+        &= \| U_2PU_2^\dagger - UPU^\dagger + UPU^\dagger - UPU_1^\dagger \| \\
+        & \leq \| U_2PU_2^\dagger - UPU^\dagger\| + \| UPU^\dagger - UPU_1^\dagger \| \\
+        &= \| U_2PU_2^\dagger - UPU^\dagger\| + \|U - U_1\| \\
+        & \leq \e_1 + \e_2
+    \end{aligned}
+    $$
+
+    Implementing a gate $U\in \CH^k$ will involve $k-2$ teleportations. Chaining the above calculation gives us a total error of $\mathcal{O}(k.\e)$ in the end.
+\end{proof}
+
+This proposition also tells us that if a gate $U\in\CH^k_\e$ is the final gate applied during teleportation, then under assumption \ref{assumption:coherent-error-local-on-Bob}, there are gates $U_1\in\CH^k_{\e_1}$ and $U_2\in \widetilde{\CH^{k}_{\e_2}}$ (such that $\e_1+\e_2\leq\e$) which are involved while applying $U$, which shows that Def. \ref{def:ach_constant} is operationally relevant.
+
+Now we discuss some properties that will be useful to know.
+
+The standard Clifford hierarchy is stable under tensoring, that is, if $U\in \CH^{k,n}$, then this gate is also in $\CH^{k,n'}$ for all $n'\geq n$. This is because one can write the $n'$ qubit gate as $V_A\otimes I_B$, where $A$ is over $n$ qubits and $B$ is over the rest, and after conjugating an $n'$ qubit Pauli gate, the tensor factors in $B$ do not change. The same property holds for gates in $\CH^{k,n}_\e$ and $\widetilde{\CH^{k,n}_\e}$ for the same reason.
+
+Also note that it is possible to have an $n+1$ qubit gate in $\CH^{k,n+1}_\e$
+that is close to an $n$-qubit gate in $\CH^{k,n}$. That is, if $U\in\CH^{k,n}$, then it is possible that we get strict containment $B_U^n \subsetneq B_U^{n+1}$, where $B_U^n$ is the $\e$-ball of unitaries from $\CH^{k,n}_\e$ around $U$.
+
+\begin{proposition}(Nesting): 
+\begin{enumerate}
+    \item For fixed $\epsilon$, $\CH^k_{\e} \subseteq \CH^{k+1}_{\e}$.
+    \item For fixed $\epsilon$, $\widetilde{\CH^k_{\e}} \subseteq \widetilde{\CH^{k+1}_{\e}}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+    \item Take $U\in\CH^k_\e$. Then, there exists a gate $V\in\CH^k$ such that $D(U,V)\leq\e$. As $\CH^k\subset\CH^{k+1}$, the same $V$ can be used to say $D(U,\CH^{k+1})\leq \e$, which shows that $U\in\CH^{k+1}_\e$.
+    \item Take $U\in\widetilde{\CH^{k}_\e}$. For any $P\in \PauliGrp_n$, there is a correction in $\CH^{k-1}$ that is $\e$-close to $UPU^\dagger$. That same correction also lies in $\CH^k$, and therefore $U\in \widetilde{\CH^{k+1}_{\e}}$.
+\end{enumerate}
+\end{proof}
+
+\begin{proposition}(Robustness): 
+\begin{enumerate}
+    \item If $U \in \CH^k_\e$ and $\OpNorm(U, V) \leq \delta$, then $V\in \CH^k_{\e +\delta}$.
+    \item If $U \in \widetilde{\CH^k_\e}$ and $\OpNorm(U, V) \leq \delta$, then $V \in \widetilde{\CH^k_{\e+2\delta}}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\item If $U\in\CH^k_\e$, then say $U'\in\CH^k$ such that $\OpNorm(U',U) \leq \e$. Then,
+$$\OpNorm(U',V) \leq \OpNorm(U',U) + \OpNorm(U,V) = \e + \delta$$
+by the triangle inequality, which shows that $V\in\CH^k_{\e+\delta}$.
+
+\item
+Let $\OpNorm(U, V) \le \delta$ and $P\in\PauliGrp_n$. Then,
+\begin{subequations}
+\begin{align}
+\|V P V^\dagger - U P U^\dagger\| &= \|(V-U) P V^\dagger + U P (V^\dagger-U^\dagger)\|\\
+&\leq \norm{V-U}\norm{P}\norm{V^\dagger} + \norm{U}\norm{P}\norm{V^\dagger-U^\dagger}\\
+&\leq 2\norm{V-U} \leq 2\delta.
+\end{align}
+\end{subequations}
+
+Here we use the fact that unitaries have operator norm 1 and $\norm{V^\dagger-U^\dagger} = \norm{V-U}$. Since $U \in \widetilde{\CH^k_\e}$, $D(U P U^\dagger, \CH^{k-1}) \le \epsilon$. By the triangle inequality,
+\[ D(V P V^\dagger, \CH^{k-1}) \leq D(V P V^\dagger, U P U^\dagger) + D(U P U^\dagger, \CH^{k-1}) \leq 2\delta + \epsilon. \]
+Therefore, $V \in \widetilde{\CH^k_{\e+2\delta}}$.
+\end{enumerate}
+\end{proof}
+
+\begin{proposition}(Universality of $\widetilde{\CH^{2}_\e}$): 
+    Let $\epsilon > 0$. Then, the set $$\{CNOT, H, R_Z(\frac{\pi}{4n})\} \subset \widetilde{\CH^{2}_\e}$$ is universal for quantum computation. Here, $n = \lceil \frac{\pi}{8 \arcsin(\epsilon/2)} \rceil$.
+\end{proposition}
+
+\begin{proof}
+    Since it is known that $\{CNOT, H, T\}$ is universal for quantum computation, it is sufficient to find $n \in \Naturals$ such that $R_Z(\frac{\pi}{4n})^n$ is the $T$ gate up to a global phase and $R_Z(\frac{\pi}{4n}) \in \widetilde{\CH^2_\e}$.
+    
+    We know that $e^{-i\pi/8}T = R_Z(\pi/4) =: U_n$, where $R_Z(\theta) := \cos(\theta/2)I - i\sin(\theta/2)Z$. To show $U_n \in \widetilde{\CH^2_\e}$, it is sufficient to consider its action on single qubit Pauli gates $\{I, X, Y, Z\}$.
+    If we conjugate $I$ (or $Z$) by $U_n$ then we get identity (or $Z$) which lies in $\CH^1$.
+
+    If we conjugate $X$ by $U_n$ we get,
+
+    \begin{subequations}
+    \begin{align}
+        U_n X U_n^\dagger 
+        &= (\cos(\frac{\pi}{8n}) I - i \sin(\frac{\pi}{8n})Z)\ X\ (\cos(\frac{\pi}{8n}) I + i \sin(\frac{\pi}{8n})Z) \\
+        &= X\ (\cos(\frac{\pi}{4n})I + i \sin(\frac{\pi}{4n}) Z) 
+    \end{align}
+    \end{subequations}
+    
+    This gives us, 
+    $$
+    \begin{aligned}
+        \| U_n X U_n^\dagger - X \| 
+        &= \| (\cos(\frac{\pi}{4n})-1) X + i \sin(\frac{\pi}{4n})XZ \| \\
+        &= \| (\cos(\frac{\pi}{4n}) - 1) I + i \sin(\frac{\pi}{4n}) Z \| \\
+        &= \bigg\| 
+        \begin{bmatrix}
+            \cos(\frac{\pi}{4n}) + i \sin(\frac{\pi}{4n}) - 1 & 0 \\
+            0 & \cos(\frac{\pi}{4n}) - i \sin(\frac{\pi}{4n}) - 1 \\
+        \end{bmatrix}
+            \bigg\|
+    \end{aligned}
+    $$
+    Here the second line follows from unitary invariance of the operator norm. To compute the operator norm, note that the 2 diagonal elements are complex numbers $z$ and $z^*$, with absolute value $2|\sin(\frac{\pi}{8n})|$.
+    For this to be less than $\epsilon$ we need,
+    $
+    -\frac{\epsilon}{2} < \sin(\frac{\pi}{8n}) < \frac{\epsilon}{2}
+    $.
+
+    If $\epsilon \geq 2$, then any $n \geq 1$ will work. For $\epsilon < 2$ one possible solution set given by,
+    $$
+    \begin{aligned}
+        &\frac{\pi}{8n} \in \bigg(-\arcsin(\epsilon/2), \arcsin(\epsilon/2)\bigg) \\
+        \implies &n \geq \bigg\lceil \frac{\pi}{8 \arcsin(\epsilon/2)} \bigg\rceil
+    \end{aligned}
+    $$
+
+    For small $\epsilon$, since $\arcsin \theta \approx \theta$ we can take $n \gtrapprox \frac{\pi}{4\epsilon}$.
+    If we conjugate $Y$ by $U_n$, the same calculation as above applies, which completes the proof.
+\end{proof}
+
+This is not surprising given that the Clifford group forms a maximal closed subgroup of the unitary group.
+
+\begin{theorem}[Clifford Group is a Maximal Closed Subgroup \cite{gottesman2024surviving}]
+    If $G\subseteq \text{SU}(2^n)$ is a group of quantum gates such that $\CH^2\subsetneq G$, then it is dense in $\text{SU}(2^n)$.
+\end{theorem}
+
+While the group closure of the third level of the Clifford hierarchy directly gives us the unitary group, the same cannot be said about its topological closure.
+
+\blue{
+\begin{proposition}
+    Topological closure of the Clifford hierarchy. (see \cite{teixeira2026deep})
+\end{proposition}
+}
+
+We know in the exact case that if we left or right multiply a Clifford gate to a unitary in the $k$-th level of the Clifford hierarchy, then we get a unitary that is also in the $k$-th level \cite{zeng2008semi}. The same applies to gates in the $k$-th level of the approximate Clifford hierarchy.
+
+\begin{theorem}{(Clifford Covariance):}\label{thm:Clifford-Covariance-Approximate-Case}
+\begin{enumerate}
+    \item If $U\in \CH_\e^k$ then $L_1UL_2 \in \CH_\e^k$, where $L_1, L_2 \in \CH^2$, $k\geq 2$.
+    \item If $U\in \widetilde{\CH^k_\e}$ then $L_1UL_2 \in \widetilde{\CH^k_\e}$, where $L_1, L_2 \in \CH^2$, $k\geq 2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+    \item Take $U\in \CH^k_\e$ and $L_1,L_2\in \CH^2$. Say $V\in\CH^k$ such that $\OpNorm(U,V)\leq \e$.
+    Then,
+    \begin{align}
+        \|L_1UL_2 - L_1VL_2\| = \|U - V\| \leq \e        
+    \end{align}
+    where the equality follows by unitary invariance of the operator norm. The gate $L_1VL_2\in\CH^2$ by Clifford covariance in the exact case, which shows that $L_1UL_2\in\CH^k_\e$.
+
+    \item
+    Proof by induction:
+    \begin{enumerate}[label=\roman*]
+        \item Base Case ($k=2$): 
+        
+        Given some gate $U\in \widetilde{\CH^2_\e}$, for any $P\in \PauliGrp_n$ and $L_1, L_2\in \CH^2$, we know that $\|UPU^\dagger - Q\|\leq \e$ for some $Q\in \PauliGrp_n$. 
+
+        For right covariance:
+        Since $UL_2PL_2^\dagger U^\dagger = UP'U^\dagger$ for some $P'\in \PauliGrp_n$, we directly get 
+        $$\OpNorm(UL_2PL_2^\dagger U^\dagger, \PauliGrp_n) = \OpNorm(UP'U^\dagger, \PauliGrp_n) \leq \e$$, 
+        since $U\in \widetilde{\CH^2_\e}.$
+        
+        Therefore, $UL_2\in \widetilde{\CH^2_\e}$.
+        
+        For left covariance:
+        By unitary invariance of the operator norm,
+        $$\| L_1UPU^\dagger L_1^\dagger - L_1QL_1^\dagger\| \leq \e$$
+        Since $L_1\in \CH^2$, we know that $L_1QL_1^\dagger \in \PauliGrp_n$. This shows that $L_1U$ takes any Pauli gate to a gate $\e$-close to $\PauliGrp_n$. Therefore, $L_1U \in \widetilde{\CH^2_\e}$.
+
+        \item For some $k > 2$, assume that for $U_k \in \widetilde{\CH^k_\e}$ and $L_1, L_2\in \CH^2$, we have $L_1UL_2\in \widetilde{\CH^k_\e}$.
+
+        \item Now take $U_{k+1}\in \widetilde{\CH^{k+1}_\e}$ and $L_1, L_2\in \CH^2$ and $P\in \PauliGrp_n$.
+
+        Right covariance follows directly as in the base case. 
+        $$\OpNorm(U_{k+1}L_2PL_2^\dagger U_{k+1}^\dagger, \CH^k) = \OpNorm(U_{k+1}P'U_{k+1}^\dagger, \CH^k) \leq \e$$
+
+        For left covariance, we know that
+        $$\|U_{k+1}^\dagger PU_{k+1}^\dagger - U_k\| \leq \e$$
+        for some $U_k \in \CH^k$. Then, by unitary invariance we have,
+        $$\|L_1U_{k+1}PU_{k+1}^\dagger L_1^\dagger - L_1U_kL_1^\dagger \| \leq \e$$
+        Now, from the inductive hypothesis, $L_1U_kL_1^\dagger \in \CH^k$, which gives us an element in $\CH^k$ that is $\e$-close to $P$ when conjugated by $L_1U_{k+1}$. Therefore, $L_1U_{k+1} \in \widetilde{\CH^{k+1}_\e}$.
+    \end{enumerate}
+\end{enumerate}
+\end{proof}
+
+% \subsubsection{Phase-Transition}
+It is worth recalling that in the exact case each level in the Clifford hierarchy introduces gates that are not in the previous levels.
+
+\begin{proposition}{(No phase-transition in the exact case):}
+    For $k = 2,3,..$,
+    $$\CH^{k-1} \subsetneq \CH^{k}$$
+\end{proposition}
+
+\begin{proof}
+    Consider the gate,
+    \begin{equation}\label{def:Rk}
+        R_k := \cos(\frac{\pi}{2^k})I + i\sin(\frac{\pi}{2^k})Z
+    \end{equation}
+    We will prove using induction that $R_k \in \CH^k\backslash\CH^{k-1}$. This will prove that the Clifford hierarchy over a single qubit does not close. Since the exact Clifford hierarchy is stable under tensor products, the same result holds for $n$ qubits.
+
+    First we show $R_k\in \CH^k$. For the base case, $R_2$ is the same as the $S^\dagger$ gate (up to a global phase), which is in the Clifford group. Assume $R_k \in \CH^k$. We will now  show that $R_{k+1} \in \CH^{k+1}$. It is sufficient to check for conjugation over $X, Y, Z$ as $R_k$ is a single qubit gate and
+    conjugating $e^{i\phi} I$ by it does not change the gate. 
+    \begin{enumerate}[label=\roman*]
+        \item $R_{k+1}ZR_{k+1}^\dagger = Z\in \PauliGrp_n$
+        \item Note how,
+        \begin{equation}\label{eq:Rk+1_X_conjugation}
+        R_{k+1}XR_{k+1}^\dagger = XR_{k}^\dagger    
+        \end{equation}
+        This shows that $R_k^\dagger \in \dCH^k \subset \CH^k$ by Clifford covariance and the fact that $R_k^\dagger$ is diagonal.
+        Since $\dCH^k$ is a group, $R_k \in \dCH^k \subset \CH^k$.
+        \item Finally, 
+        $$
+        R_{k+1}YR_{k+1}^\dagger = iR_{k+1}XZR_{k+1}^\dagger = iR_{k+1}XR_{k+1}^\dagger Z
+        $$
+        which is also in $\CH^k$ by Clifford covariance and point ii) above.
+    \end{enumerate}
+
+    Now we show $R_k\notin \CH^{k-1}$. We already know that $R_2 = S^\dagger \notin \CH^1$. Assuming that $R_k \notin \CH^{k-1}$, we need to show that $R_{k+1}\notin \CH^k$. It is sufficient to find one Pauli gate that is outside $\CH^{k-1}$ after conjugation by $R_{k+1}$. 
+    Taking the $X$ gate and using Eq. \ref{eq:Rk+1_X_conjugation}, it is enough to show that $XR_{k}^\dagger \notin \CH^{k-1}$. If $XR_{k}^\dagger$ was in $\CH^{k-1}$, then so would $R_k$ by Clifford covariance and the fact that $R_k^\dagger$ is diagonal, but this contradicts the inductive hypothesis. $\therefore R_{k+1}\notin \CH^k$.
+\end{proof}
+
+Now we note a trivial phase-transition for when $\e$ is too large.
+
+\begin{proposition}
+Let $\e\geq2$ and $U$ be any unitary. Then,
+\begin{enumerate}
+    \item $U\in \CH^3_\e$.
+    \item $U\in \widetilde{\CH_\e^2}$.
+\end{enumerate}
+
+\end{proposition}
+
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+    \item Take any unitary $V\in\CH^3$. Then,
+    $$\OpNorm (U, V) = \|U - V\| \leq \|U\| + \|V\| =2 \leq \e.$$
+    
+    \item Taking any Pauli $P\in \PauliGrp_n$, and applying the triangle inequality, we get
+    $$\OpNorm(UPU^\dagger, \PauliGrp_n) = \inf_{Q\in \PauliGrp_n}\|UPU^\dagger - Q\| \leq \inf_{Q\in \PauliGrp_n}\|UPU^\dagger\| + \|Q\| = 2\leq \e$$
+\end{enumerate}
+Here we used the fact that $U,V,P,Q$ are unitaries which implies that they have unit operator norm.
+\end{proof}
+
+Therefore, for $\e = 0$ the Clifford hierarchy does not 'close' and for $\e\geq2$ we get all unitaries at the second level. It will be interesting to find a phase-transition type effect where the hierarchy closes at some level that depends on $\e$. (\blue{define collapse})
+
+% More precisely, by closing at level $k_0$, we mean that $\bigcup_{i=1}^{\infty} \CH_\e^i = \CH_\e^{k_0}$.
+% Find unitary U that is not in union of ACH if epsilon < 2.
+
+In the following lemma we show that if $\e$ is small, then the conjugating approximate Clifford hierarchy does not close up to level $k = \mathcal{O}( \log(1/\e))$. Before proving this lemma, we need the following fact.
+
+\begin{proposition}\label{prop:R3_notin_C2_for_small_epsilon}
+    If $\e < \sqrt{2-\sqrt{2}}\approx 0.7654$, then $R_3, R_3^\dagger \notin \widetilde{\CH_\e^{2}}$, where $R_3$ is as defined in Eq. \ref{def:Rk}.
+\end{proposition}
+
+\begin{proof}
+    For $R_3 \notin \widetilde{\CH_\e^{2}}$, It is sufficient to show that there exists some Pauli gate $P$ such that,
+    $$D(R_3PR_3^\dagger, \CH^1) \leq \e$$
+    Take $P = X \in \CH^1$. We need to check the distance of $R_3XR_3^\dagger = XR_2^\dagger = XS$ (Eq. \ref{eq:Rk+1_X_conjugation}) with the following cases (for $P\in\{I,X,Y,Z\}$):
+    $$\inf_{\phi \in \Reals} \|XS - e^{i\phi}P\| 
+    = \inf_{\phi \in \Reals} \|XSP^\dagger - e^{i\phi}I\|
+    = \inf_{\phi \in \Reals} \max_{k\in\{1,2\}}\{|\lambda_k - e^{i\phi}|\}
+    $$
+    where $\lambda_1, \lambda_2$ are the eigenvalues of $XSP^\dagger$. The last equality follows from the fact that $XSP^\dagger - e^{i\phi}I$ is normal and has operator norm $\max_{k\in\{1,2\}}\{|\lambda_k - e^{i\phi}|\}$. This is the problem of finding the midpoint of the shorter arc between $\lambda_1, \lambda_2$. The length of the chord between two phases $e^{i\alpha}, e^{i\beta}$ is given by $\sqrt{(\cos\alpha - \cos\beta)^2 + (\sin\alpha - \sin\beta)^2} = 2\sin(|\alpha - \beta|/2)$. Therefore, the chord length of the midpoint and one of the two points is given by $2\sin(\delta/4)$ where $\delta$ is the angle between $\lambda_1, \lambda_2$. 
+
+    \begin{enumerate}[label=\roman*]
+        \item When $P = I$, $\lambda_1 = e^{i\pi/4}$ and $\lambda_2 = -e^{i\pi/4}$. Here $\delta = \pi$, therefore the distance is $2\sin(\pi/4) = \sqrt{2}$.
+        
+        \item When $P = X$, $\lambda_1 = 1$ and $\lambda_2 = i$. Here $\delta = \pi/2$, therefore the distance is $2\sin(\pi/8) = \sqrt{2-\sqrt{2}}$.
+
+        \item When $P = Y$, $\lambda_1 = -1$ and $\lambda_2 = -i$. Here $\delta = \pi/2$, therefore the distance is $2\sin(\pi/8) = \sqrt{2-\sqrt{2}}$.
+
+        \item When $P = Z$, $\lambda_1 = e^{-i\pi/4}$ and $\lambda_2 = -e^{-i\pi/4}$. Here $\delta = \pi$, therefore the distance is $2\sin(\pi/4) = \sqrt{2}$.
+    \end{enumerate}
+
+    Therefore, $D(R_3PR_3^\dagger, \CH^1) = \sqrt{2-\sqrt{2}}$. If $\e < \sqrt{2-\sqrt{2}}$, then $R_3 \notin \widetilde{\CH_\e^2}$. By a similar calculation for $R_3^\dagger$, we get the same distances above, therefore $R_3^\dagger \notin \widetilde{\CH_\e^2}$.
+\end{proof}
+
+As a corollary to the above result, the conjugating approximate Clifford hierarchy never collapses at the second level for small epsilon. Now we can prove an even stronger statement.
+
+\begin{lemma}\label{lem:knc}
+    If $\e < \sqrt{2-\sqrt{2}}\approx 0.7654$, then $R_k \notin \widetilde{\CH_e^{k-1}}$ for $1 < k \leq k_{nc}$ where,
+    
+    \begin{equation}\label{defn:k_nc}
+        k_{nc} := \bigg\lceil \log_2\bigg(\frac{\sqrt{2-\sqrt{2}}}{\e}\bigg) \bigg\rceil + 2
+    \end{equation}
+
+    Therefore, for small enough $\e$, the exact Clifford hierarchy introduces a new gate at every level that is not present in lower levels of the conjugating approximate Clifford hierarchy.
+\end{lemma}
+
+\begin{proof}
+    Take some $k \leq k_{nc}$. For $k = 2$ the statement holds by definition of $\CH^1 := \PauliGrp_n$.
+
+    Now, for the sake of contradiction, assume that $R_k \in \widetilde{\CH_\e^{k-1}}$. This implies that when we conjugate $X$ by $R_k$, we get a gate that is $\e$-close to $\CH^{k-2}$. By Eq. \ref{eq:Rk+1_X_conjugation}, $\OpNorm(R_kXR_{k}^{\dagger}, \CH^{k-2})= \OpNorm(XR_{k-1}^{\dagger}, \CH^{k-2})\leq \e$. By Clifford covariance of gates in $C^{k-2}$, we have $\OpNorm(R_{k-1}^{\dagger}, \CH^{k-2})\leq \e$, which means that $R_{k-1}^\dagger$ is in the $(k-1)$-th level of the $\e$-approximate Clifford hierarchy $\CH_\e^{k-2}$. This gives, $R_{k-1}^\dagger \in \widetilde{\CH_{2\e}^{k-2}}$ from \ref{prop:direct_ach_conjugate_ach_relation}. 
+    
+    % and fact \blue{(if $R_k\in \CH_\e^{k-1}$, then $R_k^\dagger\in \CH_\e^{k-1}$)}, we get $D(R_{k-1}, \CH^{k-2}) \leq \e$, which means that $R_{k-1}$ is in the ${k-1}$-th level of the direct $\e$-approximate Clifford hierarchy $\CH_{\textbf{D}, \e}^{k-2}$. 
+    
+    So far we have shown that if $R_k \in \widetilde{\CH_{\e}^{k-1}}$, then $R_{k-1}^\dagger\in \widetilde{\CH_{2\e}^{k-2}}$. Applying the same argument again gives us that $R_{k-2}\in \widetilde{\CH_{4\e}^{k-3}}$ (using the relation $R_k^\dagger X R_k = XR_{k-1}$). Applying the same argument recursively till we reach $k=3$ gives us
+
+    \begin{equation}\label{R_3_in_ACH2_2^k-3e}
+        R \in \widetilde{\CH_{2^{k-3}\e}^{2}}
+    \end{equation}
+
+    % Where $R = \{\, R_3 \text{ if $k$ odd},\; R_3^\dagger \text{ if $k$ even}\}$.
+    Where, 
+    $$R = \begin{cases}
+    R_3, & \text{if $k$ is odd},\\
+    R_3^\dagger, & \text{if $k$ is even}.
+    \end{cases}$$
+
+    However, since $2^{k-3}\e < \sqrt{2 - \sqrt{2}}$ (as $k\leq k_{nc}$), we know that Eq. \ref{R_3_in_ACH2_2^k-3e} cannot be true from \ref{prop:R3_notin_C2_for_small_epsilon}. This gives us a contradiction, which proves that $R_k \notin \widetilde{\CH_\e^{k-1}}$.
+\end{proof}
+
+For example, if $\epsilon = 0.0001$, then $k_{nc} = 15$. So the gates $R_k$ for $k\leq 15$ cannot be implemented by gates in $\CH^{k-1}$ even approximately. As an extreme example, even if we allow a very high error rate $\epsilon \approx 0.76$, we cannot implement the $R_3$ gate using gates in $\widetilde{C_\e^2}$.
+
+% The more rigorous form of the above statement will come from the operational tp lemma which talks about what kind of gates are implemented during teleportation.
+
+This is in stark contrast with the result from \cite{gosset2025multi} that shows that gates, like the $n$-qubit Toffoli gate (that lie in the $\mathcal{O}(n)$-th level of the exact Clifford hierarchy), can be implemented $\e$-approximately using channels that are mixtures of gates from the $\mathcal{O}(log(1/\e))$-level of the Clifford hierarchy.
+
+From the above lemma we can conclude that, for small enough $\e$, the exact Clifford hierarchy does not collapse till at least the $k_{nc}$-th level of the conjugating approximate Clifford hierarchy.
+
+\subsection{\texorpdfstring{$\CH^k_{\BigO(1)}$}{C\textasciicircum k\textunderscore O(1)} for a Single Qubit}
+
+Now we show that the level $k_{nc}$ in \ref{lem:knc} is tight for the single qubit case for any $\e > 0$. To prove this we need to use Proposition 8 from \cite{zeng2008semi}. In the original work, they use a gate $S_k$ which is equivalent to $R_k$ up to a global phase.
+
+\begin{proposition}{(Characterization of $\CH^k\backslash\CH^{k-1}$ for single qubit \cite{zeng2008semi}):}\label{prop:characterization-of-single-qubit-exact-clifford-hierarchy}
+    The set $\CH^k\backslash\CH^{k-1}$ for single qubit is given by 
+    $$L_1R_kL_2\in \CH^k$$
+    where $L_1, L_2\in \CH^2$ for $k\geq 2$.
+\end{proposition}
+
+\begin{lemma}{(The Exact Clifford Hierarchy for a single qubit lies at a finite level in the Approximate case):}\label{lemma:exactCH-in-conjACH}
+    For $\e > 0$, in the single qubit, the exact Clifford hierarchy lies at the $k_{c}$-th level of the conjugating approximate Clifford hierarchy. Here,
+    \begin{equation}\label{defn:k_c}
+        k_c := \max\bigg\{ \bigg\lceil \log_2\bigg(\frac{\pi}{\arcsin(\e/4)} \bigg)\bigg\rceil - 1,\  2\bigg\}
+    \end{equation}
+
+    Moreover, this threshold is tight for the single qubit. That is, $k_c - k_{nc} = 1$ for small $\e$.
+\end{lemma}
+
+\begin{proof}
+    We want to show,
+    $$
+    \bigcup_{k=1}^\infty \CH^k \subseteq \widetilde{\CH_\e^{k_{c}}}
+    $$
+
+    We know from \ref{prop:characterization-of-single-qubit-exact-clifford-hierarchy} that for the exact Clifford hierarchy in the single qubit case, the set $\CH^k\backslash\CH^{k-1}$ is characterized by $L_1R_kL_2$ where $L_1, L_2\in \CH^2$. Since Clifford covariance holds even in the approximate case \ref{thm:Clifford-Covariance-Approximate-Case}, it is sufficient to show that $R_k$ lies in $ \widetilde{\CH_\e^{k_c}}$ for all $k$. For all $k\leq k_c$ the statement is trivial. For $k > k_c$, we will show that $R_k$ is $\e/2$-close to $R_{k_c}\in \CH^{k_c}$. This would imply that $R_k\in \CH_{\e/2}^{k_c}$ which would give us the final result of $R_k\in \widetilde{\CH_\e^{k_c}}$ by \ref{prop:direct_ach_conjugate_ach_relation}.
+
+    Now define,
+    
+    \begin{align}\label{eq:defn-delta-kp}
+        \delta_{k,p} := \|R_k - R_p\| = 2\bigg|\sin\bigg( \frac{\pi}{2}\bigg(\frac{1}{2^k} - \frac{1}{2^p} \bigg) \bigg) \bigg|
+    \end{align}
+    
+    To upper bound $\delta_{k_c,p}$ for all $p > k_c$, note that as $p$ increases, $\delta_{k_c,p}$ the argument in sine approaches $\frac{\pi}{2^{k_c+1}}$ which gives us,
+    \begin{align}\label{eq:delta_kc,p_2sin}
+        \delta_{k_c,p} < 2\sin\bigg(\frac{\pi}{2^{k_c+1}}\bigg) \leq \e/2
+    \end{align}
+
+    The last inequality follows directly from the way $k_c$ is defined in the lemma statement.
+
+    To see that this threshold is tight, compare $k_c$ (Eq. \ref{defn:k_c}) and $k_{nc}$ (Eq. \ref{defn:k_nc}). For small $\e$, using $\arcsin(x) \approx x$, we get that $k_c - k_{nc} = 1$, which means that up to the $k_{nc}$th-level the exact Clifford hierarchy introduces new gates (even up to $\e$-approximation) and then, for a single qubit, it collapses to level $k_c$. For $\e$ that is too large, $k_c = 2$.
+\end{proof}
+
+\begin{proposition}[Collapse for the Single Qubit Case]
+    For any $\e>0$, we have 
+    $$\bigcup_{k=1}^{\infty} \CH^k_\e \subseteq \CH^{k_c}_{\BigO(\e)}.$$
+    Here, $k_c$ is from Eq. \ref{defn:k_c}.
+\end{proposition}
+\begin{proof}
+    For $k\leq k_c$, the proof is trivial. We need to show $\CH^{k}_\e\backslash\CH^{k-1}_\e\subseteq \CH^{k_c}_\e$ for all $k>k_c$.
+    Take any unitary $U'\in \CH^k_\e\backslash\CH^{k-1}_\e$. If $\OpNorm(U',V)\leq \e$ for some $V\in\CH^k\backslash\CH^{k-1}$ then writing $V=L_1R_kL_2$ where $L_1,L_2\in\CH^2$, we get 
+    $$\OpNorm(U',L_1R_kL_2) = \OpNorm(L_1^\dagger U'L_2^\dagger, R_k)= \OpNorm(U,R_k)\leq \e,$$ 
+    for $U:=L_1^\dagger U'L_2^\dagger$
+    which is also in $\CH^{k}_\e$ by Clifford covariance in the approximate case.
+    Then,
+    \begin{align}
+        \OpNorm(U,R_{k_c}) \leq \OpNorm(U,R_k) + \OpNorm(R_k,R_{k_c}) = \e + \delta_{k,k_c} \leq \e + 2\sin\bigg(\frac{\pi}{2^{k_c+1}}\bigg) \leq \frac{3\e}{2}
+    \end{align}
+    from Eq. \ref{eq:delta_kc,p_2sin} which shows that $U\in\CH^{k_c}_{3\e/2}$.
+\end{proof}
+
+
+
+
+
+
+
+
+
+% \TODOs{---move the following content---}
+% Prove:
+% diagonal Clifford hierarchy gates dense among diagonal unitaries
+
+% Original definition of semi cliffords from: https://arxiv.org/pdf/0712.2084
+% Also look at the teleportation depth concept to motivate the resource Hierarchy
+
+
+% The Clifford hierarchy was introduced in \cite{gottesman1999quantum} as a hierarchy of gates that can be implemented fault-tolerantly using quantum teleportation as a primitive. Since then, a whole sea of results has been discovered in an effort to characterize these gates \cite{cui2017diagonal, zeng2008semi}. This class of gates has also shown itself in unexpected places, like no-go theorems in quantum error correction \cite{bravyi2013classification}. What is interesting is that many of these results are not motivated by teleportation, which makes the Clifford hierarchy (as it is defined algebraically) a useful object to study.
+
+
+
+
+% \begin{proposition}
+%     If $\Theta$ is a function from $Z_p^n$ to $Z_{p^m}$, then it can be written as a sum,
+%     $$
+%     \Theta(\vect{j}) = \sum_{\vect{a}} c_{\vect{a}} j_1^{a_1}\dots j_n^{a_n}
+%     $$
+%     here $c_{\vect{a}}\in Z_{p^m}$ and $\vect{j}, \vect{a}\in Z_p^n$
+% \end{proposition}
+
+Same proof as the indicator function one.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% The case in which $\OR(x) = 0$, for all subsets $S\subseteq [n]$, $\XOR_S(x)=0$. And, as shown in the following proposition, if $\OR(x)=1$, then for half the subsets we have $\XOR_S(x)=0$, and for the other half we have $\XOR_S(x)=1$.
+
+% \begin{proposition}
+%     Let $n\in\PosIntegers$ and $x\in\Bin^n$ such that $\OR(x)=1$. Define,
+%     \begin{align}
+%         S_0^n(x) := \bigg\{S\subseteq [n] \bigg| \XOR_S(x) = 0 \bigg\}\\
+%         S_1^n(x) := \bigg\{S\subseteq [n] \bigg| \XOR_S(x) = 1 \bigg\}
+%     \end{align}
+%     Then, we have $|S_0^n(x)| = |S_1^n(x)| = 2^{n-1}$.
+% \end{proposition}
+
+% \begin{proof}
+% The proof follows from induction. In the base case, for when $n=1$, the only valid input that gives $\OR(x)=1$ is $x=1$. Then the conclusion follows immediately as $\XOR_\phi(x) = 0$ and $\XOR_{\{1\}}(x)=1$. Assume now that for some $n\in\PosIntegers$, for all $x\in\Bin^{n-1}$ such that $\OR(x) = 1$, we have $|S_0^{n-1}(x)| = |S_1^{n-1}(x)| = 2^{n-2}$. We need to show that for all $x\in\Bin^n$ such that $\OR(x) = 1$, we have $|S_0^n(x)|=|S_1^n(x)|=2^{n-1}$. 
+% Using $x\|y$ to denote the string $x$ concatenated with $y$, we analyse all the possible cases as follows:
+% \begin{enumerate}
+%     \item Consider $x' = 0^{n-1}$. Then, $|S_0^n(x'\| 1)| = 2^{n-1}$ as only half the subsets will have the $n$-th index.
+%     \item Consider any $x' \in \Bin^{n-1}\backslash \{0^{n-1}\}$, as here $\OR(x')=1$. Then, 
+%     \[
+%         S_0^n(x'\|0) = \bigg\{S, S\cup \{n\} \bigg| S\subseteq [n-1], \XOR_S(x'\|0) = 0\bigg\}.
+%     \]
+%     which has $2^{n-2}$ subsets $S$ from the inductive hypothesis, which gives us $|S_0^n(x'\|0)| = 2 \times 2^{n-2} = 2^{n-1}$.
+%     Similarly, for $x'\|1$ we have 
+%     \[
+%         S_0^n(x'\|1) = \bigg\{S \bigg| S\in S_0^{n-1}(x') \bigg\} \cup \bigg\{S \cup \{n\} \bigg| S\in S_1^{n-1}(x') \bigg\},
+%     \]
+%     which also has $2 \times 2^{n-2} = 2^{n-1}$ elements.
+% \end{enumerate}
+% For all valid $x\in\Bin^n$, that is $\OR(x)=1$, we have $|S_0^n(x)| = 2^{n-1}$.  Therefore, $|S_1^n(x)| = 2^{n-1}$.
+% \end{proof}
+
+% For diagonal gates algorithm:
+% 1. doesnt seem like precision m can be lowered, while using the same phase polynomial structure
+% 2. $Z_2^n$ to $Z_2$ is essentially the same as boolean functions.
+% 3. We can go $Z_p^n$ to $Z_2$ using the fourier transform over abelian groups.

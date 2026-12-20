@@ -1,0 +1,353 @@
+\chapter{Resource Theories of Magic}
+\section{A Resource Hierarchy}
+
+So far we have been working with resource states of the fixed form $(\IdentityCh\otimes \Gamma)(\Phi^+)$, where $\Gamma$ is a unitary from the $k$-th level of the Clifford hierarchy. However, in practice this resource state is prepared using a magic state factory, or magic state distillation \cite{knill2004fault, bravyi2005universal, bravyi2012magic}.
+
+In this section, we relax these assumptions one by one and develop a resource theory that characterizes the transfer of magic from static resources, like Choi states, to dynamic ones, like the final channel applied to an unknown input state.
+
+\subsection{Under a locality constraint}
+
+The problem of generalizing state teleportation given an input state over $\HilbertSpace_{A_1}$ and a resource state over $\HilbertSpace_{A_2}\otimes\HilbertSpace_{B}$ was studied by Werner in \cite{werner2001all}. Here, $dim(\HilbertSpace_{A_1}) = dim(\HilbertSpace_{A_2}) = dim(\HilbertSpace_{B}) =d$.
+Here the subscripts $A$ and $B$ denote that the states in these spaces are held by Alice, and Bob respectively, and no joint operations are allowed between Alice and Bob. He showed that for teleportation schemes over these Hilbert spaces, one is effectively forced to use a resource state that is pure and maximally entangled and the Bell instrument.
+
+\begin{lemma}
+    [All Teleportation Schemes \cite{werner2001all}]\label{lemma:Werner}
+    Consider $d$ dimensional Hilbert spaces $\HilbertSpace_{A_1}, \HilbertSpace_{A_2}$ and $\HilbertSpace_{B}$. Let $\calX$ be an alphabet of size $d^2$. Consider a state $\omega\in\DensityOps(\HilbertSpace_{A_2}\otimes\HilbertSpace_{B})$, channels $T_x:\LinearOps(\HilbertSpace_B)\rightarrow\LinearOps(\HilbertSpace_B)$ for all $x\in\calX$, and a POVM $\{F_x:\LinearOps(\HilbertSpace_{A_1}\otimes \HilbertSpace_{A_2})\ |\ F_x\geq 0 \text{ and } \sum_x F_x = I \}_{x\in\calX}$.
+
+    A Teleportation scheme is described\footnote{Note that in the original paper \cite{werner2001all}, Werner uses the Heisenberg picture, whereas here we use the Schr\"{o}dinger picture. To see why equation \ref{eq:teleportation-equation} makes sense, recall that using the L\"{u}der's rule for measurements, we can write $F_x = M_x^\dagger M_x$ for Kraus operator $M_x$, which gives us a post-measurement state $M_x(\cdot)M_x^\dagger$. Using cyclicity of the partial trace $\tr_{A_1A_2}$, the term in space $\HilbertSpace_{A_1}$ in the partial trace goes from $M_x(\rho)M_x^\dagger$ to $M_x^\dagger M_x\rho = F_x\rho$.} by $(\omega, \{T_x\}_{x\in\calX}, \{F_x\}_{x\in\calX})$ if,
+    \begin{align}\label{eq:teleportation-equation}
+        \sum_{x\in\calX} T_x\circ \tr_{A_1A_2}\big[(F_x\otimes I_{B})(\rho\otimes \omega_{A_2B})\big] = \rho_B
+    \end{align}
+
+    It turns out that $(\omega, \{T_x\}_{x\in\calX}, \{F_x\}_{x\in\calX})$ describes a teleportation scheme if and only if 
+    \begin{enumerate}
+        \item The resource state $\omega$ is pure and maximally entangled.
+        \item The measurement is projective with $F_x = \ket{\Phi_x}\bra{\Phi_x}$, where $\{\ket{\Phi_x}\}_x$ forms the Bell basis.
+        \item The channels $T_x$ are unitary channels that apply unitaries $U_x$ each, where $\{U_x\}_{x\in\calX}$ forms a set of unitary depolarizers, that is $\sum_{x\in\calX} U_x(\rho)U_x^\dagger = \tr(\rho)\frac{I}{d}$.
+    \end{enumerate}
+\end{lemma}
+
+A more general statement that is independent of the dimensions of the Hilbert spaces used was studied in \cite{verdon2024entanglement}.
+
+Note that Lemma \ref{lemma:Werner} is applicable for the given teleportation equation \ref{eq:teleportation-equation}, which assumes a locality constraint between Alice and Bob. Given this locality constraint, we can write a general \emph{gate teleportation equation}, and show an equivalent result:
+
+\begin{proposition}
+    [All Gate Teleportation Schemes (with the locality constraint)]
+    Consider all the objects in the premise of Lemma \ref{lemma:Werner} and parties Alice (with an input state $\rho\in\DensityOps(\HilbertSpace_{A_1})$) and Bob, who cannot perform joint operations (referred to as the locality constraint). Also consider a unitary $U:\LinearOps(\HilbertSpace_B)$.
+
+    A Gate Teleportation scheme is described by $(\omega, \{T_x\}_{x\in\calX}, \{F_x\}_{x\in\calX}, U)$ if,
+    \begin{align}\label{eq:gate-teleportation-equation-with-locality-constraint}
+        \sum_{x\in\calX} T_x\circ \tr_{A_1A_2}\big[(F_x\otimes I_{B})(\rho\otimes (I_{A_2}\otimes U_B)\omega_{A_2B}(I_{A_2}\otimes U_B^\dagger))\big] = U\rho_BU^\dagger
+    \end{align}
+
+    Then, $(\omega, \{T_x\}_{x\in\calX}, \{F_x\}_{x\in\calX},U)$ describes a gate teleportation scheme under the locality constraint if and only if 
+    \begin{enumerate}
+        \item The resource state $\omega$ is pure and maximally entangled.
+        \item The measurement is projective with $F_x = \ket{\Phi_x}\bra{\Phi_x}$, where $\{\ket{\Phi_x}\}_x$ forms the Bell basis.
+        \item The channels $T_x$ are unitary channels that apply unitaries $UU_xU^\dagger$ each, where $\{U_x\}_{x\in\calX}$ forms a set of unitary depolarizers, that is $\sum_{x\in\calX} U_x(\rho)U_x^\dagger = \tr(\rho)\frac{I}{d}$.
+    \end{enumerate}
+\end{proposition}
+\begin{proof}
+    The reverse implication is immediate as given these objects, we can construct the gate teleportation circuit that satisfies Eq. \ref{eq:gate-teleportation-equation-with-locality-constraint}.
+    
+    Consider $(\omega, \{T_x\}_{x\in\calX}, \{F_x\}_{x\in\calX},U)$ that satisfy Eq. \ref{eq:gate-teleportation-equation-with-locality-constraint}.
+    Assume the resource state to be $\omega = \ket{\Omega}\bra{\Omega}$, the channel $T_x$ to have Kraus operators $\{K_{x,\alpha}\}_\alpha$ and the POVM element $F_x$ to have the spectral decomposition
+    \begin{align}
+        F_x = \sum_\beta (A_{x,\beta}\otimes I)\ket{\Phi^+}\bra{\Phi^+}(A_{x,\beta}^\dagger\otimes I) = \sum_{\beta} F_{x,\beta}
+    \end{align}
+
+    Then, from the Eq. \ref{eq:gate-teleportation-equation-with-locality-constraint},
+    \begin{align}
+        \sum_{x,\alpha,\beta} K_{x,\alpha}\bigg(\tr_{A_1A_2} \bigg[ (A_{x,\beta}\otimes I_{A_2})\ket{\Phi^+}\bra{\Phi^+}(A_{x,\beta}^\dagger\otimes I_{A_2}) (\rho \otimes U_B\ \omega_{A_2B}\ U^\dagger_B)  \bigg]   \bigg)K_{x,\alpha}^\dagger = U\rho U^\dagger,
+    \end{align}
+    which gives,
+    \[
+        \sum_{x,\alpha,\beta} K'_{x,\alpha}\left(\tr_{A_1A_2}\Big[\big((A_{x,\beta}\otimes I_{A_2})\ket{\Phi^+}\bra{\Phi^+}(A_{x,\beta}^\dagger\otimes I_{A_2})\big)(\rho\otimes \omega)\Big]\right) K_{x,\alpha}'^\dagger = \rho
+    \]
+
+    where $K'_{x,\alpha} := U^\dagger K_{x,\alpha}\, U$. The Radon-Nikodym theorem for CP maps (\blue{REF.}) gives,
+
+    \[
+    K'_{x,\alpha}\Big(\tr_{A_1A_2}\big[(F_{x,\beta}\otimes I_B)(\rho\otimes\omega)\big]\Big) K_{x,\alpha}'^\dagger \;=\; c_{x,\alpha,\beta}\ \rho.
+    \]
+
+    Taking $\rho = \ket{\phi_1}\bra{\phi_2}$ and arbitrary vectors $\ket{\psi_1}, \ket{\psi_2}$ gives,
+
+    \begin{align}
+        \bra{\psi_1}
+        K'_{x,\alpha}
+        \Bigg(
+        \tr_{A_1A_2}\Bigg[
+            &\Big(
+                {A_{x,\beta}}_{A_1}
+                \ket{\Phi^+}\bra{\Phi^+}_{A_1A_2}
+                {A_{x,\beta}}_{A_1}^\dagger
+            \Big)
+            \ket{\phi_1}\bra{\phi_2}_{A_1}
+            \nonumber\\
+            &\qquad\qquad\qquad\qquad\qquad
+            \cdot
+            \Big(
+                W_{A_2}\ket{\Phi^+}
+                \bra{\Phi^+}_{A_2B}
+                W_{A_2}^\dagger
+            \Big)
+        \Bigg]
+        \Bigg)
+        K_{x,\alpha}'^\dagger
+        \ket{\psi_2}
+        \nonumber\\[1ex]
+        ={}&\bra{\psi_1}\,
+        K'_{x,\alpha}
+        \tr_{A_2}\Bigg[
+            \big|
+                \overline{A_{x,\beta}^\dagger\phi_2}
+            \big\rangle
+            \big\langle
+                \overline{A_{x,\beta}^\dagger\phi_1}
+            \big|
+            \cdot
+            W_{A_2}\ket{\Phi^+}
+            \bra{\Phi^+}_{A_2B}
+            W_{A_2}^\dagger
+        \Bigg]
+        K_{x,\alpha}'^\dagger
+        \ket{\psi_2}
+        \nonumber\\[1ex]
+        ={}&c_{x,\alpha,\beta}\,
+        \braket{\psi_1|\phi_1}\,
+        \braket{\phi_2|\psi_2}.
+    \end{align}
+
+    which implies that,
+    \begin{align}
+        \overline{A}_{x,\beta}\; W \; K_{x,\alpha}'^\dagger \;=\; d\cdot C_{x,\alpha,\beta}\,I
+    \end{align}
+
+    The rest of the proof follows from \cite{werner2001all}.
+    (\blue{Write the rest for completeness.})
+\end{proof}
+
+
+\subsection{A Unitary Hierarchy}
+
+
+
+\blue{Even restricting the resource state to have $2n$ qubits, there is a way of getting a gate $U\in\dCH^4$ with just 1 teleportation by composing the 1-bit teleportation circuit twice.}
+
+\blue{Restricting to $2n$ qubit resource states, is it possible to get any gate outside $\CH^3\cup\dCH^4$?}
+
+
+
+
+
+
+
+
+
+\begin{theorem}
+    Let $S_1,S_2,S_3$ be Hilbert spaces over $n$ qubits and $R_1,R_2$ be Hilbert spaces over $r$ qubits. Let $L=\{L_x:\LinearOps(R_1\otimes S_1)\rightarrow\LinearOps(R_2\otimes S_2)\}_x$ be an instrument with Kraus operators $\{M_{x,\beta}\}_{x,\beta}$ such that,
+    $$L_x(\cdot) = \sum_\beta M_{x,\beta}(\cdot)M_{x\beta}^\dagger,$$
+    and for each $x$, let $\calT_x:\LinearOps(S_2)\rightarrow\LinearOps(S_3)$ be a channel.
+    Let $\sigma = \sum_{\gamma} \lambda_\gamma \ket{\psi_\gamma}\bra{\psi_\gamma}\in \DensityOps(R_1)$ be a resource state (such that $\lambda_\gamma > 0$) and $\rho\in\DensityOps(S_1)$ be an arbitrary input state.
+    If,
+    $$\sum_x \calT_x\circ \tr_{R_2}\circ L_x(\sigma\otimes \rho) = U\rho U^\dagger$$
+    for some unitary $U:S_1\to S_3$, then we have,
+    \begin{enumerate}
+        \item $\calT_x$ is a unitary channel.
+        \item $\{L_x\}_x$ is a one-way LOCC, under the support of the resource state, across $R_1\otimes S_1$, that is,
+        for states $\tau\in\DensityOps(\supp(R_1)\otimes S_1)$, there exists an instrument $\{\widetilde{L}_x\}$ such that $L_x(\tau) = \widetilde{L_x}(\tau)$, and 
+        $$\widetilde{L_x}(\cdot) = \sum_{x,\beta} Q_{x,\beta}\otimes V_x (\cdot) Q_{x,\beta}^\dagger\otimes V_x^\dagger.$$
+        where
+        $\{Q_{x,\beta}\}_{x,\beta}$ is an instrument on $R_1$ and $V_x$ is a unitary on $S_1$.
+        Alternatively, $M_{x,\beta}(P_\sigma\otimes I)=Q_{x,\beta}\otimes V_x$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    Let $\{K_{x,\alpha}\}_\alpha$ be Kraus operators of channel $\calT_x$. If $\sigma$ is not full rank, then use the Gram-Schmidt method to get a basis $\{\ket{\psi_i}\}_i$ for $R_1$ that contains $\supp(\sigma)$. 
+    We have,
+    \begin{align}
+        U\rho U^\dagger &= \sum_x \calT_x\circ \tr_{R_2}\circ L_x(\sigma\otimes \rho)\\
+        &= \sum_{x,i,\alpha,\beta,\gamma} \underbrace{\sqrt{\lambda_\gamma}\ K_{x,\alpha} (\bra{\psi_i}_{R_2}\otimes I_{S_2})M_{x,\beta}(\ket{\psi_\gamma}_{R_1}\otimes I_{S_1})}_{N_{x,i,\alpha,\beta,\gamma}}\ \rho\ N_{x,i,\alpha,\beta,\gamma}^\dagger.
+    \end{align}
+
+
+
+    As $N_{x,i,\alpha,\beta,\gamma}$ form Kraus operators of a unitary channel, using Prop. \ref{corollary-radon-nikodym}, we know that for all $x,i,\alpha,\beta,\gamma$,
+    % corollary is that if the final map is unitary then all kraus ops are proportional to unitary.
+    \begin{align}
+    K_{x,\alpha} \underbrace{\sqrt{\lambda_\gamma}\ (\bra{\psi_i}_{R_2}\otimes I_{S_2})M_{x,\beta}(\ket{\psi_\gamma}_{R_1}\otimes I_{S_1})U^\dagger}_{F_{x,i,\beta,\gamma}} = c_{x,i,\alpha,\beta,\gamma}\ U
+    \end{align}
+    for some $c_{x,i,\alpha,\beta,\gamma}\in \ComplexNum$. 
+    
+    Since the overall channel is non zero, there exist a tuple $(x,i,\alpha,\beta,\gamma)$ such that $c_{x,i,\alpha,\beta,\gamma}\neq 0$. For such tuples we get $K_{x,\alpha}F_{x,i,\beta,\gamma}=c_{x,i,\alpha,\beta,\gamma}I$. Note that both $K_{x,\alpha}$ and $F_{x,i,\beta,\gamma}$ are square operators. Using the identity $\det(AB) = \det(A).\det(B)$ for square matrices, and $\det(I)\neq 0$, we get that $K_{x,\alpha}$ and $F_{x,i,\beta,\gamma}$ are both invertible, which gives
+    \begin{align}
+        &\frac{1}{c_{x,i,\alpha,\beta,\gamma}}K_{x,\alpha} = F_{x,i,\beta,\gamma}^{-1}. 
+    \end{align}
+    Therefore, for $\alpha,\alpha'$ in such tuples, $K_{x,\alpha}\propto K_{x,\alpha'}$, which implies that the Kraus rank of such channels is 1, and $\calT_x$ is a unitary channel\footnote{If there is some $x'$ for which for all $i,\alpha,\beta,\gamma$ we have $c_{x',i,\alpha,\beta,\gamma}=0$, then the map $T_{x'}$ is never applied in the mechanism, and can be ignored.}. Let this unitary be $T_x$.
+
+    Now, by a similar argument,
+    $$\sqrt{\lambda_\gamma}\ T_x (\bra{\psi_i}_{R_2}\otimes I_{S_2})M_{x,\beta}(\ket{\psi_\gamma}_{R_1}\otimes I_{S_1}) = d_{x,i,\beta,\gamma}\ U$$
+    for some $d_{x,i,\beta,\gamma}\in \ComplexNum$.
+
+    Taking $\widetilde{d_{x,i,\beta,\gamma}} := d_{x,i,\beta,\gamma}/\sqrt{\lambda_\gamma}$ and $V_x:= T_x^\dagger U$, we get
+    \begin{align}
+        (\bra{\psi_i}\otimes I) M_{x,\beta}(\ket{\psi_\gamma}\otimes I) = \widetilde{d_{x,i,\beta,\gamma}}V_x.
+    \end{align}
+
+    Note how using the completeness relation we can write,
+    \begin{align}
+        M_{x,\beta} &:= \sum_{k,l} (\ket{\psi_k}\bra{\psi_k}\otimes I) M_{x,\beta}(\ket{\psi_l}\bra{\psi_l}\otimes I)\\
+        &=\sum_{k,l} \ket{\psi_k}\bra{\psi_l}\otimes \underbrace{\bra{\psi_k}M_{x,\beta}\ket{\psi_l}}_{M_{x,\beta}^{k,l}}.
+    \end{align}
+
+    Then,
+    \begin{align}
+        (\bra{\psi_i}\otimes I) M_{x,\beta}(\ket{\psi_\gamma}\otimes I) &= \sum_{k,l} (\bra{\psi_i}\otimes I) \ket{\psi_k}\bra{\psi_l} \otimes M_{x,\beta}^{k,l} (\ket{\psi_\gamma}\otimes I)\\
+        &=M_{x,\beta}^{i,\gamma} = \widetilde{d_{x,i,\beta,\gamma}} V_x
+    \end{align}
+    which implies that
+    \begin{align}
+        M_{x,\beta} &= \sum_{k,l} \ket{\psi_k}\bra{\psi_l} \otimes M_{x,\beta}^{k,l}\\
+        &= \sum_{k,l} \ket{\psi_k}\bra{\psi_l}\otimes \widetilde{d_{x,i,\beta,\gamma}} V_x\\
+        &= \underbrace{\sum_{k,l} \widetilde{d_{x,i,\beta,\gamma}} \ket{\psi_k}\bra{\psi_l}}_{Q_{x,\beta}}\otimes V_x
+    \end{align}
+    
+    Note how $V_x$ is unitary by definition.
+
+    Since $\{L_x\}_x$ is a valid instrument, it is trace-preserving overall, so
+    $\sum_{x,\beta} M_{x,\beta}^\dagger M_{x,\beta} = I_{R_1\otimes S_1}.$
+    Restricting to the support of $\sigma$, sandwich this identity between $\bra{\psi_\gamma}\otimes I_{S_1}$ and $\ket{\psi_{\gamma'}}\otimes I_{S_1}$ for $\gamma,\gamma'$ such that $\lambda_\gamma,\lambda_{\gamma'}>0$:
+    \begin{align}
+        \sum_{x,\beta} (\bra{\psi_\gamma}\otimes I) M_{x,\beta}^\dagger M_{x,\beta} (\ket{\psi_{\gamma'}}\otimes I) = \delta_{\gamma\gamma'} I_{S_1}.
+    \end{align}
+    Using the completeness relation for basis $\{\ket{\psi_i}\}_i$,
+    \begin{align}
+        \sum_{x,\beta,i} \left(M_{x,\beta}^{i,\gamma}\right)^\dagger M_{x,\beta}^{i,\gamma'} = \delta_{\gamma\gamma'} I_{S_1}.
+    \end{align}
+    Substituting the block form $M_{x,\beta}^{i,\gamma} = \widetilde{d}_{x,i,\beta,\gamma}\, V_x$, valid for $\gamma$ in the support of $\sigma$, gives
+    \begin{align}
+        \sum_{x,\beta,i} \overline{\widetilde{d}_{x,i,\beta,\gamma}}\ \widetilde{d}_{x,i,\beta,\gamma'}\ V_x^\dagger V_x = \delta_{\gamma\gamma'} I_{S_1}.
+    \end{align}
+    Since $V_x$ is unitary, $V_x^\dagger V_x = I_{S_1}$, and this reduces to the scalar identity
+    \begin{align}
+        \sum_{x,\beta,i} \overline{\widetilde{d}_{x,i,\beta,\gamma}}\ \widetilde{d}_{x,i,\beta,\gamma'} = \delta_{\gamma\gamma'}. \label{eq:d-orthogonality}
+    \end{align}
+    
+    Recall $Q_{x,\beta} = \sum_{k,l} \widetilde{d}_{x,k,\beta,l} \ket{\psi_k}\bra{\psi_l}$, where $l$ ranges over indices in $\supp(\sigma)$. Then
+    \begin{align}
+        \bra{\psi_\gamma} \left(\sum_{x,\beta} Q_{x,\beta}^\dagger Q_{x,\beta}\right) \ket{\psi_{\gamma'}}
+        &= \sum_{x,\beta,i} \overline{\widetilde{d}_{x,i,\beta,\gamma}}\ \widetilde{d}_{x,i,\beta,\gamma'} \\
+        &= \delta_{\gamma\gamma'},
+    \end{align}
+    where the last equality follows from Eq.~\eqref{eq:d-orthogonality}. Hence
+    \begin{align}
+        \sum_{x,\beta} Q_{x,\beta}^\dagger Q_{x,\beta} = I_{\supp(\sigma)},
+    \end{align}
+    so $\{Q_{x,\beta}\}_{x,\beta}$ satisfies the completeness relation of a valid quantum instrument on $R_1$, restricted to $\supp(\sigma)$.
+
+    Extend the action of $Q_{x,\beta}$ on $\supp(\sigma)^\perp$,
+    with operators that act as $0$ on $\supp(\sigma)$, and define
+    the instrument
+    $$\widetilde{L_x}(\cdot) = \sum_{\beta} Q_{x,\beta}\otimes V_x
+    (\cdot) Q_{x,\beta}^\dagger\otimes V_x^\dagger,
+    $$
+    which completes the proof.
+\end{proof}
+
+You need some kind of coupling between the resource register and the input state register to transfer the resource to the input state.
+
+
+
+
+
+        
+        
+        
+\gray{
+$M_{x,\beta} (P^\sigma_{R_1}\otimes I_{S_1}) = Q_{x,\beta}\otimes V_x$, where $P^\sigma$ is the projector onto $\supp(\sigma)$,
+In other words, $T_x$ acts like a correction unitary channel and 
+}
+
+
+\emph{Standard Teleportation as an example:} Take $r = 2n$, and an equal partition $R_1 = R_1^A\otimes R_1^B$. The resource state, and its corresponding projector is the rank 1 operator $\sigma = P_\sigma = \ket{\Phi_U}\bra{\Phi_U}$ with support $\supp(\sigma) = \ket{\Phi_U}$. The operation $L_x$ can be written with one Kraus operator $M_x=\bra{\Phi_x}_{R_1^A,S_1}\otimes I_{R_1^B\to S_2}$ that relabels the registers $S_1, R_1^B$ and applies a Bell measurement on $R_1^A\otimes S_1$. From the above lemma, we get that $M_x(P_\sigma\otimes I) = $.
+
+\blue{
+\begin{enumerate}
+    \item Complete the above lemma (for Tx being unitary, and the argument involving support of sigma).
+    \item Example of the above lemma: Applied to teleportation.
+    \item Teleportation gadget also satisfies the resource non generation constraint.
+    \item 
+\end{enumerate}
+}
+
+
+
+
+% \subsection{Nogo on dimension of the resource state}
+
+% If $rank(\sigma) < n$ then we get no unitaries outside of Clifford gates.
+
+% \gray{For the proof idea, it is not enough to use the no-programming theorem as one can change the resource state, so we need to show no matter which resource is taken, this statement is true. This is because all diagonal gates commute and we only need to worry about the $X$ error.}
+
+
+
+% The term magic state was first used in https://arxiv.org/pdf/quant-ph/0403025.
+
+% % \section{The Clifford Group}
+% Check out this paper: Application of resource theory based on free Clifford+kT
+% computation to early fault-tolerant quantum computing https://arxiv.org/pdf/2508.14546
+
+% See this paper which talks about no-go theorems on magic monotones and the diagonal clifford hierarchy.
+
+
+
+% Over a single qubit, the Pauli $X$ and $Z$ gates are defined as,
+% \begin{align}
+% &X := \sum_{i\in\Bin} \ket{i+1\ mod\ 2}\bra{i}
+% &Z := \sum_{i\in\Bin} (-1)^{i} \ket{i}\bra{i}
+% \end{align}
+
+% For the rest of this section, consider an $n$-qubit Hilbert space $\HilbertSpace$.
+
+% \begin{definition}
+%     [Pauli Group]\label{def:Pauli-Group}
+%     The $n$-qubit Pauli group $\PauliGrp_n$ is defined as,
+%     \begin{align}
+%     \PauliGrp_n := \bigg\{ i^k \bigotimes_{j=1}^{n} X^{x_j}Z^{z_j} \bigg|\ where\ k\in [4]\ and\ x_j,z_j\in \Bin \bigg\}
+%     \end{align}
+% \end{definition}
+
+% It is easy to verify that $\PauliGrp_n$ is a non-Abelian group \footnote{Note how $XZ = -ZX$.} under matrix multiplication.
+
+% \begin{definition}
+%     [Stabiliser Group]\label{def:Stabiliser-Group}
+    
+% \end{definition}
+
+
+
+% \begin{definition}
+%     [Clifford Group]\label{def:Clifford-Group}
+%     The $n$-qubit Clifford group $\CliffordGrp$ (TEST: $\dCH^2$. and space of density operators $\DensityOps(\HilbertSpace)$) is defined as the normalizer of the $n$-qubit Pauli group under the unitary group $\UnitaryGrp(2^n)$. That is,
+%     \begin{align}
+%         \CliffordGrp := \mathcal{N}_{\UnitaryGrp}(\PauliGrp) = \bigg\{ G \in \UnitaryGrp(2^n) \bigg| \forall P \in \PauliGrp_n, UPU^\dagger \in \PauliGrp \bigg\}.
+%     \end{align}
+% \end{definition}
+
+
+
+
+
+% \blue{Define Stabilizer States, convStab, etc. Define robustness of magic.}
+
+% \begin{proposition}
+%     $\mathcal{R}(\rho) = 1$ if and only if $\rho \in \DensityOps(\HilbertSpace)$ is a stabilizer state (or in convStab).
+% \end{proposition}
+
+% % \section{Stabilizer Theory}
+
+% Robustness of magic: $\mathcal{R}(\rho) = 1$ iff $\rho$ is in $convStab$.
+
+
