@@ -1,5 +1,5 @@
-\chapter{Resource Theories of Magic}
-\section{A Resource Hierarchy}
+\chapter{Generalising Gate Teleportation}\label{chapter:Generalising-Gate-Teleportation}
+% \section{A Resource Hierarchy}
 
 So far we have been working with resource states of the fixed form $(\IdentityCh\otimes \Gamma)(\Phi^+)$, where $\Gamma$ is a unitary from the $k$-th level of the Clifford hierarchy. However, in practice this resource state is prepared using a magic state factory, or magic state distillation \cite{knill2004fault, bravyi2005universal, bravyi2012magic}.
 
@@ -145,7 +145,7 @@ Note that Lemma \ref{lemma:Werner} is applicable for the given teleportation equ
 
 
 
-\begin{theorem}
+\begin{theorem}\label{thm:a-generalisation-of-gate-teleportation}
     Let $S_1,S_2,S_3$ be Hilbert spaces over $n$ qubits and $R_1,R_2$ be Hilbert spaces over $r$ qubits. Let $L=\{L_x:\LinearOps(R_1\otimes S_1)\rightarrow\LinearOps(R_2\otimes S_2)\}_x$ be an instrument with Kraus operators $\{M_{x,\beta}\}_{x,\beta}$ such that,
     $$L_x(\cdot) = \sum_\beta M_{x,\beta}(\cdot)M_{x\beta}^\dagger,$$
     and for each $x$, let $\calT_x:\LinearOps(S_2)\rightarrow\LinearOps(S_3)$ be a channel.

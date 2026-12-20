@@ -4,9 +4,17 @@ Research in quantum information science has skyrocketed in the last few decades.
 
 \section{The Clifford Hierarchy}
 
-The Clifford hierarchy was introduced in \cite{gottesman1999quantum} as a hierarchy of gates that can be implemented fault-tolerantly using quantum teleportation as a primitive. Since then, a whole sea of results has been discovered in an effort to characterize these gates \cite{cui2017diagonal, zeng2008semi}. This class of gates has also shown itself in unexpected places, like no-go theorems in quantum error correction \cite{bravyi2013classification}. What is interesting is that many of these results are not motivated by teleportation, which makes the Clifford hierarchy (as it is defined algebraically) a useful object to study. In this document there are 2 working threads: the first is to capture the notion of approximation, and the second is to study ways to generalize the existing structure of teleportation which gives rise to a hierarchy of channels from a resource theoretic point of view.
+The Clifford hierarchy was introduced in \cite{gottesman1999quantum} as a hierarchy of gates that can be implemented fault-tolerantly using quantum teleportation as a primitive. Since then, a whole sea of results has been discovered in an effort to characterize these gates \cite{cui2017diagonal, zeng2008semi}. This class of gates has also shown itself in unexpected places, like no-go theorems in quantum error correction \cite{bravyi2013classification}. What is interesting is that many of these results are not motivated by teleportation, which makes the Clifford hierarchy (as it is defined algebraically) a useful object to study. We first study how one can introduce approximations in the original definition of the Clifford hierarchy (see \Cref{chapter:Approximations-in-the-Clifford-Hierarchy}). 
 
-Literature on the Clifford hierarchy so far involves unitaries that are precisely in the hierarchy. However real systems might involve implementing unitaries that are some small distance away from the unitary that is intended. With this motivation in mind, we explore what it means to work with an approximate version of the Clifford hierarchy for when the objects in discussion are unitaries, and then more generally, channels. With near term systems in mind, we study these definitions under approximations up to a constant factor $\epsilon$. We also study the structure of the teleportation protocol itself, and try to generalise it.
+We first define an approximate Clifford hierarchy based on gates that are $\epsilon$-close in operator norm with gates in the original hierarchy (denoted by $\CH^{k}_\epsilon$). This is also referred to as the ``direct'' approximate Clifford hierarchy.
+
+Then, we also define a ``conjugating'' approximate Clifford hierarchy, which involves gates such that, one conjugating them with Pauli gates, we get a gate that lies in the lower level of the original Clifford hierarchy. These are denoted by $\widetilde{\CH^k_\e}$.
+
+Finally, we motivate a study of a more general version of the Clifford hierarchy, based on its structure that uses teleportation (see \Cref{chapter:Generalising-Gate-Teleportation}).
+
+%  In this document there are 2 working threads: the first is to capture the notion of approximation, and the second is to study ways to generalize the existing structure of teleportation which gives rise to a hierarchy of channels from a resource theoretic point of view.
+
+% Literature on the Clifford hierarchy so far involves unitaries that are precisely in the hierarchy. However real systems might involve implementing unitaries that are some small distance away from the unitary that is intended. With this motivation in mind, we explore what it means to work with an approximate version of the Clifford hierarchy for when the objects in discussion are unitaries, and then more generally, channels. With near term systems in mind, we study these definitions under approximations up to a constant factor $\epsilon$. We also study the structure of the teleportation protocol itself, and try to generalise it.
 
 % Not done yet :(
 % , and then with error that decreases in the size of the system. Then, taking inspiration from \cite{gosset2025multi}, we study whether the diagonal Clifford hierarchy can be approximated with mixtures of unitaries.
@@ -15,21 +23,66 @@ Literature on the Clifford hierarchy so far involves unitaries that are precisel
 
 %  define a notion of a resource hierarchy that works on the same principle of taking a resource state and applying the map embedded in it to an unknown input state using free operations. Then we generalize this further using the language of higher order quantum maps.
 
-
 \section{NPA-like Hierarchies and their application to Device-Independent Protocols}
 
+The NPA hierarchy was introduced by Navascues, Pironio, Acin in \cite{navascues2008convergent} to give upper bounds on the winning probabilities of players in a nonlocal game. It is a hierarchy of semi-definite programs, which gives tighter upper bounds to the value of a nonlocal game. That is, if the value of a nonlocal game $\calG$ is $\omega_{\qc}(\calG)$, when the players are restricted to quantum strategies that involve commuting measurements, and if the value obtained at the $\ell$-th level of the NPA hierarchy is $\omega^{(\ell)}_{\NPA}(\calG)$, then we have,
+\begin{align}
+    \omega^{(1)}_{\NPA}(\calG) \leq \omega^{(2)}_{\NPA}(\calG) \leq \omega^{(3)}_{\NPA}(\calG) \leq \dots \leq \omega_{\qc}(\calG).
+\end{align}
+
+Moreover, in the limit, it turns out that 
+\begin{align}
+    \lim_{\ell\to \infty} \omega^{(\ell)}_{\NPA}(\calG) = \omega_{\qc}(\calG).
+\end{align}
+
+The work by Kalai, Lombardi, Vaikuntanathan, and Yang \cite{kalai2023quantum}, asked the question: is it possible replace the requirement of having a spatial separation for nonlocal games into a temporal one? They defined the notion of compiled nonlocal games, in which the referee interacts with a single prover that mimicks the behaviour of players in a nonlocal game. The queries are encrypted using quantum homomorphic encryption (QHE), such as in in \cite{mahadev2020classical}, which prevents the single prover from using previous queries to improve its probability of winning the game. The work \cite{kalai2023quantum} showed the following properties for compiled nonlocal games:
+
+\begin{enumerate}
+    \item Classical Soundness: no classical strategy can produce a correlation with value greater than the classical value of the underlying nonlocal game.
+    \item Quantum Completeness: there exists a quantum strategy that can produce a correlation that matches the quantum value of the underlying nonlocal game.
+\end{enumerate}
+
+For a while it remained open whether quantum soundness holds for compiled nonlocal games. The works \cite{baroni2026bounding,baroni2025quantitative} resolved this problem by introducing sequential algebraic strategies based on $C^*$-algebras.
+
+One can think of compiled nonlocal games as a special kind of sequential interaction in which players cannot signal backward in time (due to sequentiality). And, due to QHE, under computational assumptions, they cannot signal information given by the referee forward in time. If one replaces this "computational no-signalling" forward in time, with a fully no-signalling constraint, then we essentially have a nonlocal game. One can also allow remove certain, forward in time no-signalling constraints, say between players $i$ and $i+1$, to allow for a different kind of interaction, i.e. one that need not model a (compiled) nonlocal game.
+
+This can be applied to device-independent protocols between 2 parties, which are classical, but have access to boxes from a quantum device. Then, for the analysis, one can think of the classical party as a referee that takes part in a sequential interaction with a potentially malicious and quantum adversary, but that exchanges classical messages with the honest party. Our key idea for analysing the cheating probability of malicious players is to split the adversary into ``players'' taking part in such interactions. The boxes held by the honest party are then ``sent'' to the adversary's laboratory, under the constraint that this box cannot interact with the rest of the adversaries' equipment. 
+
+For instance, refer to image \Cref{fig:mixed-adv}. Here, the honest party acts as a referee, and is represented by classical algorithms $\mathcal{A}_1,\mathcal{A}_2,\mathcal{A}_3$. The honest party also possess a box that comes from a quantum device. One can think of ``pushing'' this box over to the adversary's side, under the constraint that it cannot interact with the rest of the adversary. This means that the only way an adversary can tamper with this box is by changing its states and measurements \emph{before} the protocol begins. The honest party then queries its box with $y_1$ and receives an output $a_1$. Then, it sends a string $m_1$ to the adversary, and receives a string $m_2$. Then, based on the description of the protocol, the referee performs some computation using $y_1,a_1,m_1,m_2$, and sends $m_3$ to the adversary, who replies with a message $m_4$. Note that the adversary can maintain a ``state'' on receiving $m_1$, and is allowed to signal forward. 
+
+The same interaction can be model a quantum adversary (see \Cref{fig:mixed-adv-quantum}), which prepares a state $\ket{\psi}$ across the box, and its own Hilbert space. Then, based on the input $y_1$, the box applies a measurement on its state and produces an outcome $a_1$. On input $m_1$, the adversary applies a unitary $U_{m_1}$ that depends on this string $m_1$, and then performs a measurement on part of its Hilbert space to obtain an outcome $m_2$. Finally, the adversary uses the input $m_3$ to perform a measurement on a state, that now might depend on $m_1,m_2$ due to the statefulness of the adversary, to produce an output string $m_4$.
+
+{\setlength{\intextsep}{0pt}% no extra space above/below this figure
+\begin{figure}[H]
+  \centering
+  \subfloat[The referee's algorithms $\mathcal{A}_1,\mathcal{A}_2,\mathcal{A}_3$ against an adversary.\label{fig:mixed-adv}]{%
+    \includegraphics[width=0.48\linewidth]{figures/7_mixed_adv.pdf}}%
+  \hfill
+  \subfloat[The adversaries' quantum strategy on a shared state $|\psi\rangle$.\label{fig:mixed-adv-quantum}]{%
+    \includegraphics[width=0.48\linewidth]{figures/8_mixed_adv.pdf}}
+
+  \caption{The referee's algorithms against an adversary (left) and its quantum strategy (right).\label{fig:mixed-adv-full-fig}}
+  \label{fig:MixedAdv-full}
+\end{figure}
+}
+
+In this ``honest-party-as-a-referee'' paradigm, the honest party runs tests in the protocol, and if at any point it detects cheating, it aborts. In the analysis, the referee is required to know if the malicious party has achieved its outcome without triggering an abort. If so, then the referee outputs \emph{accept}. Based on this model, we then define a $C^*$-algebra that captures all correlations that an adversary can use (that may be beyond quantum mechanics), and then we run the NPA-like hierarchy based on this algebra to obtain upper bounds on the cheating probabilities of the adversary. Even though the NPA hierarchy requires a lot of compute, we find that at levels 1 and 2, we are able to obtain useful upper bounds.
+
+We use this this technique to give upper bounds on the adversary's cheating probabilities in device-independent weak coin flipping (DI-WCF) and device-independent XOR oblivious transfer (DI-XOR-OT).
 
 
-NPA-stuff.
-
-
-Introduction goes here \ldots
-Hello, here I will write \textcolor{darkblue}{something}.
-Link to github repository: 
 
 
 
-Now I will reference some paper here \cite{werner2001all}.
+% Our key idea is to split the adversary into ``players'' taking part in interactions similar to the ones in compiled nonlocal games.
+
+% NPA-stuff.
+
+% Introduction goes here \ldots
+% Hello, here I will write \textcolor{darkblue}{something}.
+% Link to github repository: 
+
+% Now I will reference some paper here \cite{werner2001all}.
 
 % \section{Structure of the Thesis}
 
@@ -42,18 +95,110 @@ Now I will reference some paper here \cite{werner2001all}.
 
 % Appendices have basic math like linear algebra, group/ring theory, Boolean functions/fourier transform, C* algebras, Banach Alaoglu Theorem etc, Gelfand Transform etc.
 
-
-
 \section{AI Use Statement}
 The author declares no substantial use of AI/LLMs in the writing of this thesis. The technical content presented has been developed by the author along with discussions with mentors and collaborators with credit noted in \Cref{sec:Technical-Contribution}. LLMs were used to optimise code, for \LaTeX formatting, and for generating figures in TikZ. 
 
 Click \href{https://github.com/amkolhe/MS-Thesis}{[here]} for the Github repository hosting this thesis.
 
-
-
 \section{Technical Contribution}\label{sec:Technical-Contribution}
+The last few decades has seen a boom in collaborative science. The following list contains the technical contribution of this thesis, which is based on work done with the author along with discussions with collaborators.
 
+\begin{enumerate}
+    \item Based on discussions with Varun Narasimhachar, Uttam Singh, Kishor Bharti, and Tobias Haug:
+    
+    \begin{enumerate}
+        \item We propose potential definitions for an approximate version of the Clifford hierarchy. Based on the amount of approximation, for the single-qubit case, we characterise a phase-transition effect, which answers the question: 
+        
+        \begin{center}
+            \emph{Can gates in higher levels of the Clifford hierarchy lie in lower levels if one allows for approximations?} 
+        \end{center}
 
+        \item We study how one can generalise the gate teleportation protocol, and motivate a ``generalised'' version of the Clifford hierarchy.
+    \end{enumerate}
 
+    \item Based on work (see \cite{arora2026analyse}) with Atul Singh Arora, Dominik Leichtle, and Rishikesh Singh:
+    
+    \begin{enumerate}
+        \item We show how one can view device-independent protocols as a sequential interaction, and how this observation can be used to provide upper bounds on the cheating probabilities of adversaries using NPA-like hierarchies.
+        \item Previous work (\cite{arora2024improving}) proposed these protocols for DI-WCF. In their work, they describe a ``$\epsilon$-prior self-testing'' stage, in which an honest party has a guarantee on the boxes in its possession. Their work relied on an analysis for finite dimensional adversaries, for when $\epsilon\to 0$, and under certain continuity conjectures. Our algebraic techniques circumvent this, and prove upper bounds on potentially infinite dimensional adversaries, for quantitative values of $\epsilon$.
+        \item To handle the prior self-testing stage, we introduce new elements (called \emph{ghost operators}) in the set of generators that are used to define the $C^*$-algebra.
+        \item We give better protocols for DI-XOR-OT, with lower cheating probabilities for Alice.
+    \end{enumerate}
+\end{enumerate}
 
+\textbf{More concretely, in \Cref{part:Clifford-Hierarchy-Stuff}, we show the following theorems.}
 
+\begin{theorem}{Clifford Covariance (informal, see \Cref{thm:Clifford-Covariance-Approximate-Case})}\label{thm:intro-Clifford-Covariance-Approximate-Case}
+\begin{enumerate}
+    \item If $U\in \CH_\e^k$ then $L_1UL_2 \in \CH_\e^k$.
+    \item If $U\in \widetilde{\CH^k_\e}$ then $L_1UL_2 \in \widetilde{\CH^k_\e}$.
+\end{enumerate}
+Here, $L_1,L_2$ are arbitrary Clifford gates.
+\end{theorem}
+
+\begin{lemma}
+    {No-collapse in the Approximate Clifford hierarchy (informal, see \Cref{lem:knc})}\label{lem:intro-knc}
+    For enough $\e < 0.7654$, the exact Clifford hierarchy introduces a new gate at every level that is not present in lower levels of the conjugating approximate Clifford hierarchy.
+\end{lemma}
+
+\begin{lemma}{The Exact Clifford Hierarchy for a single qubit lies at a finite level in the Approximate case (informal, see \Cref{lemma:exactCH-in-conjACH})}\label{lemma:intro-exactCH-in-conjACH}
+    For $\e > 0$, in the single qubit, the exact Clifford hierarchy lies at the $k_{c}$-th level of the conjugating approximate Clifford hierarchy. Here,
+    \begin{equation}\label{defn:intro-k_c}
+        k_c := \max\bigg\{ \bigg\lceil \log_2\bigg(\frac{\pi}{\arcsin(\e/4)} \bigg)\bigg\rceil - 1,\  2\bigg\}
+    \end{equation}
+
+    Moreover, this threshold is tight for the single qubit. That is, $k_c - k_{nc} = 1$ for small $\e$.
+\end{lemma}
+
+\begin{proposition}[Collapse for the Single Qubit Case (informal, see \Cref{prop:collapse-single-qubit-case})]
+    For any $\e>0$, we have 
+    $$\bigcup_{k=1}^{\infty} \CH^k_\e \subseteq \CH^{k_c}_{\BigO(\e)}.$$
+    Here, $k_c$ is from \Cref{defn:intro-k_c}.
+\end{proposition}
+
+\begin{theorem}[A Generalisation of Gate Teleportation (informal, see \Cref{thm:a-generalisation-of-gate-teleportation})]
+    Consider a resource state over register $R_1$, and an unknown state over register $S_1$. If one applies an instrument specified by CP maps $L_x$ (which outputs a state over registers $R_2\otimes S_2$), followed by a channel $T_x$ (from register $S_2$ to register $S_3$), based on outcome $x$, then, if the final map is unitary, i.e.
+    \begin{align}
+    \end{align}
+    
+    we have the following:
+    \begin{enumerate}
+        \item The channel $T_x$ is unitary
+        \item The instrument specified by $L_x$'s is a one-way LOCC under the support of the resource state.
+    \end{enumerate}
+\end{theorem}
+
+\textbf{
+More concretely, in \Cref{part:NPA-DI-2PC-stuff}, we show the following theorems.
+}
+
+Using our ``ghost operator'' technique to analyse protocols with ``prior self-testing'', we obtain three kinds of results.
+
+\begin{thm}\label{thm:tech-overview-numerics-thm-1}
+One can define algebraic strategies using ghost operators that enforce the $\epsilon$-prior self-test guarantee, for finite $\epsilon\in [0,1]$, on Alice's or Bob's boxes
+    in Protocols P and Q respectively to get a complete analysis against potentially infinite dimensional adversaries. Numerically we find,
+    $$p^*_B(P)\leq 0.668204$$
+\end{thm}
+
+\emph{In contrast:} the work \cite{arora2024improving} shows $p^*_B(P)\leq 0.667$ numerically with an analysis contingent on continuity conjectures, for the limit $\epsilon\to 0$, and for finite dimensional adversaries.
+
+\begin{thm}\label{thm:tech-overview-numerics-thm-2}
+This formalism can handle both standard, and abort-phobic compositions of Protocols W,P, and Q, including the $\bot\bot$ type compositions, for which no previous analysis was known. Numerically we find,
+    \begin{align}
+    p^*_{A,B}(\Comp^{\bot\bot}(W))\leq 0.82864\\
+    p^*_{A,B}(\Comp^{\bot\bot}(P))\leq 0.80002\\
+    p^*_{A,B}(\Comp^{\bot\bot}(W^{r-1},P))\leq 0.81027
+    \end{align}
+\end{thm}
+
+\emph{In contrast:} This is close (up to numerical precision) to the cheating probability $p^*_{A,B}(\Comp^{L\bot}_{\epsilon}(\text{Q}^{r-1},\text{P}))\approx 0.791044$, computed in \cite{arora2024improving}, with an analysis contingent on continuity conjectures, for the limit $\epsilon\to 0$, and for finite dimensional adversaries.
+
+\begin{thm}\label{thm:tech-overview-numerics-thm-3}
+One can also define algebraic strategies using ghost operators to give an analysis of new DI-XOR-OT protocols, in which an honest party could have an $\epsilon$-prior self-test guarantee on the box in its possession. Numerically, we find
+    \begin{align}
+    p^*_A(\mathsf{OT}_4^B(q_A=0.6, q_B=0,\epsilon=0))\leq 0.83600\\
+    p^*_A(\mathsf{OT}_4^B(q_A=0.6, q_B=0,\epsilon=0))\leq 0.98271
+    \end{align}
+\end{thm}
+
+\emph{In contrast:} The best known work \cite{Kundu2022deviceindependent} gave a protocol which had cheating probabilities $p^*_A\leq 0.96440$ and $p^*_B\leq 0.99204$

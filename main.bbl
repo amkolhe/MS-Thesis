@@ -1,6 +1,11 @@
 \newcommand{\etalchar}[1]{$^{#1}$}
 \begin{thebibliography}{BAVHS24}
 
+\bibitem[AKLS26]{arora2026analyse}
+Atul~Singh Arora, Aryaman~Manish Kolhe, Dominik Leichtle, and Rishikesh Singh.
+\newblock How to analyse stateful device independent adversaries: improved coin flipping and oblivious transfer protocols.
+\newblock {\em arXiv preprint arXiv:2612.22955}, 2026.
+
 \bibitem[ASVH24]{arora2024improving}
 Atul~Singh Arora, Jamie Sikora, and Thomas Van~Himbeeck.
 \newblock Improving device-independent weak coin flipping protocols.
@@ -25,6 +30,11 @@ Sergey Bravyi and Alexei Kitaev.
 Sergey Bravyi and Robert K{\"o}nig.
 \newblock Classification of topologically protected gates for local stabilizer codes.
 \newblock {\em Physical review letters}, 110(17):170503, 2013.
+
+\bibitem[BKL{\etalchar{+}}25]{baroni2025quantitative}
+Matilde Baroni, Igor Klep, Dominik Leichtle, Marc-Olivier Renou, Ivan {\v{S}}upi{\'c}, Lucas Tendick, and Xiangling Xu.
+\newblock Quantitative quantum soundness for all multipartite compiled nonlocal games.
+\newblock {\em arXiv preprint arXiv:2509.25145}, 2025.
 
 \bibitem[BLJ{\v{S}}26]{baroni2026bounding}
 Matilde Baroni, Dominik Leichtle, Sini{\v{s}}a Jankovi{\'c}, and Ivan {\v{S}}upi{\'c}.
@@ -51,6 +61,11 @@ Daniel Gottesman.
 \newblock Surviving as a quantum computer in a classical world.
 \newblock {\em Textbook manuscript preprint}, 8(8.1):8--2, 2024.
 
+\bibitem[KLVY23]{kalai2023quantum}
+Yael Kalai, Alex Lombardi, Vinod Vaikuntanathan, and Lisa Yang.
+\newblock Quantum advantage from any non-local game.
+\newblock In {\em Proceedings of the 55th Annual ACM Symposium on Theory of Computing}, pages 1617--1628, 2023.
+
 \bibitem[Kni04]{knill2004fault}
 Emanuel Knill.
 \newblock Fault-tolerant postselected quantum computation: Schemes.
@@ -61,10 +76,20 @@ Srijita Kundu, Jamie Sikora, and Ernest Y.-Z. Tan.
 \newblock A device-independent protocol for {XOR} oblivious transfer.
 \newblock {\em {Quantum}}, 6:725, May 2022.
 
+\bibitem[Mah20]{mahadev2020classical}
+Urmila Mahadev.
+\newblock Classical homomorphic encryption for quantum circuits.
+\newblock {\em SIAM Journal on Computing}, 52(6):FOCS18--189, 2020.
+
 \bibitem[NC{\etalchar{+}}00]{nielsen2000quantum}
 Michael~A Nielsen, Isaac~L Chuang, et~al.
 \newblock {\em Quantum computation and quantum information}, volume~1.
 \newblock Cambridge university press, Cambridge, 2000.
+
+\bibitem[NPA08]{navascues2008convergent}
+Miguel Navascu{\'e}s, Stefano Pironio, and Antonio Ac{\'\i}n.
+\newblock A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations.
+\newblock {\em New Journal of Physics}, 10(7):073013, 2008.
 
 \bibitem[SCA{\etalchar{+}}11]{silman2011fully}
 Jonathan Silman, Andr{\'e} Chailloux, Nati Aharon, Iordanis Kerenidis, Stefano Pironio, and Serge Massar.

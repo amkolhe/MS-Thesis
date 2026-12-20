@@ -1,13 +1,14 @@
 % \chapter{Introducing the Clifford Hierarchy}
-\chapter{Approximations in the Clifford Hierarchy}
+\chapter{Approximations in the Clifford Hierarchy}\label{chapter:Approximations-in-the-Clifford-Hierarchy}
 
-\TODOs{QUOTE: "One must try" Paul Diract to Richard Feynman}
+\epigraph{\itshape\raggedleft ``One must try.''}
+         {--- Paul Dirac to Richard Feynman, \textit{Conference on General Relativity and Gravitation}, Warsaw, 1962}
 
 In this section we study two ways of introducing approximation in the Clifford hierarchy. The first way is the most natural and involves unitaries that are $\e$-close to ones in the exact hierarchy. The second, that is more structural, involves requiring the correction $UPU^\dagger$ (involved during gate teleportation) to be close to a unitary in a lower level of the exact hierarchy. While these definitions are toy models that force objects in the hierarchy to be unitary, they give an insight on the robustness of the Clifford hierarchy. In the next section, we consider a broader definition that involves channels and which is applicable in a broader range of scenarios.
 
 We first explore the properties of the two definitions for when the error is constant in the size of the system and how these definitions play a role while teleporting a gate at some level in the exact hierarchy. Then, we explore the properties of these definitions for when the error decays inverse polynomially in the size of the system.
 
-\subsection{An Approximate Clifford Hierarchy for Constant Error $\CH^k_{\BigO(1)}$}
+\section{An Approximate Clifford Hierarchy for Constant Error \texorpdfstring{$\CH^k_{\BigO(1)}$}{C\textasciicircum k\textunderscore O(1)}}
 
 % \subsubsection{Defining the Hierarchy $\CH^k_{\BigO(1)}$}
 
@@ -25,7 +26,7 @@ When $\e$ is not specified, we denote this class of gates by $\CH^k_{\BigO(1)}$.
 One can think of the gates in the exact Clifford hierarchy as those which are implemented fault-tolerantly in stabilizer codes using teleportation as a primitive. Fig. \ref{fig:exact-ch-gate-tp} shows how gate $U\in\CH^k$ is teleported fault-tolerantly.
 
 
-\TODOs{FIGURE}
+% \TODOs{FIGURE}
 % \begin{figure}[htbp]
 % \centering
 % \begin{quantikz}
@@ -379,7 +380,7 @@ In the following lemma we show that if $\e$ is small, then the conjugating appro
 As a corollary to the above result, the conjugating approximate Clifford hierarchy never collapses at the second level for small epsilon. Now we can prove an even stronger statement.
 
 \begin{lemma}\label{lem:knc}
-    If $\e < \sqrt{2-\sqrt{2}}\approx 0.7654$, then $R_k \notin \widetilde{\CH_e^{k-1}}$ for $1 < k \leq k_{nc}$ where,
+    If $\e < \sqrt{2-\sqrt{2}}\approx 0.7654$, then $R_k \notin \widetilde{\CH_\epsilon^{k-1}}$ for $1 < k \leq k_{nc}$ where,
     
     \begin{equation}\label{defn:k_nc}
         k_{nc} := \bigg\lceil \log_2\bigg(\frac{\sqrt{2-\sqrt{2}}}{\e}\bigg) \bigg\rceil + 2
@@ -419,7 +420,7 @@ This is in stark contrast with the result from \cite{gosset2025multi} that shows
 
 From the above lemma we can conclude that, for small enough $\e$, the exact Clifford hierarchy does not collapse till at least the $k_{nc}$-th level of the conjugating approximate Clifford hierarchy.
 
-\subsection{\texorpdfstring{$\CH^k_{\BigO(1)}$}{C\textasciicircum k\textunderscore O(1)} for a Single Qubit}
+\section{\texorpdfstring{$\CH^k_{\BigO(1)}$}{C\textasciicircum k\textunderscore O(1)} for a Single Qubit}
 
 Now we show that the level $k_{nc}$ in \ref{lem:knc} is tight for the single qubit case for any $\e > 0$. To prove this we need to use Proposition 8 from \cite{zeng2008semi}. In the original work, they use a gate $S_k$ which is equivalent to $R_k$ up to a global phase.
 
@@ -462,7 +463,7 @@ Now we show that the level $k_{nc}$ in \ref{lem:knc} is tight for the single qub
     To see that this threshold is tight, compare $k_c$ (Eq. \ref{defn:k_c}) and $k_{nc}$ (Eq. \ref{defn:k_nc}). For small $\e$, using $\arcsin(x) \approx x$, we get that $k_c - k_{nc} = 1$, which means that up to the $k_{nc}$th-level the exact Clifford hierarchy introduces new gates (even up to $\e$-approximation) and then, for a single qubit, it collapses to level $k_c$. For $\e$ that is too large, $k_c = 2$.
 \end{proof}
 
-\begin{proposition}[Collapse for the Single Qubit Case]
+\begin{proposition}[Collapse for the Single Qubit Case]\label{prop:collapse-single-qubit-case}
     For any $\e>0$, we have 
     $$\bigcup_{k=1}^{\infty} \CH^k_\e \subseteq \CH^{k_c}_{\BigO(\e)}.$$
     Here, $k_c$ is from Eq. \ref{defn:k_c}.
