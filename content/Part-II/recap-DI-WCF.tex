@@ -140,9 +140,9 @@ self-test phase. In fact, their result works for any non-local game
 with perfect completeness.
 
 Consider $n\in\mathbb{Z}^{+}$ devices designed to play a non-local
-game $\cal G=(\left\{ S_{i}\right\} ^{k}_{i=1},\mu,\pred)$ (see \Cref{def:Nonlocal-Games};
+game $\mathcal{G}=(\left\{ S_{i}\right\} ^{k}_{i=1},\mu,\pred)$ (see \Cref{def:Nonlocal-Games};
 where $\mu$ is the input distribution and $\pred$ is the predicate)
-with perfect completeness (i.e. $\omega_{\qc}(\cal G)=1$). Denote
+with perfect completeness (i.e. $\omega_{\qc}(\mathcal{G})=1$). Denote
 the $i$-th device by $(\B{}^{(i)}_{1},\dots\B{}^{(i)}_{k})$. Further,
 consider two parties Alice and Bob where Alice holds the first $\ell<k$
 boxes for each device (i.e. $\left\{ \B{}^{(i)}_{1},\dots\B{}^{(i)}_{\ell}\right\} _{i\in[k]}$)
@@ -151,7 +151,7 @@ while Bob holds the rest.
 \emph{Prior self-test performed by Alice.} Alice uniformly samples
 an index $j\leftarrow[n]$ and sends it to Bob. Bob sends all but
 the $j$th device's boxes (i.e. $\{\B{}^{(i)}_{\ell+1},\dots\B{}^{(i)}_{k}\}_{i\in[k]\backslash\{j\}}$)
-to Alice. Alice tests (using $\cal G$) all but $j$th device (i.e.
+to Alice. Alice tests (using $\mathcal{G}$) all but $j$th device (i.e.
 $\{\B{}^{(i)}_{1},\dots\B{}^{(i)}_{k}\}_{i\in[k]\backslash\{j\}}$).
 If all tests pass, the prior self-test passes.
 

@@ -60,31 +60,36 @@
   {}             % Head specification
 
 
+% All theorem-like environments share the `theorem` counter (Theorem 5.1,
+% Definition 5.2, ...). Plain \newtheorem{X}[theorem] makes \Cref print
+% "Theorem" for all of them, so each one gets its own alias counter instead.
+% \sharedtheorem{env}{Name}{Plural}
+\newcommand{\sharedtheorem}[3]{%
+  \newaliascnt{#1}{theorem}%
+  \newtheorem{#1}[#1]{#2}%
+  \aliascntresetthe{#1}%
+  \crefname{#1}{#2}{#3}}
+
 \theoremstyle{break} % as opposed to 'plain'
 \newtheorem{theorem}{Theorem}[chapter]
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{assumption}[theorem]{Assumption}
-\newtheorem{notation}[theorem]{Notation}
-\newtheorem{note}[theorem]{Note}
-\newtheorem{example}[theorem]{Example}
-\newtheorem{remark}[theorem]{Remark}
+\crefname{theorem}{Theorem}{Theorems}
+\sharedtheorem{lemma}{Lemma}{Lemmas}
+\sharedtheorem{proposition}{Proposition}{Propositions}
+\sharedtheorem{corollary}{Corollary}{Corollaries}
+\sharedtheorem{assumption}{Assumption}{Assumptions}
+\sharedtheorem{notation}{Notation}{Notations}
+\sharedtheorem{note}{Note}{Notes}
+\sharedtheorem{example}{Example}{Examples}
+\sharedtheorem{remark}{Remark}{Remarks}
 % Short names used by LyX-exported chapters (same counter and style as above)
-\newtheorem{thm}[theorem]{Theorem}
-\newtheorem{lem}[theorem]{Lemma}
-\newtheorem{prop}[theorem]{Proposition}
-\newtheorem{rem}[theorem]{Remark}
+\sharedtheorem{thm}{Theorem}{Theorems}
+\sharedtheorem{lem}{Lemma}{Lemmas}
+\sharedtheorem{prop}{Proposition}{Propositions}
+\sharedtheorem{rem}{Remark}{Remarks}
 
 \theoremstyle{breakupright}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{defn}[theorem]{Definition}
-
-\crefname{thm}{Theorem}{Theorems}
-\crefname{lem}{Lemma}{Lemmas}
-\crefname{prop}{Proposition}{Propositions}
-\crefname{rem}{Remark}{Remarks}
-\crefname{defn}{Definition}{Definitions}
+\sharedtheorem{definition}{Definition}{Definitions}
+\sharedtheorem{defn}{Definition}{Definitions}
 
 % ── Figure / table numbering by chapter ─────────────────────
 \renewcommand{\thefigure}{\thechapter.\arabic{figure}}

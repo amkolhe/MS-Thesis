@@ -1,0 +1,70 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,backgrounds}
+
+% ---- palette (same as the other figures) ----
+\definecolor{alicec}{HTML}{0F8B80}   % teal       -- Alice / referee
+\definecolor{bobc}{HTML}{1F5FBF}     % deep blue  -- Bob
+\definecolor{qcol}{HTML}{2E3A4F}     % dark slate -- quantum
+\definecolor{inkgray}{HTML}{3C4655}  % classical messages / text
+\definecolor{panel}{HTML}{F3F5F7}    % background panel
+
+\newcommand{\pwfont}{\fontsize{9}{11}\selectfont}
+\newcommand{\pwsmall}{\fontsize{7.5}{9}\selectfont}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\pwfont,
+    cmsg/.style={draw=inkgray, line width=0.7pt, -{Stealth[length=5pt,width=4pt]}},
+    qwire/.style={draw=qcol, line width=1.4pt},
+    lbl/.style={text=inkgray, inner sep=1.5pt},
+  ]
+  % legend icons
+  \newcommand{\icprep}{\tikz[baseline=-0.6ex]{\draw[qcol, line width=0.8pt, fill=qcol!8, line join=round] (0,-0.12) -- (0.36,-0.12) -- (0.18,0.13) -- cycle;}}
+  \newcommand{\icuni}{\tikz[baseline=-0.6ex]{\fill[qcol, rounded corners=1pt] (0,-0.11) rectangle (0.38,0.11);}}
+  \newcommand{\icmeas}{\tikz[baseline=-0.6ex]{\fill[qcol] (0,0.12) -- (0.36,0.12) -- (0.18,-0.13) -- cycle;}}
+  \newcommand{\iccm}{\tikz[baseline=-0.6ex]{\draw[draw=inkgray, line width=0.7pt, -{Stealth[length=5pt,width=4pt]}] (0,0) -- (0.42,0);}}
+  \newcommand{\icqm}{\tikz[baseline=-0.6ex]{\draw[qcol, line width=1.4pt] (0,0) -- (0.42,0);}}
+
+  % ---- wires (drawn first; gates sit on top) ----
+  \draw[qwire] (-1.0,1.2) -- (0.3,1.2);             % |psi>
+  \draw[qwire] (-1.0,0)   -- (0.3,0);               % first halves of the EPR pairs
+  \draw[qwire] (-1.0,-1.2) -- (4.7,-1.2);           % second halves
+
+  % ---- input state ----
+  \node[anchor=east, text=qcol] at (-1.1,1.2) {$|\psi\rangle \in \mathcal{H}_2^{\otimes n}$};
+
+  % ---- EPR pairs: prepare-state triangle (apex left, wires leave on the right) ----
+  \draw[qcol, line width=1pt, fill=qcol!8, line join=round]
+       (-1.0,0.35) -- (-3.0,-0.6) -- (-1.0,-1.55) -- cycle;
+  \node[text=qcol] at (-1.62,-0.6) {$|\Phi^+\rangle^{\otimes n}$};
+
+  % ---- Bell measurement on |psi> and the first halves (tip right) ----
+  \fill[qcol, line join=round] (0.3,1.6) -- (0.3,-0.4) -- (1.55,0.6) -- cycle;
+  \node[text=white] at (0.72,0.6) {Bell};
+
+  % ---- unitaries on the second halves ----
+  \fill[qcol, rounded corners=2pt] (0.75,-0.88) rectangle (1.55,-1.52);
+  \node[text=white] at (1.15,-1.2) {$U$};
+  \fill[qcol, rounded corners=2pt] (2.55,-0.88) rectangle (3.85,-1.52);
+  \node[text=white] at (3.2,-1.2) {$UPU^\dagger$};
+
+  % ---- classical outcome of the Bell measurement -> correction ----
+  \draw[cmsg, rounded corners=4pt] (1.55,0.6) -| node[lbl, above, pos=0.3] {$P$} (3.2,-0.88);
+
+  % ---- output ----
+  \node[anchor=west, text=qcol] at (4.75,-1.2) {$U|\psi\rangle$};
+
+  % ---- note + legend ----
+  \node[anchor=west, text=inkgray, font=\pwsmall] at (-4.0,-2.2)
+       {$|\Phi^+\rangle := \tfrac{1}{\sqrt{2}}\big(|00\rangle + |11\rangle\big)$};
+  \draw[inkgray!40, line width=0.4pt] (-4.1,-2.6) -- (5.7,-2.6);
+  \node[font=\pwsmall, text=inkgray, inner sep=0pt, align=center] at (0.8,-3.15) {%
+    \icprep\,Prepare quantum state\hspace{1em}\icuni\,Unitaries\hspace{1em}\icmeas\,Quantum measurements\\[3pt]
+    \iccm\,Classical messages\hspace{1em}\icqm\,Quantum messages};
+
+  \begin{scope}[on background layer]
+    \fill[panel, rounded corners=6pt] (-4.4,-3.75) rectangle (6.0,2.0);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

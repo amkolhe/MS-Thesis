@@ -25,6 +25,12 @@ When $\e$ is not specified, we denote this class of gates by $\CH^k_{\BigO(1)}$.
 
 One can think of the gates in the exact Clifford hierarchy as those which are implemented fault-tolerantly in stabilizer codes using teleportation as a primitive. Fig. \ref{fig:exact-ch-gate-tp} shows how gate $U\in\CH^k$ is teleported fault-tolerantly.
 
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.57\linewidth]{figures/23_gate_tp_circuit.pdf}
+    \caption{Gate Teleportation of gate $U\in \CH^k$. Circuit: $(UPU^\dagger)UP\ket{\psi} = U\ket{\psi}$. Here Alice holds the input state and $n$ qubits from the resource state (in the middle wire), and Bob holds the remaining $n$ qubits in the last wire}
+    \label{fig:exact-ch-gate-tp}
+\end{figure}
 
 % \TODOs{FIGURE}
 % \begin{figure}[htbp]
@@ -223,13 +229,14 @@ This is not surprising given that the Clifford group forms a maximal closed subg
     If $G\subseteq \text{SU}(2^n)$ is a group of quantum gates such that $\CH^2\subsetneq G$, then it is dense in $\text{SU}(2^n)$.
 \end{theorem}
 
-While the group closure of the third level of the Clifford hierarchy directly gives us the unitary group, the same cannot be said about its topological closure.
+% \TODOs{think about this}
+% While the group closure of the third level of the Clifford hierarchy directly gives us the unitary group, the same cannot be said about its topological closure.
 
-\blue{
-\begin{proposition}
-    Topological closure of the Clifford hierarchy. (see \cite{teixeira2026deep})
-\end{proposition}
-}
+% \blue{
+% \begin{proposition}
+%     Topological closure of the Clifford hierarchy. (see \cite{teixeira2026deep})
+% \end{proposition}
+% }
 
 We know in the exact case that if we left or right multiply a Clifford gate to a unitary in the $k$-th level of the Clifford hierarchy, then we get a unitary that is also in the $k$-th level \cite{zeng2008semi}. The same applies to gates in the $k$-th level of the approximate Clifford hierarchy.
 
@@ -343,7 +350,8 @@ Let $\e\geq2$ and $U$ be any unitary. Then,
 Here we used the fact that $U,V,P,Q$ are unitaries which implies that they have unit operator norm.
 \end{proof}
 
-Therefore, for $\e = 0$ the Clifford hierarchy does not 'close' and for $\e\geq2$ we get all unitaries at the second level. It will be interesting to find a phase-transition type effect where the hierarchy closes at some level that depends on $\e$. (\blue{define collapse})
+Therefore, for $\e = 0$ the Clifford hierarchy does not 'close' and for $\e\geq2$ we get all unitaries at the second level. It will be interesting to find a phase-transition type effect where the hierarchy closes at some level that depends on $\e$. 
+% (\blue{define collapse})
 
 % More precisely, by closing at level $k_0$, we mean that $\bigcup_{i=1}^{\infty} \CH_\e^i = \CH_\e^{k_0}$.
 % Find unitary U that is not in union of ACH if epsilon < 2.
@@ -392,7 +400,7 @@ As a corollary to the above result, the conjugating approximate Clifford hierarc
 \begin{proof}
     Take some $k \leq k_{nc}$. For $k = 2$ the statement holds by definition of $\CH^1 := \PauliGrp_n$.
 
-    Now, for the sake of contradiction, assume that $R_k \in \widetilde{\CH_\e^{k-1}}$. This implies that when we conjugate $X$ by $R_k$, we get a gate that is $\e$-close to $\CH^{k-2}$. By Eq. \ref{eq:Rk+1_X_conjugation}, $\OpNorm(R_kXR_{k}^{\dagger}, \CH^{k-2})= \OpNorm(XR_{k-1}^{\dagger}, \CH^{k-2})\leq \e$. By Clifford covariance of gates in $C^{k-2}$, we have $\OpNorm(R_{k-1}^{\dagger}, \CH^{k-2})\leq \e$, which means that $R_{k-1}^\dagger$ is in the $(k-1)$-th level of the $\e$-approximate Clifford hierarchy $\CH_\e^{k-2}$. This gives, $R_{k-1}^\dagger \in \widetilde{\CH_{2\e}^{k-2}}$ from \ref{prop:direct_ach_conjugate_ach_relation}. 
+    Now, for the sake of contradiction, assume that $R_k \in \widetilde{\CH_\e^{k-1}}$. This implies that when we conjugate $X$ by $R_k$, we get a gate that is $\e$-close to $\CH^{k-2}$. By Eq. \ref{eq:Rk+1_X_conjugation}, $\OpNorm(R_kXR_{k}^{\dagger}, \CH^{k-2})= \OpNorm(XR_{k-1}^{\dagger}, \CH^{k-2})\leq \e$. By Clifford covariance of gates in $C^{k-2}$, we have $\OpNorm(R_{k-1}^{\dagger}, \CH^{k-2})\leq \e$, which means that $R_{k-1}^\dagger$ is in the $(k-1)$-th level of the $\e$-approximate Clifford hierarchy $\CH_\e^{k-2}$. This gives, $R_{k-1}^\dagger \in \widetilde{\CH_{2\e}^{k-2}}$ from \Cref{prop:direct_ach_conjugate_ach_relation}.
     
     % and fact \blue{(if $R_k\in \CH_\e^{k-1}$, then $R_k^\dagger\in \CH_\e^{k-1}$)}, we get $D(R_{k-1}, \CH^{k-2}) \leq \e$, which means that $R_{k-1}$ is in the ${k-1}$-th level of the direct $\e$-approximate Clifford hierarchy $\CH_{\textbf{D}, \e}^{k-2}$. 
     
@@ -409,7 +417,7 @@ As a corollary to the above result, the conjugating approximate Clifford hierarc
     R_3^\dagger, & \text{if $k$ is even}.
     \end{cases}$$
 
-    However, since $2^{k-3}\e < \sqrt{2 - \sqrt{2}}$ (as $k\leq k_{nc}$), we know that Eq. \ref{R_3_in_ACH2_2^k-3e} cannot be true from \ref{prop:R3_notin_C2_for_small_epsilon}. This gives us a contradiction, which proves that $R_k \notin \widetilde{\CH_\e^{k-1}}$.
+    However, since $2^{k-3}\e < \sqrt{2 - \sqrt{2}}$ (as $k\leq k_{nc}$), we know that Eq. \ref{R_3_in_ACH2_2^k-3e} cannot be true from \Cref{prop:R3_notin_C2_for_small_epsilon}. This gives us a contradiction, which proves that $R_k \notin \widetilde{\CH_\e^{k-1}}$.
 \end{proof}
 
 For example, if $\epsilon = 0.0001$, then $k_{nc} = 15$. So the gates $R_k$ for $k\leq 15$ cannot be implemented by gates in $\CH^{k-1}$ even approximately. As an extreme example, even if we allow a very high error rate $\epsilon \approx 0.76$, we cannot implement the $R_3$ gate using gates in $\widetilde{C_\e^2}$.
@@ -422,7 +430,7 @@ From the above lemma we can conclude that, for small enough $\e$, the exact Clif
 
 \section{\texorpdfstring{$\CH^k_{\BigO(1)}$}{C\textasciicircum k\textunderscore O(1)} for a Single Qubit}
 
-Now we show that the level $k_{nc}$ in \ref{lem:knc} is tight for the single qubit case for any $\e > 0$. To prove this we need to use Proposition 8 from \cite{zeng2008semi}. In the original work, they use a gate $S_k$ which is equivalent to $R_k$ up to a global phase.
+Now we show that the level $k_{nc}$ in \Cref{lem:knc} is tight for the single qubit case for any $\e > 0$. To prove this we need to use Proposition 8 from \cite{zeng2008semi}. In the original work, they use a gate $S_k$ which is equivalent to $R_k$ up to a global phase.
 
 \begin{proposition}{(Characterization of $\CH^k\backslash\CH^{k-1}$ for single qubit \cite{zeng2008semi}):}\label{prop:characterization-of-single-qubit-exact-clifford-hierarchy}
     The set $\CH^k\backslash\CH^{k-1}$ for single qubit is given by 
@@ -445,7 +453,7 @@ Now we show that the level $k_{nc}$ in \ref{lem:knc} is tight for the single qub
     \bigcup_{k=1}^\infty \CH^k \subseteq \widetilde{\CH_\e^{k_{c}}}
     $$
 
-    We know from \ref{prop:characterization-of-single-qubit-exact-clifford-hierarchy} that for the exact Clifford hierarchy in the single qubit case, the set $\CH^k\backslash\CH^{k-1}$ is characterized by $L_1R_kL_2$ where $L_1, L_2\in \CH^2$. Since Clifford covariance holds even in the approximate case \ref{thm:Clifford-Covariance-Approximate-Case}, it is sufficient to show that $R_k$ lies in $ \widetilde{\CH_\e^{k_c}}$ for all $k$. For all $k\leq k_c$ the statement is trivial. For $k > k_c$, we will show that $R_k$ is $\e/2$-close to $R_{k_c}\in \CH^{k_c}$. This would imply that $R_k\in \CH_{\e/2}^{k_c}$ which would give us the final result of $R_k\in \widetilde{\CH_\e^{k_c}}$ by \ref{prop:direct_ach_conjugate_ach_relation}.
+    We know from \Cref{prop:characterization-of-single-qubit-exact-clifford-hierarchy} that for the exact Clifford hierarchy in the single qubit case, the set $\CH^k\backslash\CH^{k-1}$ is characterized by $L_1R_kL_2$ where $L_1, L_2\in \CH^2$. Since Clifford covariance holds even in the approximate case (\Cref{thm:Clifford-Covariance-Approximate-Case}), it is sufficient to show that $R_k$ lies in $ \widetilde{\CH_\e^{k_c}}$ for all $k$. For all $k\leq k_c$ the statement is trivial. For $k > k_c$, we will show that $R_k$ is $\e/2$-close to $R_{k_c}\in \CH^{k_c}$. This would imply that $R_k\in \CH_{\e/2}^{k_c}$ which would give us the final result of $R_k\in \widetilde{\CH_\e^{k_c}}$ by \Cref{prop:direct_ach_conjugate_ach_relation}.
 
     Now define,
     

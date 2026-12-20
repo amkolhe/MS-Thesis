@@ -1,3 +1,4 @@
+\usepackage{amsmath, amssymb, amsthm}   % Math (must come before hyperref and cleveref, so \Cref names theorem-like environments correctly)
 \usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{xcolor}
@@ -11,22 +12,16 @@
 \usepackage{times}                  % Times New Roman font
 \usepackage{setspace}               % Line spacing
 \usepackage{graphicx}               % Figures
-\usepackage{amsmath, amssymb, amsthm}       % Math
 % \usepackage{bm}
 \usepackage{booktabs}               % Better tables
 \usepackage{enumitem}               % list options, e.g. \begin{enumerate}[label=\roman*]
 \usepackage{hyperref}               % Clickable links / refs
 \usepackage{algorithm}              % algorithm float (used for protocols in Part II)
 
+\usepackage{aliascnt}               % lets theorem-like envs share a counter but keep their own \Cref name
 \usepackage{cleveref}
 \crefname{equation}{Eq.}{Eqs.}
-\crefname{definition}{Definition}{Definitions}
-\crefname{theorem}{Theorem}{Theorems}
-\crefname{lemma}{Lemma}{Lemmas}
-\crefname{proposition}{Proposition}{Propositions}
-\crefname{corollary}{Corollary}{Corollaries}
-\crefname{assumption}{Assumption}{Assumptions}
-\crefname{remark}{Remark}{Remarks}
+% Names for theorem-like environments are set in main.tex, after \newtheorem
 
 \usepackage{caption}                % Custom caption formatting
 \usepackage{subfig}                 % \subfloat (side-by-side subfigures)

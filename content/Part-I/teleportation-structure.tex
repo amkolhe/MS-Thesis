@@ -65,8 +65,8 @@ Note that Lemma \ref{lemma:Werner} is applicable for the given teleportation equ
         \sum_{x,\alpha,\beta} K'_{x,\alpha}\left(\tr_{A_1A_2}\Big[\big((A_{x,\beta}\otimes I_{A_2})\ket{\Phi^+}\bra{\Phi^+}(A_{x,\beta}^\dagger\otimes I_{A_2})\big)(\rho\otimes \omega)\Big]\right) K_{x,\alpha}'^\dagger = \rho
     \]
 
-    where $K'_{x,\alpha} := U^\dagger K_{x,\alpha}\, U$. The Radon-Nikodym theorem for CP maps (\blue{REF.}) gives,
-
+    where $K'_{x,\alpha} := U^\dagger K_{x,\alpha}\, U$. The Radon-Nikodym theorem for CP maps gives,
+    % (\blue{REF.}) 
     \[
     K'_{x,\alpha}\Big(\tr_{A_1A_2}\big[(F_{x,\beta}\otimes I_B)(\rho\otimes\omega)\big]\Big) K_{x,\alpha}'^\dagger \;=\; c_{x,\alpha,\beta}\ \rho.
     \]
@@ -124,26 +124,30 @@ Note that Lemma \ref{lemma:Werner} is applicable for the given teleportation equ
         \overline{A}_{x,\beta}\; W \; K_{x,\alpha}'^\dagger \;=\; d\cdot C_{x,\alpha,\beta}\,I
     \end{align}
 
+    % \TODOs{complete this.}
     The rest of the proof follows from \cite{werner2001all}.
-    (\blue{Write the rest for completeness.})
+    % (\blue{Write the rest for completeness.})
 \end{proof}
 
 
 \subsection{A Unitary Hierarchy}
 
+In this section we consider the following generalisation of the gate teleportation protocol. Instead of requiring a locality constraint, we allow for an instrument to act on the entire resource state and an arbitrary input state. Then, based on the outcome of the instrument, we apply a channel, which can be viewed as a ``correction channel''. See \Cref{fig:instrument-gate-tp}.
 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.51\linewidth]{figures/24_instrument_gate_tp.pdf}
+  \caption{Overall channel $\Lambda$: Instrument ${L_x}_x$ acts on $\omega$ (register $R_1$) and $\rho$
+           (register $S_1$), $R_2$ is traced out, and $\mathcal{T}_x$ is applied to $S_2$,
+           giving $\Lambda(\rho)$ on $S_3$.}
+  \label{fig:instrument-gate-tp}
+\end{figure}
 
-\blue{Even restricting the resource state to have $2n$ qubits, there is a way of getting a gate $U\in\dCH^4$ with just 1 teleportation by composing the 1-bit teleportation circuit twice.}
+The following theorem shows that if the final map is a unitary that acts on the input state, then the correction channel has to be a unitary. Also, the instrument applied must act like a 1-way LOCC on the support of the resource state.
 
-\blue{Restricting to $2n$ qubit resource states, is it possible to get any gate outside $\CH^3\cup\dCH^4$?}
+% \blue{Even restricting the resource state to have $2n$ qubits, there is a way of getting a gate $U\in\dCH^4$ with just 1 teleportation by composing the 1-bit teleportation circuit twice.}
 
-
-
-
-
-
-
-
+% \blue{Restricting to $2n$ qubit resource states, is it possible to get any gate outside $\CH^3\cup\dCH^4$?}
 
 \begin{theorem}\label{thm:a-generalisation-of-gate-teleportation}
     Let $S_1,S_2,S_3$ be Hilbert spaces over $n$ qubits and $R_1,R_2$ be Hilbert spaces over $r$ qubits. Let $L=\{L_x:\LinearOps(R_1\otimes S_1)\rightarrow\LinearOps(R_2\otimes S_2)\}_x$ be an instrument with Kraus operators $\{M_{x,\beta}\}_{x,\beta}$ such that,
@@ -256,31 +260,24 @@ Note that Lemma \ref{lemma:Werner} is applicable for the given teleportation equ
     which completes the proof.
 \end{proof}
 
-You need some kind of coupling between the resource register and the input state register to transfer the resource to the input state.
-
-
-
-
-
-        
-        
-        
-\gray{
-$M_{x,\beta} (P^\sigma_{R_1}\otimes I_{S_1}) = Q_{x,\beta}\otimes V_x$, where $P^\sigma$ is the projector onto $\supp(\sigma)$,
-In other words, $T_x$ acts like a correction unitary channel and 
-}
+% You need some kind of coupling between the resource register and the input state register to transfer the resource to the input state.
+  
+% \gray{
+% $M_{x,\beta} (P^\sigma_{R_1}\otimes I_{S_1}) = Q_{x,\beta}\otimes V_x$, where $P^\sigma$ is the projector onto $\supp(\sigma)$,
+% In other words, $T_x$ acts like a correction unitary channel and 
+% }
 
 
 \emph{Standard Teleportation as an example:} Take $r = 2n$, and an equal partition $R_1 = R_1^A\otimes R_1^B$. The resource state, and its corresponding projector is the rank 1 operator $\sigma = P_\sigma = \ket{\Phi_U}\bra{\Phi_U}$ with support $\supp(\sigma) = \ket{\Phi_U}$. The operation $L_x$ can be written with one Kraus operator $M_x=\bra{\Phi_x}_{R_1^A,S_1}\otimes I_{R_1^B\to S_2}$ that relabels the registers $S_1, R_1^B$ and applies a Bell measurement on $R_1^A\otimes S_1$. From the above lemma, we get that $M_x(P_\sigma\otimes I) = $.
 
-\blue{
-\begin{enumerate}
-    \item Complete the above lemma (for Tx being unitary, and the argument involving support of sigma).
-    \item Example of the above lemma: Applied to teleportation.
-    \item Teleportation gadget also satisfies the resource non generation constraint.
-    \item 
-\end{enumerate}
-}
+% \blue{
+% \begin{enumerate}
+%     \item Complete the above lemma (for Tx being unitary, and the argument involving support of sigma).
+%     \item Example of the above lemma: Applied to teleportation.
+%     \item Teleportation gadget also satisfies the resource non generation constraint.
+%     \item 
+% \end{enumerate}
+% }
 
 
 

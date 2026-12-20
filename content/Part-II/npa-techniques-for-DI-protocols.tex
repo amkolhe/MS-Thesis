@@ -1,7 +1,7 @@
 % \chapter{NPA-like Techniques for Device-Independent Protocols}
 \chapter{NPA-like Hierarchies and Device-Independent Protocols}
 
-\section{NPA-like Hierarchies for any \texorpdfstring{$C^{*}$}{C*}-Algebra}
+\section{NPA-like Hierarchies for any \texorpdfstring{$C^{*}$}{C*}-Algebra}\label{subsec:The-NPA-Hierarchy}
 
 In general, since quantum correlations involve states and measurements,
 it is not always possible to pose the maximum value attained in nonlocal
@@ -149,39 +149,33 @@ of the nonlocal game.
 
 \section{Two-Party Protocols\label{subsec:Two-Party-Protocols}}
 
-\begin{itemize}
-\item There are mutually distrustful parties, that nonetheless, want to
-compute something jointly. 
-\begin{itemize}
-\item A canonical example is the millionaire's problem---there are a group
+Here, there are mutually distrustful parties, that nonetheless, want to compute something jointly. A canonical example is the millionaire's problem---there are a group
 of $n$ millionaires who do not wish to reveal their net worth but
-still wish to find out who is the richest. In this case, one can imagine
-that each party has input $x_{i}$ that encodes their net-worth and
-they wish to jointly compute $f(x_{1},\dots x_{n}):=\mathsf{argmax}_{i\in[n]}x_{i}$. 
-\item The function $f$ can be more general and the security requirement
+still wish to find out who is the richest. In this case, one can imagine that each party has input $x_{i}$ that encodes their net-worth and they wish to jointly compute $f(x_{1},\dots x_{n}):=\mathsf{argmax}_{i\in[n]}x_{i}$. 
+The function $f$ can be more general and the security requirement
 is often that no malicious party should be able to learn anything
 about the other party's inputs, beyond what is revealed by the function
 evaluation. 
-\end{itemize}
-\item For us, it would help to recall two specific 2-party primitives (i.e.
+
+For us, it would help to recall two specific 2-party primitives (i.e.
 $f$s that typically serve as building blocks in more involved cryptographic
 constructions). 
 
 \subsection{Weak Coin Flipping}
 
-\begin{itemize}
-\item We look at (weak) coin flipping and oblivious transfer to illustrate
+We look at (weak) coin flipping and oblivious transfer to illustrate
 how security for such protocols may be formalised.\footnote{We stress that here, we do not consider the more composable notion
 of security---which is goes through the simulation formalism. This
 stronger notion allows one to ensure that when the primitive is executed
 in conjunction with other cryptographic primitives, the security notion
 extends in the expected sense.}
-\item Coin flipping: Two remote parties, Alice and Bob wish to agree on
+
+Coin flipping: Two remote parties, Alice and Bob wish to agree on
 a uniform random bit (starting with no pre-shared correlations).
-\begin{itemize}
-\item Clearly, if the parties trusted each other, Alice could simply sample
+
+Clearly, if the parties trusted each other, Alice could simply sample
 a uniform bit (or coin) $b\leftarrow\{0,1\}$ and send it to Bob. 
-\item However, we are in the mutually distrustful setting. So we need to
+However, we are in the mutually distrustful setting. So we need to
 be clear about what notion of security we want first. We require the
 following. 
 \begin{itemize}
@@ -192,19 +186,19 @@ cannot sway her outcome to being any specific value, with probability
 more than $p^{*}_{A}$. Similarly when Bob is honest, Alice cannot
 sway Bob's outcome with probability more than $p^{*}_{B}$.
 \end{itemize}
-\item A few remarks are in order.
-\begin{itemize}
-\item If one can show that for a protocol, $p^{*}_{A}=p^{*}_{B}=1/2$, then
+
+
+If one can show that for a protocol, $p^{*}_{A}=p^{*}_{B}=1/2$, then
 we have a perfectly secure coin flipping protocol.
-\item Depending on the context, it may be perfectly reasonable to consider
+Depending on the context, it may be perfectly reasonable to consider
 protocols with $\epsilon$ \emph{bias}, i.e. $p^{*}_{A}\le1/2+\epsilon$
 and $p^{*}_{B}\le1/2+\epsilon$. 
-\item Of course, we have not specified the power the malicious parties---for
+Of course, we have not specified the power the malicious parties---for
 instance, if they are computationally bounded, then there are standard
 constructions for realising coin flipping with $\epsilon$ being a
 negligible function. 
-\end{itemize}
-\item In this work: 
+
+In this work: 
 \begin{itemize}
 \item We focus on information theoretic security---and in fact, we work
 in the device independent model. 
@@ -213,7 +207,7 @@ where, we assume that each party has opposite preferences
 (e.g. Alice wants heads and Bob wants tails) and these preferences
 are known to both parties, prior to the start of the protocol.
 \end{itemize}
-\item Before moving on to oblivious transfer, we formally state the weak
+Before moving on to oblivious transfer, we formally state the weak
 coin flipping problem. 
 \begin{itemize}
 \item In the following, we will not explicitly state the model of interaction
@@ -222,13 +216,8 @@ and computation used by the parties (and adversaries).
 bounded parties/\allowbreak\hspace{0pt}adversaries as we mentioned. Or it could be in the
 device independent setting we describe later.
 \end{itemize}
-\end{itemize}
-We use the following notation. 
-\end{itemize}
-\end{itemize}
 
-
-Let $\mathcal{X}$ denote an interactive protocol between two parties $\mathcal{A}$
+We use the following notation: Let $\mathcal{X}$ denote an interactive protocol between two parties $\mathcal{A}$
 (Alice) and $\mathcal{B}$ (Bob). Denote by $(\mathsf{out}_{1},\mathsf{out}_{2})\leftarrow\left\langle \mathcal{A},\mathcal{B}\right\rangle $
 the event that $\mathcal{X}$ was executed and at the end of the interaction,
 Alice output $\mathsf{out}_{1}$ and Bob output $\mathsf{out}_{2}$.
@@ -264,21 +253,22 @@ $1$.
 \end{enumerate}
 \end{definition}
 
-\begin{itemize}
-\item In an ideal scenario, we want both Alice and Bob to win with half
+
+In an ideal scenario, we want both Alice and Bob to win with half
 probability each, which gives the trivial lower bound $p^{*}_{A}(\mathcal{X}),p^{*}_{B}(\mathcal{X})\geq\frac{1}{2}$.
-\item To quantify how far away a protocol is from the ideal case, the term
+
+To quantify how far away a protocol is from the ideal case, the term
 \emph{bias }is used which is defined as: 
 \[
 \text{bias}(\mathcal{X}):=\max\{p^{*}_{A}(\mathcal{X}),p^{*}_{B}(\mathcal{X})\}-1/2.
 \]
-\end{itemize}
+
 
 \subsection{XOR Oblivious Transfer}
 
 
-\begin{itemize}
-\item Oblivious Transfer: There are two parties, Alice and Bob, who partake
+
+Oblivious Transfer: There are two parties, Alice and Bob, who partake
 in the protocol. We require the following. 
 \begin{itemize}
 \item Alice starts with a set of strings $s_{1},\dots,s_{k}$, and Bob starts
@@ -290,15 +280,17 @@ $i\neq j$.
 \item Alice should not be able to learn the index $j$.
 \end{itemize}
 \end{itemize}
-\item With only one of the above requirements, the interaction can be modelled
+
+With only one of the above requirements, the interaction can be modelled
 trivially. 
-\item When $k=2$, we get 1-out-of-2 oblivious transfer. 
-\item Under computational assumptions, there are standard constructions
+When $k=2$, we get 1-out-of-2 oblivious transfer. 
+Under computational assumptions, there are standard constructions
 for oblivious transfer. In this work, we consider a variant called
 exclusive OR oblivious transfer (XOR-OT)---as this turns out to be
 a more relevant notion when we consider information theoretic security
 in the device independent setting later. 
-\item In XOR-OT (introduced by \cite{Kundu2022deviceindependent}), the
+
+In XOR-OT (introduced by \cite{Kundu2022deviceindependent}), the
 parties do not receive any inputs. They simply produce correlated
 outputs (in the same spirit as coin flipping). More concretely, in
 XOR-OT. There are two parties Alice and Bob who interact to satisfy
@@ -317,8 +309,7 @@ then she learns Bob's trit $y$ with probability at most $p^{*}_{A}$.
 If Bob is malicious, he learns all three bits $a_{0},a_{1},a_{2}$
 with probability at most $p^{*}_{B}$. 
 \end{itemize}
-\textcolor{gray}{}
-\item A few remarks. 
+
 \begin{itemize}
 \item A malicious party is said to ``win'' in XOR-OT if it can output
 the information it is trying to learn.
@@ -329,10 +320,10 @@ to this.
 one bit (say $a_{0}$) and simply guess $a_{1}$ (and compute $a_{2}:=a_{0}\oplus a_{1}$)---this
 lets him win with probability at least half. 
 \end{itemize}
-\item As we did for weak coin flipping, we will formally describe this protocol
+As we did for weak coin flipping, we will formally describe this protocol
 without explicitly stating the model of interaction (e.g. device independence)
 in this section. 
-\end{itemize}
+
 
 \begin{definition}[XOR Oblivious Transfer]
 \label{def:XOR-OT} We say that an interactive protocol $\mathcal{X}$
