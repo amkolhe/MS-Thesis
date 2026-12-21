@@ -5,7 +5,7 @@ So far we have been working with resource states of the fixed form $(\IdentityCh
 
 In this section, we relax these assumptions one by one and develop a resource theory that characterizes the transfer of magic from static resources, like Choi states, to dynamic ones, like the final channel applied to an unknown input state.
 
-\subsection{Under a locality constraint}
+\section{Under a locality constraint}
 
 The problem of generalizing state teleportation given an input state over $\HilbertSpace_{A_1}$ and a resource state over $\HilbertSpace_{A_2}\otimes\HilbertSpace_{B}$ was studied by Werner in \cite{werner2001all}. Here, $dim(\HilbertSpace_{A_1}) = dim(\HilbertSpace_{A_2}) = dim(\HilbertSpace_{B}) =d$.
 Here the subscripts $A$ and $B$ denote that the states in these spaces are held by Alice, and Bob respectively, and no joint operations are allowed between Alice and Bob. He showed that for teleportation schemes over these Hilbert spaces, one is effectively forced to use a resource state that is pure and maximally entangled and the Bell instrument.
@@ -47,90 +47,94 @@ Note that Lemma \ref{lemma:Werner} is applicable for the given teleportation equ
         \item The channels $T_x$ are unitary channels that apply unitaries $UU_xU^\dagger$ each, where $\{U_x\}_{x\in\calX}$ forms a set of unitary depolarizers, that is $\sum_{x\in\calX} U_x(\rho)U_x^\dagger = \tr(\rho)\frac{I}{d}$.
     \end{enumerate}
 \end{proposition}
-\begin{proof}
-    The reverse implication is immediate as given these objects, we can construct the gate teleportation circuit that satisfies Eq. \ref{eq:gate-teleportation-equation-with-locality-constraint}.
+
+This follows directly from \Cref{lemma:Werner} by replacing the channel $T_x$ with $U^\dagger T_x(U\cdot U^\dagger) U$.
+
+
+% \begin{proof}
+%     The reverse implication is immediate as given these objects, we can construct the gate teleportation circuit that satisfies Eq. \ref{eq:gate-teleportation-equation-with-locality-constraint}.
     
-    Consider $(\omega, \{T_x\}_{x\in\calX}, \{F_x\}_{x\in\calX},U)$ that satisfy Eq. \ref{eq:gate-teleportation-equation-with-locality-constraint}.
-    Assume the resource state to be $\omega = \ket{\Omega}\bra{\Omega}$, the channel $T_x$ to have Kraus operators $\{K_{x,\alpha}\}_\alpha$ and the POVM element $F_x$ to have the spectral decomposition
-    \begin{align}
-        F_x = \sum_\beta (A_{x,\beta}\otimes I)\ket{\Phi^+}\bra{\Phi^+}(A_{x,\beta}^\dagger\otimes I) = \sum_{\beta} F_{x,\beta}
-    \end{align}
+%     Consider $(\omega, \{T_x\}_{x\in\calX}, \{F_x\}_{x\in\calX},U)$ that satisfy Eq. \ref{eq:gate-teleportation-equation-with-locality-constraint}.
+%     Assume the resource state to be $\omega = \ket{\Omega}\bra{\Omega}$, the channel $T_x$ to have Kraus operators $\{K_{x,\alpha}\}_\alpha$ and the POVM element $F_x$ to have the spectral decomposition
+%     \begin{align}
+%         F_x = \sum_\beta (A_{x,\beta}\otimes I)\ket{\Phi^+}\bra{\Phi^+}(A_{x,\beta}^\dagger\otimes I) = \sum_{\beta} F_{x,\beta}
+%     \end{align}
 
-    Then, from the Eq. \ref{eq:gate-teleportation-equation-with-locality-constraint},
-    \begin{align}
-        \sum_{x,\alpha,\beta} K_{x,\alpha}\bigg(\tr_{A_1A_2} \bigg[ (A_{x,\beta}\otimes I_{A_2})\ket{\Phi^+}\bra{\Phi^+}(A_{x,\beta}^\dagger\otimes I_{A_2}) (\rho \otimes U_B\ \omega_{A_2B}\ U^\dagger_B)  \bigg]   \bigg)K_{x,\alpha}^\dagger = U\rho U^\dagger,
-    \end{align}
-    which gives,
-    \[
-        \sum_{x,\alpha,\beta} K'_{x,\alpha}\left(\tr_{A_1A_2}\Big[\big((A_{x,\beta}\otimes I_{A_2})\ket{\Phi^+}\bra{\Phi^+}(A_{x,\beta}^\dagger\otimes I_{A_2})\big)(\rho\otimes \omega)\Big]\right) K_{x,\alpha}'^\dagger = \rho
-    \]
+%     Then, from the Eq. \ref{eq:gate-teleportation-equation-with-locality-constraint},
+%     \begin{align}
+%         \sum_{x,\alpha,\beta} K_{x,\alpha}\bigg(\tr_{A_1A_2} \bigg[ (A_{x,\beta}\otimes I_{A_2})\ket{\Phi^+}\bra{\Phi^+}(A_{x,\beta}^\dagger\otimes I_{A_2}) (\rho \otimes U_B\ \omega_{A_2B}\ U^\dagger_B)  \bigg]   \bigg)K_{x,\alpha}^\dagger = U\rho U^\dagger,
+%     \end{align}
+%     which gives,
+%     \[
+%         \sum_{x,\alpha,\beta} K'_{x,\alpha}\left(\tr_{A_1A_2}\Big[\big((A_{x,\beta}\otimes I_{A_2})\ket{\Phi^+}\bra{\Phi^+}(A_{x,\beta}^\dagger\otimes I_{A_2})\big)(\rho\otimes \omega)\Big]\right) K_{x,\alpha}'^\dagger = \rho
+%     \]
 
-    where $K'_{x,\alpha} := U^\dagger K_{x,\alpha}\, U$. The Radon-Nikodym theorem for CP maps gives,
-    % (\blue{REF.}) 
-    \[
-    K'_{x,\alpha}\Big(\tr_{A_1A_2}\big[(F_{x,\beta}\otimes I_B)(\rho\otimes\omega)\big]\Big) K_{x,\alpha}'^\dagger \;=\; c_{x,\alpha,\beta}\ \rho.
-    \]
+%     where $K'_{x,\alpha} := U^\dagger K_{x,\alpha}\, U$. The Radon-Nikodym theorem for CP maps gives,
+%     % (\blue{REF.}) 
+%     \[
+%     K'_{x,\alpha}\Big(\tr_{A_1A_2}\big[(F_{x,\beta}\otimes I_B)(\rho\otimes\omega)\big]\Big) K_{x,\alpha}'^\dagger \;=\; c_{x,\alpha,\beta}\ \rho.
+%     \]
 
-    Taking $\rho = \ket{\phi_1}\bra{\phi_2}$ and arbitrary vectors $\ket{\psi_1}, \ket{\psi_2}$ gives,
+%     Taking $\rho = \ket{\phi_1}\bra{\phi_2}$ and arbitrary vectors $\ket{\psi_1}, \ket{\psi_2}$ gives,
 
-    \begin{align}
-        \bra{\psi_1}
-        K'_{x,\alpha}
-        \Bigg(
-        \tr_{A_1A_2}\Bigg[
-            &\Big(
-                {A_{x,\beta}}_{A_1}
-                \ket{\Phi^+}\bra{\Phi^+}_{A_1A_2}
-                {A_{x,\beta}}_{A_1}^\dagger
-            \Big)
-            \ket{\phi_1}\bra{\phi_2}_{A_1}
-            \nonumber\\
-            &\qquad\qquad\qquad\qquad\qquad
-            \cdot
-            \Big(
-                W_{A_2}\ket{\Phi^+}
-                \bra{\Phi^+}_{A_2B}
-                W_{A_2}^\dagger
-            \Big)
-        \Bigg]
-        \Bigg)
-        K_{x,\alpha}'^\dagger
-        \ket{\psi_2}
-        \nonumber\\[1ex]
-        ={}&\bra{\psi_1}\,
-        K'_{x,\alpha}
-        \tr_{A_2}\Bigg[
-            \big|
-                \overline{A_{x,\beta}^\dagger\phi_2}
-            \big\rangle
-            \big\langle
-                \overline{A_{x,\beta}^\dagger\phi_1}
-            \big|
-            \cdot
-            W_{A_2}\ket{\Phi^+}
-            \bra{\Phi^+}_{A_2B}
-            W_{A_2}^\dagger
-        \Bigg]
-        K_{x,\alpha}'^\dagger
-        \ket{\psi_2}
-        \nonumber\\[1ex]
-        ={}&c_{x,\alpha,\beta}\,
-        \braket{\psi_1|\phi_1}\,
-        \braket{\phi_2|\psi_2}.
-    \end{align}
+%     \begin{align}
+%         \bra{\psi_1}
+%         K'_{x,\alpha}
+%         \Bigg(
+%         \tr_{A_1A_2}\Bigg[
+%             &\Big(
+%                 {A_{x,\beta}}_{A_1}
+%                 \ket{\Phi^+}\bra{\Phi^+}_{A_1A_2}
+%                 {A_{x,\beta}}_{A_1}^\dagger
+%             \Big)
+%             \ket{\phi_1}\bra{\phi_2}_{A_1}
+%             \nonumber\\
+%             &\qquad\qquad\qquad\qquad\qquad
+%             \cdot
+%             \Big(
+%                 W_{A_2}\ket{\Phi^+}
+%                 \bra{\Phi^+}_{A_2B}
+%                 W_{A_2}^\dagger
+%             \Big)
+%         \Bigg]
+%         \Bigg)
+%         K_{x,\alpha}'^\dagger
+%         \ket{\psi_2}
+%         \nonumber\\[1ex]
+%         ={}&\bra{\psi_1}\,
+%         K'_{x,\alpha}
+%         \tr_{A_2}\Bigg[
+%             \big|
+%                 \overline{A_{x,\beta}^\dagger\phi_2}
+%             \big\rangle
+%             \big\langle
+%                 \overline{A_{x,\beta}^\dagger\phi_1}
+%             \big|
+%             \cdot
+%             W_{A_2}\ket{\Phi^+}
+%             \bra{\Phi^+}_{A_2B}
+%             W_{A_2}^\dagger
+%         \Bigg]
+%         K_{x,\alpha}'^\dagger
+%         \ket{\psi_2}
+%         \nonumber\\[1ex]
+%         ={}&c_{x,\alpha,\beta}\,
+%         \braket{\psi_1|\phi_1}\,
+%         \braket{\phi_2|\psi_2}.
+%     \end{align}
 
-    which implies that,
-    \begin{align}
-        \overline{A}_{x,\beta}\; W \; K_{x,\alpha}'^\dagger \;=\; d\cdot C_{x,\alpha,\beta}\,I
-    \end{align}
+%     which implies that,
+%     \begin{align}
+%         \overline{A}_{x,\beta}\; W \; K_{x,\alpha}'^\dagger \;=\; d\cdot C_{x,\alpha,\beta}\,I
+%     \end{align}
 
-    % \TODOs{complete this.}
-    The rest of the proof follows from \cite{werner2001all}.
-    % (\blue{Write the rest for completeness.})
-\end{proof}
+%     % \TODOs{complete this.}
+%     The rest of the proof follows from \cite{werner2001all}.
+%     % (\blue{Write the rest for completeness.})
+% \end{proof}
 
 
-\subsection{A Unitary Hierarchy}
+\subsection{Towards a Generalisation of Gate Teleportation}
 
 In this section we consider the following generalisation of the gate teleportation protocol. Instead of requiring a locality constraint, we allow for an instrument to act on the entire resource state and an arbitrary input state. Then, based on the outcome of the instrument, we apply a channel, which can be viewed as a ``correction channel''. See \Cref{fig:instrument-gate-tp}.
 
@@ -176,9 +180,10 @@ The following theorem shows that if the final map is a unitary that acts on the 
         &= \sum_{x,i,\alpha,\beta,\gamma} \underbrace{\sqrt{\lambda_\gamma}\ K_{x,\alpha} (\bra{\psi_i}_{R_2}\otimes I_{S_2})M_{x,\beta}(\ket{\psi_\gamma}_{R_1}\otimes I_{S_1})}_{N_{x,i,\alpha,\beta,\gamma}}\ \rho\ N_{x,i,\alpha,\beta,\gamma}^\dagger.
     \end{align}
 
-
-
-    As $N_{x,i,\alpha,\beta,\gamma}$ form Kraus operators of a unitary channel, using Prop. \ref{corollary-radon-nikodym}, we know that for all $x,i,\alpha,\beta,\gamma$,
+    As $N_{x,i,\alpha,\beta,\gamma}$ form Kraus operators of a unitary channel, using 
+    the Radon-Nikodym theorem,
+    % Prop. \ref{corollary-radon-nikodym}, 
+    we know that for all $x,i,\alpha,\beta,\gamma$,
     % corollary is that if the final map is unitary then all kraus ops are proportional to unitary.
     \begin{align}
     K_{x,\alpha} \underbrace{\sqrt{\lambda_\gamma}\ (\bra{\psi_i}_{R_2}\otimes I_{S_2})M_{x,\beta}(\ket{\psi_\gamma}_{R_1}\otimes I_{S_1})U^\dagger}_{F_{x,i,\beta,\gamma}} = c_{x,i,\alpha,\beta,\gamma}\ U
@@ -268,7 +273,10 @@ The following theorem shows that if the final map is a unitary that acts on the 
 % }
 
 
-\emph{Standard Teleportation as an example:} Take $r = 2n$, and an equal partition $R_1 = R_1^A\otimes R_1^B$. The resource state, and its corresponding projector is the rank 1 operator $\sigma = P_\sigma = \ket{\Phi_U}\bra{\Phi_U}$ with support $\supp(\sigma) = \ket{\Phi_U}$. The operation $L_x$ can be written with one Kraus operator $M_x=\bra{\Phi_x}_{R_1^A,S_1}\otimes I_{R_1^B\to S_2}$ that relabels the registers $S_1, R_1^B$ and applies a Bell measurement on $R_1^A\otimes S_1$. From the above lemma, we get that $M_x(P_\sigma\otimes I) = $.
+\emph{Standard Teleportation as an example:} Take $r = 2n$, and an equal partition $R_1 = R_1^A\otimes R_1^B$. The resource state, and its corresponding projector is the rank 1 operator $\sigma = P_\sigma = \ket{\Phi_U}\bra{\Phi_U}$ with support $\supp(\sigma) = \ket{\Phi_U}$. The operation $L_x$ can be written with one Kraus operator $M_x=\bra{\Phi_x}_{R_1^A,S_1}\otimes I_{R_1^B\to S_2}$ that relabels the registers $S_1, R_1^B$ and applies a Bell measurement on $R_1^A\otimes S_1$. 
+
+% \TODOs{complete this.}
+% From the above lemma, we get that $M_x(P_\sigma\otimes I) = $.
 
 % \blue{
 % \begin{enumerate}

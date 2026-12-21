@@ -27,7 +27,7 @@ Finally, we motivate a study of a more general version of the Clifford hierarchy
 
 The NPA hierarchy was introduced by Navascues, Pironio, Acin in \cite{navascues2008convergent} to give upper bounds on the winning probabilities of players in a nonlocal game. It is a hierarchy of semi-definite programs, which gives tighter upper bounds to the value of a nonlocal game. That is, if the value of a nonlocal game $\calG$ is $\omega_{\qc}(\calG)$, when the players are restricted to quantum strategies that involve commuting measurements, and if the value obtained at the $\ell$-th level of the NPA hierarchy is $\omega^{(\ell)}_{\NPA}(\calG)$, then we have,
 \begin{align}
-    \omega^{(1)}_{\NPA}(\calG) \leq \omega^{(2)}_{\NPA}(\calG) \leq \omega^{(3)}_{\NPA}(\calG) \leq \dots \leq \omega_{\qc}(\calG).
+    \omega^{(1)}_{\NPA}(\calG) \geq \omega^{(2)}_{\NPA}(\calG) \geq \omega^{(3)}_{\NPA}(\calG) \geq \dots \geq \omega_{\qc}(\calG).
 \end{align}
 
 Moreover, in the limit, it turns out that 
@@ -98,6 +98,8 @@ We use this this technique to give upper bounds on the adversary's cheating prob
 \section{AI Use Statement}
 The author declares no substantial use of AI/LLMs in the writing of this thesis. The technical content presented has been developed by the author along with discussions with mentors and collaborators with credit noted in \Cref{sec:Technical-Contribution}. LLMs were used to optimise code, for \LaTeX formatting, and for generating figures in TikZ. 
 
+% Notations were generated with claude.
+
 Click \href{https://github.com/amkolhe/MS-Thesis}{[here]} for the Github repository hosting this thesis.
 
 \section{Technical Contribution}\label{sec:Technical-Contribution}
@@ -157,13 +159,14 @@ Here, $L_1,L_2$ are arbitrary Clifford gates.
 \end{proposition}
 
 \begin{theorem}[A Generalisation of Gate Teleportation (informal, see \Cref{thm:a-generalisation-of-gate-teleportation})]
-    Consider a resource state over register $R_1$, and an unknown state over register $S_1$. If one applies an instrument specified by CP maps $L_x$ (which outputs a state over registers $R_2\otimes S_2$), followed by a channel $T_x$ (from register $S_2$ to register $S_3$), based on outcome $x$, then, if the final map is unitary, i.e.
+    Consider a resource state over register $R_1$, and an unknown state over register $S_1$. If one applies an instrument specified by CP maps $L_x$ (which outputs a state over registers $R_2\otimes S_2$), followed by a channel $\mathcal{T}_x$ (from register $S_2$ to register $S_3$), based on outcome $x$, then, if the final map is unitary, i.e.
     \begin{align}
+        \sum_x \mathcal{T}_x \circ \tr_{R_2} \circ L_x (\sigma\otimes \rho) = U\rho U^\dagger
     \end{align}
     
     we have the following:
     \begin{enumerate}
-        \item The channel $T_x$ is unitary
+        \item The channel $T_x$ is a unitary channel.
         \item The instrument specified by $L_x$'s is a one-way LOCC under the support of the resource state.
     \end{enumerate}
 \end{theorem}

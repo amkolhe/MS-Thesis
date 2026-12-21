@@ -1408,12 +1408,15 @@ $\epsilon\in[0,1]$, it holds that
 Putting \Cref{prop:Prot-Q-Cqs-is-C-qc-Alice,prop:Prot-Q-QC-Alg-Alice,prop:Alices-NPA-for-Prot-Q},
 and \Cref{eq:Prot-Q-mal-alice-win-prob} together we get the following
 theorem.
+
+
+
 \begin{thm}
 \label{thm:main-thm-prot-Q-mal-Alice} For Protocol Q, Alice's winning
 probability (given an $\epsilon$-prior self-test guarantee for honest
 Bob) is bounded as follows:
 \[
-p^{*}_{B}(\text{Q},\epsilon)=\omega^{\text{Alice}}_{\qs}(\text{Q},\epsilon)\leq\omega^{\text{Alice}}_{\qc}(\text{Q},\epsilon)\leq\omega^{\text{Alice}}_{\alg}(\text{Q},\epsilon)\leq\omega^{(\ell)}_{\text{Alice's NPA}}(\text{Q},\epsilon)
+p^{*}_{A}(\text{Q},\epsilon)=\omega^{\text{Alice}}_{\qs}(\text{Q},\epsilon)\leq\omega^{\text{Alice}}_{\qc}(\text{Q},\epsilon)\leq\omega^{\text{Alice}}_{\alg}(\text{Q},\epsilon)\leq\omega^{(\ell)}_{\text{Alice's NPA}}(\text{Q},\epsilon)
 \]
 for all levels $\ell\geq2$.
 \end{thm}
@@ -1428,7 +1431,7 @@ We first discuss the results for when no compositions are done, and
 the NPA hierarchies defined for the cheating probabilities above are
 run directly. Then, we discuss the results for when one considers
 compositions.
- 
+
 We first computed the numbers for the following (see \Cref{tab:Protocols_WPQ}):
 \begin{enumerate}
 \item \emph{Malicious Bob (resp. malicious Alice) for \cref{alg:Protocol-W}
@@ -1822,7 +1825,7 @@ follows:
 which matches $0.667$ from \cite{arora2024improving}.
 \item One can compute upper bounds for $\bot\bot$ type abort-phobic compositions
 of \cref{alg:Protocol-W} with itself, which requires no overhead
-from prior self-testing. Previously SDPs were now known that can handle
+from prior self-testing. Previously, no SDPs were known that could handle
 stateful adversaries that are required to model this. We observe that
 $p^{*}_{A,B}(\Comp{}^{\bot\bot}(\text{W}))\approx0.82864$.
 \item Instead of composing \cref{alg:Protocol-Q} with itself $r-1$ times
